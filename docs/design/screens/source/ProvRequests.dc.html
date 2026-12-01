@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Requests and handovers</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px;border-bottom:1px solid var(--bd);text-decoration:none;color:var(--ink)}.li.on{background:var(--reds);box-shadow:inset 3px 0 0 var(--red)}.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}</style>
+</helmet>
+<div class="scr" style="min-height:1600px">
+  <div class="stripe"></div>
+  <div class="dash">
+    <div class="hide-m" style="flex:0 0 260px"><dc-import name="Side" role="provider" active="{{ act }}" hint-size="260px,1600px"></dc-import></div>
+    <main class="main">
+      <div class="pad col" style="gap:20px">
+        <div><span class="kick">M7 · Provider side · FR-044, FR-047 to FR-050</span><h1 class="h1" style="margin-top:6px">Requests and rentals</h1></div>
+        <div class="tabs"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><span class="{{ t.cls }}">{{ t.label }}</span></sc-for></div>
+        <sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}"><div class="box empty"><div class="ei"><svg class="ic ic24" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg></div><h2 class="h3">No requests right now</h2><p class="mut">New rental requests show up here and in your notifications.</p><a href="ProvListings.dc.html" class="btn btn-s">Check my listings</a></div></sc-if>
+        <sc-if value="{{ notEmpty }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start">
+          <aside class="box" style="padding:0"><sc-for list="{{ list }}" as="r" hint-placeholder-count="4"><a href="ProvRequests.dc.html" class="li {{ r.on }}"><div class="ph" style="padding:0;outline-offset:-4px"></div><div><div class="row sp"><b class="sm">{{ r.who }}</b><span class="bdg {{ r.b }}">{{ r.st }}</span></div><div class="xs mut">{{ r.o }}</div><div class="xs mut">{{ r.d }}</div></div></a></sc-for></aside>
+          <section class="card col" style="gap:16px;grid-column:span 2;padding:24px">
+            <div class="row sp"><div><span class="kick">{{ dk }}</span><h2 class="h3" style="margin-top:6px">{{ dh }}</h2></div><span class="bdg {{ db }}">{{ ds }}</span></div>
+            <div class="row" style="flex-wrap:nowrap;gap:14px"><span class="av">AK</span><div><b class="sm">Ayesha K.</b><div class="xs mut">★ 4.8 as a renter · 6 completed rentals · Lalarukh, 1.4 km</div></div></div>
+            <dl class="kv box"><dt>Outfit</dt><dd>Mehndi Gharara Set · size M</dd><dt>Dates</dt><dd>12 – 15 Dec (3 days)</dd><dt>Handover</dt><dd>Pickup · Fri 4 pm</dd><dt>You earn</dt><dd>PKR 5,500 rent</dd><dt>Deposit held</dt><dd>PKR 6,000</dd></dl>
+            <sc-if value="{{ s.requests }}" hint-placeholder-val="{{ true }}"><div class="alert a-go"><span><b>Customer note:</b> "Mehndi is on 13 Dec. Can the gharara length be checked before pickup?"</span></div><div class="row sp"><span class="xs mut">Dates verified free · auto-expires in 19 h</span><div class="row"><a href="Modals.dc.html" class="btn btn-s">Reject</a><a href="ProvRequests.dc.html" class="btn btn-p">Accept request</a></div></div></sc-if>
+            <sc-if value="{{ s.handover }}" hint-placeholder-val="{{ false }}"><b class="sm">Before photos (FR-049)</b><div class="g4" style="gap:10px"><div class="ph sq">Front ✓</div><div class="ph sq">Back ✓</div><label class="ph sq" style="border:1.5px dashed var(--bds);outline:0">+ Dupatta</label><label class="ph sq" style="border:1.5px dashed var(--bds);outline:0">+ Close-up</label></div><div class="row sp"><span class="xs mut">At least 3 photos needed before handover</span><a href="ProvRequests.dc.html" class="btn btn-p">Mark as handed over</a></div></sc-if>
+            <sc-if value="{{ s.active }}" hint-placeholder-val="{{ false }}"><div class="alert a-in"><b>i</b><span>With the customer since Fri 12 Dec, 4:20 pm. Return due Mon 15 Dec by 6 pm. We'll remind her the day before.</span></div><a href="Modals.dc.html" class="btn btn-l" style="align-self:flex-start">Report a problem</a></sc-if>
+            <sc-if value="{{ s.returncheck }}" hint-placeholder-val="{{ false }}"><b class="sm">Compare condition · before vs after</b><div class="cmp"><div class="col" style="gap:6px"><span class="xs mut">Handover · 12 Dec</span><div class="g2" style="gap:8px"><div class="ph sq">Front</div><div class="ph sq">Back</div></div></div><div class="col" style="gap:6px"><span class="xs mut">Return · 15 Dec</span><div class="g2" style="gap:8px"><div class="ph sq">Front</div><div class="ph sq">Back</div></div></div></div><div class="row sp"><span class="xs mut">Confirm within 24 h or the deposit is released automatically</span><div class="row"><a href="ProvRequests.dc.html" class="btn btn-s">Report damage</a><a href="ProvRequests.dc.html" class="btn btn-p">All good, release deposit</a></div></div></sc-if>
+            <sc-if value="{{ s.damage }}" hint-placeholder-val="{{ false }}"><b class="sm">Report damage (FR-050)</b><label class="fld">What's damaged?<select class="in"><option>Tear or hole</option></select></label><label class="fld">Describe it<textarea class="in">Tear near the dupatta border, about 4 cm.</textarea></label><label class="fld">Amount to claim from deposit (PKR)<input class="in" value="2,500"><span class="msg">Up to PKR 6,000. An admin decides the final amount.</span></label><div class="row" style="gap:10px"><div class="ph sq" style="width:90px;outline-color:var(--er)">Tear photo</div><label class="ph sq" style="width:90px;border:1.5px dashed var(--bds);outline:0">+ Photo</label></div><div class="row end"><a href="ProvRequests.dc.html" class="btn btn-l">Cancel</a><a href="ProvRequests.dc.html" class="btn btn-d">Submit report</a></div></sc-if>
+          </section>
+        </div>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["requests","handover","active","returncheck","damage","empty"],"default":"requests"},"$preview":{"width":1280,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'requests';
+    const s = {}; ['requests','handover','active','returncheck','damage','empty'].forEach(k => s[k] = st === k);
+    const tab = { requests: 'req', empty: 'req', handover: 'hand', active: 'out', returncheck: 'ret', damage: 'ret' }[st];
+    const T = [['req','New requests (2)'],['hand','To hand over (1)'],['out','Out now (3)'],['ret','Returns to check (1)']];
+    const L = {
+      req: [['Ayesha K.','Mehndi Gharara Set','12–15 Dec · pickup','b-wa','19 h left',1],['Sidra M.','Pearl Pishwas','22–25 Dec · delivery','b-wa','23 h left',0]],
+      hand: [['Ayesha K.','Mehndi Gharara Set','Today 4 pm · pickup','b-fe','Today',1]],
+      out: [['Ayesha K.','Mehndi Gharara Set','Due Mon 15 Dec','b-fe','Active',1],['Hira M.','Blush Saree','Due Tue 16 Dec','b-fe','Active',0],['Sana R.','Silver Lehenga','Due Thu 18 Dec','b-fe','Active',0]],
+      ret: [['Ayesha K.','Mehndi Gharara Set','Returned 15 Dec, 5:10 pm','b-go','Check',1]]
+    }[tab];
+    const D = {
+      requests: ['Booking SL-B-1093','Review this request','b-wa','Pending approval'],
+      handover: ['Booking SL-B-1093','Hand over the outfit','b-ok','Confirmed · paid'],
+      active: ['Booking SL-B-1093','Rental in progress','b-fe','Rental active'],
+      returncheck: ['Booking SL-B-1093','Check the returned outfit','b-go','Returned'],
+      damage: ['Booking SL-B-1093','Report damage','b-er','Damage reported'],
+      empty: ['','','','']
+    }[st];
+    return {
+      s, notEmpty: !s.empty, act: tab === 'req' ? 'req' : 'hand', tabs: T.map(([k,l]) => ({ label: l, cls: k === tab ? 'on' : '' })),
+      list: (L || []).map(r => ({ who: r[0], o: r[1], d: r[2], b: r[3], st: r[4], on: r[5] ? 'on' : '' })),
+      dk: D[0], dh: D[1], db: D[2], ds: D[3]
+    };
+  }
+}
+</script>
+</body>
+</html>

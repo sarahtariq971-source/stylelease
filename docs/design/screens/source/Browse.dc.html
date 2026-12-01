@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search outfits</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.fl{flex:1 1 250px;max-width:280px}.fl .gp{border-bottom:1px solid var(--bd);padding:16px 0}.fl .gp b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}.res{flex:999 1 600px;min-width:0}@container (max-width:760px){.fl{display:none}.fl.open{display:block;max-width:none;flex-basis:100%}}</style>
+</helmet>
+<div class="scr" style="min-height:1900px">
+  <dc-import name="Nav" role="{{ navRole }}" active="mehndi" ann="{{ false }}" hint-size="100%,96px"></dc-import>
+  <sc-if value="{{ s.guest }}" hint-placeholder-val="{{ false }}"><div class="alert a-go" style="justify-content:center"><span>You're browsing as a guest. <a href="Login.dc.html">Log in</a> to request a rental or use the AI studio.</span></div></sc-if>
+  <div class="wrap sec-s">
+    <div class="row sp"><div><span class="kick">Search</span><h1 class="h2" style="margin-top:6px">Mehndi outfits near Wah Cantt</h1></div><div class="row"><button class="btn btn-s btn-sm only-m">Filters (5)</button><select class="in" style="width:auto;min-height:40px"><option>Sort: Nearest first</option><option>Best match</option><option>Price: low to high</option><option>Top rated</option></select></div></div>
+    <div class="row" style="margin-top:16px;gap:8px"><span class="chip on">Mehndi ×</span><span class="chip on">Size M ×</span><span class="chip on">12–15 Dec ×</span><span class="chip on">Under PKR 8,000 ×</span><span class="chip on">Within 5 km ×</span><a href="Browse.dc.html" class="btn btn-l">Clear all</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:32px;margin-top:24px">
+      <aside class="fl {{ flCls }}">
+        <div class="row sp only-m"><b>Filters</b><a href="Browse.dc.html" class="btn btn-l">Done</a></div>
+        <div class="gp"><b>Category</b><div class="col sm" style="gap:6px"><label class="chk"><input type="checkbox" checked>Lehenga</label><label class="chk"><input type="checkbox" checked>Gharara / Sharara</label><label class="chk"><input type="checkbox">Maxi</label><label class="chk"><input type="checkbox">Shalwar kameez</label><label class="chk"><input type="checkbox">Saree</label></div></div>
+        <div class="gp"><b>Occasion</b><div class="row" style="gap:6px"><span class="chip on">Mehndi</span><span class="chip">Baraat</span><span class="chip">Valima</span><span class="chip">Eid</span><span class="chip">Party</span></div></div>
+        <div class="gp"><b>Size</b><div class="row" style="gap:6px"><span class="chip">XS</span><span class="chip">S</span><span class="chip on">M</span><span class="chip">L</span><span class="chip">XL</span></div></div>
+        <div class="gp"><b>Colour</b><div class="row" style="gap:6px"><span class="sw" style="width:30px;height:30px;background:#e0b23a;outline:2px solid var(--ink);outline-offset:2px"></span><span class="sw" style="width:30px;height:30px;background:#2f6b4a"></span><span class="sw" style="width:30px;height:30px;background:#a8352b"></span><span class="sw" style="width:30px;height:30px;background:#e07b39"></span><span class="sw" style="width:30px;height:30px;background:#f3eadc"></span><span class="sw" style="width:30px;height:30px;background:#1f3a5f"></span></div></div>
+        <div class="gp"><b>Rental budget</b><div class="bar" style="height:4px"><i style="width:55%;margin-left:5%"></i></div><div class="row sp xs mut" style="margin-top:8px"><span>PKR 1,000</span><span>PKR 8,000</span></div></div>
+        <div class="gp"><b>Available dates</b><input class="in" value="12 Dec – 15 Dec"><label class="chk xs" style="margin-top:8px"><input type="checkbox" checked>Hide outfits booked on these dates</label></div>
+        <div class="gp"><b>Distance</b><div class="row" style="gap:6px"><span class="chip">2 km</span><span class="chip on">5 km</span><span class="chip">10 km</span><span class="chip">City</span></div></div>
+        <div class="gp" style="border:0"><b>Handover</b><div class="row" style="gap:6px"><span class="chip on">Pickup</span><span class="chip">Delivery</span></div></div>
+        <a href="Browse.dc.html" class="btn btn-p btn-w">Show 24 outfits</a>
+      </aside>
+      <section class="res">
+        <sc-if value="{{ s.results }}" hint-placeholder-val="{{ true }}">
+          <p class="sm mut" style="margin-bottom:16px">24 outfits · 3 hidden because they're booked on your dates</p>
+          <div class="g3">
+            <sc-for list="{{ items }}" as="r" hint-placeholder-count="9">
+              <a href="Product.dc.html" class="card pc" style="text-decoration:none"><span class="bdg {{ r.b }}">{{ r.bt }}</span><div class="ph">Model photo 3:4</div><div class="inf"><div class="nm">{{ r.name }}</div><div class="xs mut">{{ r.meta }}</div><div class="row" style="justify-content:center;gap:6px;margin:2px 0"><span class="stars">★★★★★</span><span class="xs mut">{{ r.rate }}</span></div><div class="price">PKR {{ r.price }} <small>/ 3 days</small></div></div></a>
+            </sc-for>
+          </div>
+          <div class="row" style="justify-content:center;margin-top:32px;gap:6px"><span class="chip on">1</span><span class="chip">2</span><span class="chip">3</span><a href="Browse.dc.html" class="btn btn-l" style="margin-left:10px">Next page</a></div>
+        </sc-if>
+        <sc-if value="{{ s.loading }}" hint-placeholder-val="{{ false }}">
+          <p class="sm mut" style="margin-bottom:16px">Finding outfits…</p>
+          <div class="g3"><sc-for list="{{ six }}" as="x" hint-placeholder-count="6"><div class="card col"><div class="sk" style="height:280px"></div><div class="sk" style="width:70%;margin:0 auto"></div><div class="sk" style="width:40%;margin:0 auto"></div></div></sc-for></div>
+        </sc-if>
+        <sc-if value="{{ s.noresults }}" hint-placeholder-val="{{ false }}">
+          <div class="box empty">
+            <div class="ei"><svg class="ic ic24" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+            <h2 class="h3">No outfits match all your filters</h2>
+            <p class="mut" style="max-width:46ch">Nothing in size M under PKR 8,000 is free on 12–15 Dec within 5 km. Try one of these:</p>
+            <div class="row" style="justify-content:center"><a href="Browse.dc.html" class="btn btn-s btn-sm">Widen to 10 km (6 outfits)</a><a href="Browse.dc.html" class="btn btn-s btn-sm">Budget up to PKR 10,000 (4)</a><a href="Browse.dc.html" class="btn btn-s btn-sm">Other dates</a></div>
+            <a href="Browse.dc.html" class="btn btn-l">Clear all filters</a>
+          </div>
+        </sc-if>
+        <sc-if value="{{ s.error }}" hint-placeholder-val="{{ false }}">
+          <div class="box empty">
+            <div class="ei" style="background:var(--ers);color:var(--er)"><svg class="ic ic24" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+            <h2 class="h3">Search didn't load</h2><p class="mut">The server took too long to answer. Your filters are kept.</p>
+            <a href="Browse.dc.html" class="btn btn-p">Try again</a>
+          </div>
+        </sc-if>
+      </section>
+    </div>
+  </div>
+  <dc-import name="Foot" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["results","loading","noresults","error","filters","guest"],"default":"results"},"$preview":{"width":1280,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'results';
+    const s = { results: ['results','filters','guest'].includes(st), loading: st === 'loading', noresults: st === 'noresults', error: st === 'error', guest: st === 'guest' };
+    const D = [['Mehndi Gharara Set','Noor Boutique · 1.2 km','5,500','b-fe','Festive','4.9 (18)'],['Yellow Organza Sharara','Hira A. · 0.9 km','6,500','b-ok','Available','4.7 (9)'],['Mirror-work Lehenga','Zari House · 2.8 km','8,000','b-wa','Only 1 left','4.8 (22)'],['Gota Choli Set','Noor Boutique · 2.3 km','4,500','b-new','New','—'],['Phulkari Dupatta Suit','Mehwish R. · 4.1 km','3,500','b-ok','Available','4.5 (6)'],['Green Banarsi Gharara','Rang Studio · 3.3 km','7,500','b-of','Eid offer','4.6 (11)'],['Mustard Angrakha','Sana K. · 1.6 km','3,000','b-ok','Available','4.4 (5)'],['Tie-dye Lehenga','Zari House · 2.8 km','6,000','b-ok','Available','4.9 (14)'],['Kundan Sharara','Rang Studio · 3.3 km','7,800','b-new','New','—']];
+    return {
+      s, flCls: st === 'filters' ? 'open' : '', navRole: s.guest ? 'guest' : 'customer', six: [1,2,3,4,5,6],
+      items: D.map(r => ({ name: r[0], meta: r[1], price: r[2], b: r[3], bt: r[4], rate: r[5] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

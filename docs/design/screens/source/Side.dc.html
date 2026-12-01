@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard sidebar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<aside class="side" aria-label="Dashboard" style="font-family:var(--fs);color:var(--ink);max-width:none;height:100%;min-height:900px">
+  <a class="logo" href="Landing.dc.html" style="padding:4px 24px 6px">Style<i>Lease</i></a>
+  <div class="xs mut" style="padding:0 24px 10px">{{ roleName }}</div>
+  <div class="gota" style="margin:0 24px 8px"></div>
+  <sc-for list="{{ items }}" as="it" hint-placeholder-count="8">
+    <sc-if value="{{ it.group }}" hint-placeholder-val="{{ false }}"><div class="gl">{{ it.label }}</div></sc-if>
+    <sc-if value="{{ it.link }}" hint-placeholder-val="{{ true }}"><a href="{{ it.href }}" class="{{ it.cls }}">{{ it.label }}<sc-if value="{{ it.count }}" hint-placeholder-val="{{ false }}"><span class="cnt">{{ it.count }}</span></sc-if></a></sc-if>
+  </sc-for>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["provider","admin"],"default":"provider"},"active":{"editor":"text","default":"dash"},"$preview":{"width":260,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const role = this.props.role ?? 'provider';
+    const act = this.props.active ?? 'dash';
+    const P = [
+      ['g','Lend'],['dash','Dashboard','ProvDash.dc.html'],['list','My listings','ProvListings.dc.html'],['add','Add listing','AddListing.dc.html'],['avail','Availability','Availability.dc.html'],
+      ['g','Rentals'],['req','Requests','ProvRequests.dc.html','2'],['hand','Handover & returns','ProvRequests.dc.html'],['rev','Reviews','ProviderPublic.dc.html'],
+      ['g','Account'],['noti','Notifications','Notifications.dc.html','3'],['prof','Profile & settings','Profile.dc.html'],['out','Log out','Login.dc.html']
+    ];
+    const A = [
+      ['g','Overview'],['dash','Dashboard','AdminDash.dc.html'],['rep','Reports','AdminReports.dc.html'],
+      ['g','Manage'],['users','Users & roles','AdminUsers.dc.html'],['list','Listings','AdminListings.dc.html','4'],['book','Bookings','AdminBookings.dc.html'],['disp','Disputes','AdminDisputes.dc.html','3'],
+      ['g','Account'],['prof','Profile & password','Profile.dc.html'],['out','Log out','Login.dc.html']
+    ];
+    const src = role === 'admin' ? A : P;
+    const items = src.map(r => r[0] === 'g'
+      ? { group: true, link: false, label: r[1] }
+      : { group: false, link: true, label: r[1], href: r[2], count: r[3] || '', cls: r[0] === act ? 'on' : '' });
+    return { items, roleName: role === 'admin' ? 'Administrator · Sara T.' : 'Clothing provider · Noor Boutique' };
+  }
+}
+</script>
+</body>
+</html>

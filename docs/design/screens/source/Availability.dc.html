@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Availability calendar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.bigcal span{padding:18px 0 22px;font-size:15px;border:1px solid var(--bd)}.bigcal b{padding:8px 0}</style>
+</helmet>
+<div class="scr" style="min-height:1100px">
+  <div class="stripe"></div>
+  <div class="dash">
+    <div class="hide-m" style="flex:0 0 260px"><dc-import name="Side" role="provider" active="avail" hint-size="260px,1100px"></dc-import></div>
+    <main class="main">
+      <div class="topb"><a href="ProvListings.dc.html" class="btn btn-l">← My listings</a><select class="in" style="width:auto;min-height:40px"><option>Mehndi Gharara Set · SL-L-2287</option></select></div>
+      <div class="pad col" style="gap:20px">
+        <div class="row sp"><div><span class="kick">FR-015 · Availability management</span><h1 class="h1" style="margin-top:6px">Availability</h1></div><div class="row"><a href="Availability.dc.html" class="ib" aria-label="Previous month">‹</a><b>December 2026</b><a href="Availability.dc.html" class="ib" aria-label="Next month">›</a></div></div>
+        <sc-if value="{{ s.saved }}" hint-placeholder-val="{{ false }}"><div class="alert a-ok"><b>✓</b><span>Saved. 22–24 Dec are now blocked and hidden from date searches.</span></div></sc-if>
+        <sc-if value="{{ s.conflict }}" hint-placeholder-val="{{ false }}"><div class="alert a-er"><b>!</b><span>12–15 Dec have a confirmed booking (SL-B-1093) and can't be blocked. Cancel the booking first if you really need to.</span></div></sc-if>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start">
+          <div class="box" style="grid-column:span 2">
+            <div class="cal bigcal"><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b><b>Sat</b><b>Sun</b>
+              <span class="x">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="blk">6</span><span class="blk">7</span><span class="blk">8</span><span>9</span><span>10</span><span>11</span><span class="bk">12</span><span class="bk">13</span><span class="bk">14</span><span class="{{ c15 }}">15</span><span class="bk">16</span><span class="bk">17</span><span class="bk">18</span><span class="bk">19</span><span class="bk">20</span><span>21</span><span class="{{ sel }}">22</span><span class="{{ sel }}">23</span><span class="{{ sel }}">24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+            </div>
+            <div class="row" style="gap:14px;margin-top:14px;font-size:13px"><span class="row" style="gap:6px"><i class="sw" style="width:16px;height:16px;background:var(--sf)"></i>Available</span><span class="row" style="gap:6px"><i class="sw" style="width:16px;height:16px;background:var(--gs)"></i>Booked</span><span class="row" style="gap:6px"><i class="sw" style="width:16px;height:16px;background:repeating-linear-gradient(45deg,var(--alt) 0 4px,var(--sf) 4px 8px)"></i>Blocked by you</span><span class="row" style="gap:6px"><i class="sw" style="width:16px;height:16px;background:var(--reds)"></i>Selected</span></div>
+          </div>
+          <aside class="col" style="gap:16px">
+            <sc-if value="{{ s.blocking }}" hint-placeholder-val="{{ false }}"><div class="card col" style="gap:12px"><b>22 – 24 Dec selected</b><label class="fld">Reason (only you see this)<select class="in"><option>Family wedding</option><option>Dry cleaning</option><option>Alteration</option></select></label><div class="row"><a href="Availability.dc.html" class="btn btn-p btn-sm">Block these dates</a><a href="Availability.dc.html" class="btn btn-l xs">Clear</a></div></div></sc-if>
+            <div class="box col" style="gap:10px"><b>Rental rules</b><label class="fld">Minimum rental<select class="in"><option>3 days</option></select></label><label class="fld">Gap between rentals<select class="in"><option>1 day (cleaning)</option></select></label><label class="chk sm"><input type="checkbox" checked>Accept requests up to 60 days ahead</label></div>
+            <div class="box col" style="gap:8px"><b class="sm">Bookings this month</b><div class="row sp sm"><span>12–15 Dec · Ayesha K.</span><span class="bdg b-ok">Confirmed</span></div><div class="row sp sm"><span>16–20 Dec · Sidra M.</span><span class="bdg b-of">Payment pending</span></div></div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["month","blocking","conflict","saved"],"default":"month"},"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'month';
+    const s = { blocking: st === 'blocking', conflict: st === 'conflict', saved: st === 'saved' };
+    return { s, sel: s.blocking ? 'r' : (s.saved ? 'blk' : ''), c15: s.conflict ? 'r' : 'bk' };
+  }
+}
+</script>
+</body>
+</html>

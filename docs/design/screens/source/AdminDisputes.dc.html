@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Disputes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.dc{display:grid;grid-template-columns:72px minmax(0,1fr) 160px auto;gap:18px;align-items:center;padding:16px;background:var(--sf);border:1px solid var(--bd)}@container (max-width:760px){.dc{grid-template-columns:56px minmax(0,1fr)}.dc>*:nth-child(n+3){grid-column:1/-1}}</style>
+</helmet>
+<div class="scr" style="min-height:1100px">
+  <div class="stripe"></div>
+  <div class="dash">
+    <div class="hide-m" style="flex:0 0 260px"><dc-import name="Side" role="admin" active="disp" hint-size="260px,1100px"></dc-import></div>
+    <main class="main">
+      <div class="pad col" style="gap:20px">
+        <div><span class="kick">FR-051 · FR-064 · Damage and rental disputes</span><h1 class="h1" style="margin-top:6px">Disputes</h1></div>
+        <div class="tabs"><span class="{{ t1 }}">Open ({{ openN }})</span><span class="{{ t2 }}">Resolved (17)</span></div>
+        <sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}"><div class="box empty"><div class="ei" style="background:var(--oks);color:var(--ok)"><svg class="ic ic24" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><h2 class="h3">No reported issues</h2><p class="mut">There are no open damage reports or disputes.</p></div></sc-if>
+        <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}"><div class="col" style="gap:12px"><sc-for list="{{ rows }}" as="r" hint-placeholder-count="3"><div class="dc"><div class="ph" style="padding:0;outline-offset:-5px"></div><div><b>{{ r.o }}</b><div class="xs mut">{{ r.id }} · {{ r.w }}</div><p class="sm" style="margin-top:4px">{{ r.t }}</p></div><div class="col" style="gap:4px"><span class="bdg {{ r.b }}" style="align-self:flex-start">{{ r.s }}</span><span class="xs mut">{{ r.a }}</span></div><a href="DisputeDetail.dc.html" class="btn {{ r.bc }} btn-sm">{{ r.act }}</a></div></sc-for></div></sc-if>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["open","resolved","empty"],"default":"open"},"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'open';
+    const s = { empty: st === 'empty' };
+    const O = [['Mehndi Gharara Set','SL-B-1093','Ayesha K. ↔ Noor Boutique','Provider: tear near dupatta border, 4 cm.','b-er','Damage reported','Claim PKR 2,500 · 1 day old','Review','btn-p'],['Blush Saree','SL-B-1052','Sana R. ↔ Noor Boutique','Customer: deposit not released after clean return.','b-wa','Under review','Deposit PKR 5,000 · 3 days old','Continue','btn-s'],['Tilla Gharara','SL-B-1060','Hira M. ↔ Zari House','Provider: outfit not returned, 2 days overdue.','b-er','Late return','Deposit PKR 15,000 · today','Review','btn-p']];
+    const R = [['Kalidar Frock','SL-B-0902','Ayesha K. ↔ Rang Studio','Stain on hem.','b-ok','Resolved','PKR 1,500 to provider','View','btn-s'],['Pearl Pishwas','SL-B-0870','Sidra M. ↔ Noor Boutique','Missing belt.','b-ok','Resolved','Full deposit to customer','View','btn-s']];
+    const src = st === 'resolved' ? R : st === 'empty' ? [] : O;
+    return { s, hasRows: !s.empty, openN: s.empty ? 0 : 3, t1: st === 'resolved' ? '' : 'on', t2: st === 'resolved' ? 'on' : '',
+      rows: src.map(r => ({ o: r[0], id: r[1], w: r[2], t: r[3], b: r[4], s: r[5], a: r[6], act: r[7], bc: r[8] })) };
+  }
+}
+</script>
+</body>
+</html>

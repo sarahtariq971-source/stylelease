@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All popups and dialogs</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.mg .scrim{min-height:420px;padding:28px 20px}.n{font:600 11px/1 var(--fs);background:var(--ink);color:#fff;padding:3px 6px;margin-bottom:8px;display:inline-block}</style>
+</helmet>
+<div class="scr" style="width:1400px;padding:48px;background:#efe8dd">
+  <div class="kick">Shared · centred dialogs on web, bottom sheets on mobile · Escape closes · focus starts on the first button</div>
+  <h1 class="h1" style="margin:8px 0 28px">All popups and dialogs</h1>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
+    <h2 class="h3" style="margin:32px 0 14px">{{ g.t }}</h2>
+    <div class="mg"><sc-for list="{{ g.items }}" as="m" hint-placeholder-count="6"><div><span class="n">{{ m.n }} · {{ m.k }}</span><div class="scrim"><div class="modal" role="dialog" aria-label="{{ m.h }}">
+      <sc-if value="{{ m.orn }}" hint-placeholder-val="{{ false }}"><div class="orn" style="margin:0 auto 12px"><i></i></div></sc-if>
+      <h3 class="h3" style="margin-bottom:8px">{{ m.h }}</h3>
+      <p class="sm mut">{{ m.d }}</p>
+      <sc-if value="{{ m.sel }}" hint-placeholder-val="{{ false }}"><label class="fld" style="margin-top:14px">{{ m.sel }}<select class="in"><option>{{ m.opt }}</option></select></label></sc-if>
+      <sc-if value="{{ m.ta }}" hint-placeholder-val="{{ false }}"><label class="fld" style="margin-top:12px">{{ m.ta }}<textarea class="in" style="min-height:80px">{{ m.tav }}</textarea></label></sc-if>
+      <sc-if value="{{ m.radios }}" hint-placeholder-val="{{ false }}"><div class="col" style="gap:8px;margin-top:12px"><sc-for list="{{ m.radios }}" as="r" hint-placeholder-count="3"><label class="chk"><input type="radio" name="{{ m.n }}">{{ r }}</label></sc-for></div></sc-if>
+      <sc-if value="{{ m.ph }}" hint-placeholder-val="{{ false }}"><div class="row" style="margin-top:12px;gap:8px"><div class="ph sq" style="width:70px;padding:0;outline-offset:-4px"></div><label class="ph sq" style="width:70px;border:1.5px dashed var(--bds);outline:0;padding:0">+</label></div></sc-if>
+      <sc-if value="{{ m.chk }}" hint-placeholder-val="{{ false }}"><label class="chk xs" style="margin-top:12px"><input type="checkbox">{{ m.chk }}</label></sc-if>
+      <div class="row end" style="margin-top:20px"><button class="btn btn-l">{{ m.no }}</button><button class="btn {{ m.yc }}">{{ m.yes }}</button></div>
+    </div></div></div></sc-for></div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"int","default":431},"$preview":{"width":1400,"height":4200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let n = this.props.start ?? 431;
+    const M = (k,h,d,no,yes,yc,x) => Object.assign({ k, h, d, no, yes, yc }, x || {});
+    const G = [
+      ['Accounts and privacy', [
+        M('Confirm','Log out of StyleLease?','You will need your email and password to log back in.','Stay','Log out','btn-p'),
+        M('Session','Your session expired','For your security we logged you out after 30 minutes of inactivity.','Close','Log in again','btn-p'),
+        M('Permission','Allow location?','We use your location only to show outfits near you and their distance. You can type an area instead.','Type my area','Allow location','btn-p'),
+        M('Login gate','Log in to continue','You need an account to request rentals and use the AI studio.','Not now','Log in','btn-p',{ chk: 'New here? Sign up takes 1 minute' }),
+        M('Destructive','Delete your account?','This removes your profile, photos, measurements and history. It can’t be undone. Not possible while you have an active rental.','Keep account','Delete account','btn-d',{ ta: 'Type DELETE to confirm', tav: '' }),
+        M('Destructive','Delete your measurements?','Virtual try-on will ask for them again.','Cancel','Delete','btn-d'),
+        M('Unsaved','Discard your changes?','You have unsaved edits on this page.','Keep editing','Discard','btn-d')
+      ]],
+      ['AI features', [
+        M('Consent','Use this photo for undertone detection?','The photo is analysed only to classify your undertone and is never shown to providers. It is deleted after analysis.','Cancel','Agree and continue','btn-p',{ ph: 1 }),
+        M('Consent','Use your photo for virtual try-on?','Your photo and measurements are processed to create a private preview. Previews are deleted after 24 hours unless saved.','Cancel','Agree','btn-p'),
+        M('Info','Is the preview exact?','No. Try-on is an AI preview to help you choose. Fit and colour can differ in real life.','Close','Got it','btn-p'),
+        M('Reference','Size guide · Mehndi Gharara Set','Size M fits bust 34–35 in, waist 28–29 in, hips 37–38 in, kurti length 38 in. Your saved size: M.','Close','Use my measurements','btn-s',{ orn: 1 })
+      ]],
+      ['Booking and handover (customer)', [
+        M('Destructive','Cancel this request?','Noor Boutique hasn’t replied yet. Nothing has been charged.','Keep request','Cancel request','btn-d'),
+        M('Destructive','Cancel this booking?','You’ll get PKR 11,500 (rent and deposit) back within 5 working days. Cancelling is only possible before handover.','Keep booking','Cancel booking','btn-d',{ sel: 'Reason', opt: 'Event date changed' }),
+        M('Warning','Leave payment?','Your request stays accepted, but the dates are released if you don’t pay within 11 h 42 min.','Stay and pay','Leave','btn-s'),
+        M('Confirm','Confirm you received the outfit?','This starts your rental and records the handover time. Upload your photos first.','Not yet','Confirm handover','btn-p'),
+        M('Form','Report damage or a problem','Tell us what happened during the rental. Photos help the admin decide.','Cancel','Send report','btn-d',{ sel: 'Problem', opt: 'Item damaged', ta: 'What happened?', tav: 'A bead strand came loose on the dupatta while dancing.', ph: 1 }),
+        M('Form','Respond to the damage claim','Your response and photos are shown to the admin reviewing dispute D-031.','Cancel','Send response','btn-p',{ ta: 'Your side', tav: 'The border was already loose at pickup.', ph: 1 }),
+        M('Form','Report this listing','Reports are reviewed by the StyleLease admin team. The provider won’t see your name.','Cancel','Send report','btn-d',{ radios: ['Photos are misleading','Wrong size or details','Inappropriate content','Duplicate or fake listing'] }),
+        M('Viewer','Photo 2 of 4','Mehndi Gharara Set · back view. Pinch or scroll to zoom.','Close','Next photo','btn-s',{ ph: 1 })
+      ]],
+      ['Provider', [
+        M('Confirm','Accept this request?','Ayesha K. · 12–15 Dec · pickup. She has 12 hours to pay; the dates are held until then.','Cancel','Accept','btn-p'),
+        M('Form','Reject this request?','Ayesha K. will be notified. Nothing is charged.','Cancel','Reject','btn-d',{ sel: 'Reason (shared with customer)', opt: 'Outfit is being altered' }),
+        M('Destructive','Remove this listing?','"Tissue Kurta Set" will disappear from search. Past bookings and reviews are kept.','Cancel','Remove','btn-d'),
+        M('Confirm','Mark as handed over?','4 before photos are saved. The rental becomes active now.','Cancel','Mark handed over','btn-p'),
+        M('Confirm','Release the deposit?','You confirm the outfit came back in the same condition. PKR 6,000 goes back to Ayesha K.','Cancel','Release deposit','btn-p'),
+        M('Confirm','Block 22–24 Dec?','Customers won’t be able to request these dates.','Cancel','Block dates','btn-p')
+      ]],
+      ['Admin', [
+        M('Confirm','Change Hira A.’s role?','Customer → Clothing provider. She will be able to create listings. This is logged.','Cancel','Change role','btn-p'),
+        M('Destructive','Suspend Bilal T.?','He can’t log in and his 2 listings are hidden. Active rentals continue.','Cancel','Suspend','btn-d',{ ta: 'Reason (logged, sent to user)', tav: 'Repeated duplicate listings after warning.' }),
+        M('Destructive','Remove listing SL-L-2210?','The provider is notified with your note. 1 future booking will be cancelled and refunded.','Cancel','Remove listing','btn-d'),
+        M('Confirm','Resolve dispute D-031?','PKR 1,500 to Noor Boutique, PKR 4,500 refunded to Ayesha K. Both are notified. This can’t be undone.','Back','Resolve','btn-p'),
+        M('Destructive','Cancel and refund SL-B-1093?','Rent and deposit (PKR 11,500) are refunded and the dates released.','Back','Cancel booking','btn-d',{ sel: 'Reason', opt: 'Provider unavailable' })
+      ]]
+    ];
+    const groups = G.map(([t, items]) => ({ t, items: items.map(m => Object.assign({ n: '#' + (n++), orn: false, sel: '', ta: '', radios: null, ph: false, chk: '' }, m)) }));
+    return { groups };
+  }
+}
+</script>
+</body>
+</html>

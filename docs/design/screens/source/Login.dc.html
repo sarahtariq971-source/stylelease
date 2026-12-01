@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log in</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="scr" style="min-height:860px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));flex:1">
+    <div class="hide-m" style="position:relative;background:var(--alt);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:center">
+      <div class="jaali"></div>
+      <div class="ph w" style="grid-row:span 2;aspect-ratio:auto;min-height:420px">Model photo · bridal lehenga</div>
+      <div class="ph sq">Model photo · gharara</div>
+      <div class="ph sq">Model photo · Eid suit</div>
+      <div class="card" style="grid-column:span 2;display:flex;gap:16px;align-items:center">
+        <div class="kick" style="white-space:nowrap">Why rent</div>
+        <p class="sm">Wear designer outfits for 3, 5 or 7 days. Every rental has a refundable deposit and photo-checked condition.</p>
+      </div>
+    </div>
+    <div style="display:grid;place-items:center;padding:48px 24px">
+      <div style="width:100%;max-width:420px" class="col">
+        <a class="logo" href="Landing.dc.html" style="align-self:center;margin-bottom:6px">Style<i>Lease</i></a>
+        <div class="ctr"><h1 class="h2">Welcome back</h1><p class="mut sm" style="margin-top:6px">Log in as a customer, clothing provider or admin. We open the right dashboard for you.</p><div class="orn"><i></i></div></div>
+        <sc-if value="{{ s.expired }}" hint-placeholder-val="{{ false }}"><div class="alert a-wa"><b>!</b><span>Your session expired after 30 minutes of inactivity. Please log in again to continue.</span></div></sc-if>
+        <sc-if value="{{ s.loggedout }}" hint-placeholder-val="{{ false }}"><div class="alert a-ok"><b>✓</b><span>You have logged out safely.</span></div></sc-if>
+        <sc-if value="{{ s.wrong }}" hint-placeholder-val="{{ false }}"><div class="alert a-er"><b>!</b><span>Email or password is incorrect. 3 attempts left before a 15-minute lock.</span></div></sc-if>
+        <sc-if value="{{ s.suspended }}" hint-placeholder-val="{{ false }}"><div class="alert a-er"><b>!</b><span>This account is suspended by the admin team. Contact support@stylelease.pk to appeal.</span></div></sc-if>
+        <sc-if value="{{ s.locked }}" hint-placeholder-val="{{ false }}"><div class="alert a-wa"><b>!</b><span>Too many failed attempts. Try again in 14:52, or reset your password.</span></div></sc-if>
+        <label class="fld {{ emailCls }}">Email<input class="in {{ focusCls }}" type="email" value="{{ email }}" placeholder="you@example.com"><sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}"><span class="msg">Enter your email address</span></sc-if></label>
+        <label class="fld {{ passCls }}">Password<input class="in" type="password" value="{{ pass }}" placeholder="Your password"><sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}"><span class="msg">Enter your password</span></sc-if></label>
+        <div class="row sp sm"><label class="chk"><input type="checkbox" checked>Keep me logged in</label><a href="ForgotReset.dc.html">Forgot password?</a></div>
+        <sc-if value="{{ s.loading }}" hint-placeholder-val="{{ false }}"><button class="btn btn-p btn-w" disabled><span class="spin" style="width:18px;height:18px;border-width:2px"></span>Logging in…</button></sc-if>
+        <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}"><a href="Home.dc.html" class="btn {{ btnCls }} btn-w">Log in</a></sc-if>
+        <p class="sm ctr mut">New to StyleLease? <a href="Register.dc.html">Create an account</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["default","loading","empty","wrong","locked","suspended","expired","loggedout"],"default":"default"},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'default';
+    const s = {}; ['loading','empty','wrong','locked','suspended','expired','loggedout'].forEach(k => s[k] = st === k);
+    const filled = ['loading','wrong','locked','suspended'].includes(st);
+    return {
+      s, notLoading: st !== 'loading',
+      email: filled ? 'ayesha.khan@gmail.com' : '', pass: filled ? 'password1' : '',
+      emailCls: st === 'empty' || st === 'wrong' ? 'err' : '', passCls: st === 'empty' || st === 'wrong' ? 'err' : '',
+      focusCls: st === 'default' ? 'foc' : '',
+      btnCls: st === 'locked' || st === 'suspended' ? 'btn-x' : 'btn-p'
+    };
+  }
+}
+</script>
+</body>
+</html>

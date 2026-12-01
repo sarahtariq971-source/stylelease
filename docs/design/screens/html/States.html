@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>System pages and inline states</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/sl.css"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.sh{width:2800px;padding:56px;background:#efe8dd;font-family:var(--fs);color:var(--ink)}.grp{margin-bottom:64px}.grp h2{font:600 40px/1.1 var(--fd);margin:0 0 6px}.cells{display:flex;flex-wrap:wrap;gap:36px 32px;margin-top:24px;align-items:flex-start}.cap{font-size:14px;margin-bottom:8px}.cap b{display:inline-block;min-width:44px;background:var(--ink);color:#fff;text-align:center;padding:2px 6px;margin-right:8px;font-size:12px}.web{width:640px;height:410px;overflow:hidden;background:var(--bg);border:1px solid var(--bd)}.web>div{width:1280px;transform:scale(.5);transform-origin:0 0}.mob{width:293px;height:633px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 0 0 6px #e3d9cb;background:var(--bg)}.mob>div{width:390px;height:844px;overflow:auto;transform:scale(.75);transform-origin:0 0}.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}</style>
+<style>body{margin:0}</style></head><body>
+
+<div class="sh">
+  <div class="kick">Shared · error pages, offline, maintenance, access control (FR-004, NFR security), loading</div>
+  <h1 style="font:600 64px/1 var(--fd);margin:10px 0 56px">System pages and inline states</h1>
+  <div class="grp"><h2>System pages</h2>
+    <div class="cells"><div><div class="cap"><b>#461</b>404 not found · web</div><div class="web"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    
+    
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)">404</div>
+        <span class="kick">Page not found</span>
+        <h1 class="h1">This page has gone to another wedding</h1>
+        <p class="mut">The link may be old, or the outfit was removed by its provider.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="Browse.dc.html" class="btn btn-p">Browse outfits</a><a href="Landing.dc.html" class="btn btn-l">Go home</a></div>
+        <p class="xs mut"></p>
+      </div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div><div><div class="cap"><b>#462</b>500 server error · web</div><div class="web"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    
+    
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)">500</div>
+        <span class="kick">Server error</span>
+        <h1 class="h1">Something went wrong on our side</h1>
+        <p class="mut">Your bookings and payments are safe. Please try again in a moment.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="Main.dc.html" class="btn btn-p">Try again</a><a href="Landing.dc.html" class="btn btn-l">Go home</a></div>
+        <p class="xs mut">Error ID: 7f3a-91c2 · share it with support</p>
+      </div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div><div><div class="cap"><b>#463</b>Offline · web</div><div class="web"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    
+    
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)"></div>
+        <span class="kick">No connection</span>
+        <h1 class="h1">You’re offline</h1>
+        <p class="mut">Check your Wi-Fi or mobile data. We’ll reload this page when you’re back.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="Main.dc.html" class="btn btn-p">Retry</a><a href="Landing.dc.html" class="btn btn-l">Go home</a></div>
+        <p class="xs mut"></p>
+      </div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div><div><div class="cap"><b>#464</b>Maintenance · web</div><div class="web"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    
+    
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)"></div>
+        <span class="kick">Scheduled maintenance</span>
+        <h1 class="h1">Back by 2:30 am</h1>
+        <p class="mut">We’re updating StyleLease. Active rentals and deposits are not affected.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="Main.dc.html" class="btn btn-p">Check again</a><a href="Landing.dc.html" class="btn btn-l">Status page</a></div>
+        <p class="xs mut">Started 2:00 am · about 30 minutes</p>
+      </div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div><div><div class="cap"><b>#465</b>403 access denied · web</div><div class="web"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    
+    
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)">403</div>
+        <span class="kick">Access denied</span>
+        <h1 class="h1">You don’t have access to this page</h1>
+        <p class="mut">This area is for administrators. If you think this is a mistake, contact the StyleLease team.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="Home.dc.html" class="btn btn-p">Go to my dashboard</a><a href="Landing.dc.html" class="btn btn-l">Log in as someone else</a></div>
+        <p class="xs mut"></p>
+      </div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div><div><div class="cap"><b>#466</b>Unsupported browser · web</div><div class="web"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    
+    
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)"></div>
+        <span class="kick">Unsupported browser</span>
+        <h1 class="h1">Please update your browser</h1>
+        <p class="mut">StyleLease works on the latest Chrome, Firefox, Edge and Safari.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="HowItWorks.dc.html" class="btn btn-p">How to update</a><a href="Landing.dc.html" class="btn btn-l">Continue anyway</a></div>
+        <p class="xs mut"></p>
+      </div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div><div><div class="cap"><b>#467</b>App loading · web</div><div class="web"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    <div class="col" style="align-items:center;gap:18px;position:relative"><div class="logo" style="font-size:40px">Style<i>Lease</i></div><div class="bar" style="width:220px"><i style="width:45%"></i></div><p class="xs mut">Loading…</p></div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div></div>
+    <div class="cells"><div><div class="cap"><b>#468</b>404 not found · mobile</div><div class="mob"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    
+    
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)">404</div>
+        <span class="kick">Page not found</span>
+        <h1 class="h1">This page has gone to another wedding</h1>
+        <p class="mut">The link may be old, or the outfit was removed by its provider.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="Browse.dc.html" class="btn btn-p">Browse outfits</a><a href="Landing.dc.html" class="btn btn-l">Go home</a></div>
+        <p class="xs mut"></p>
+      </div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div><div><div class="cap"><b>#469</b>500 server error · mobile</div><div class="mob"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    
+    
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)">500</div>
+        <span class="kick">Server error</span>
+        <h1 class="h1">Something went wrong on our side</h1>
+        <p class="mut">Your bookings and payments are safe. Please try again in a moment.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="Main.dc.html" class="btn btn-p">Try again</a><a href="Landing.dc.html" class="btn btn-l">Go home</a></div>
+        <p class="xs mut">Error ID: 7f3a-91c2 · share it with support</p>
+      </div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div><div><div class="cap"><b>#470</b>Offline · mobile</div><div class="mob"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    
+    
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)"></div>
+        <span class="kick">No connection</span>
+        <h1 class="h1">You’re offline</h1>
+        <p class="mut">Check your Wi-Fi or mobile data. We’ll reload this page when you’re back.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="Main.dc.html" class="btn btn-p">Retry</a><a href="Landing.dc.html" class="btn btn-l">Go home</a></div>
+        <p class="xs mut"></p>
+      </div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div><div><div class="cap"><b>#471</b>Maintenance · mobile</div><div class="mob"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    
+    
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)"></div>
+        <span class="kick">Scheduled maintenance</span>
+        <h1 class="h1">Back by 2:30 am</h1>
+        <p class="mut">We’re updating StyleLease. Active rentals and deposits are not affected.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="Main.dc.html" class="btn btn-p">Check again</a><a href="Landing.dc.html" class="btn btn-l">Status page</a></div>
+        <p class="xs mut">Started 2:00 am · about 30 minutes</p>
+      </div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div><div><div class="cap"><b>#472</b>403 access denied · mobile</div><div class="mob"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    
+    
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)">403</div>
+        <span class="kick">Access denied</span>
+        <h1 class="h1">You don’t have access to this page</h1>
+        <p class="mut">This area is for administrators. If you think this is a mistake, contact the StyleLease team.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="Home.dc.html" class="btn btn-p">Go to my dashboard</a><a href="Landing.dc.html" class="btn btn-l">Log in as someone else</a></div>
+        <p class="xs mut"></p>
+      </div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div><div><div class="cap"><b>#473</b>Unsupported browser · mobile</div><div class="mob"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    
+    
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)"></div>
+        <span class="kick">Unsupported browser</span>
+        <h1 class="h1">Please update your browser</h1>
+        <p class="mut">StyleLease works on the latest Chrome, Firefox, Edge and Safari.</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="HowItWorks.dc.html" class="btn btn-p">How to update</a><a href="Landing.dc.html" class="btn btn-l">Continue anyway</a></div>
+        <p class="xs mut"></p>
+      </div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div><div><div class="cap"><b>#474</b>App loading · mobile</div><div class="mob"><div>
+
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    <div class="col" style="align-items:center;gap:18px;position:relative"><div class="logo" style="font-size:40px">Style<i>Lease</i></div><div class="bar" style="width:220px"><i style="width:45%"></i></div><p class="xs mut">Loading…</p></div>
+    
+  </div>
+  <div class="stripe"></div>
+</div>
+</div></div></div></div>
+  </div>
+  <div class="grp"><h2>Inline states used on every screen</h2><p class="mut">Not separate pages: reuse these inside screens</p>
+    <div class="kit">
+      <div class="box col"><b class="caps">Field states</b><label class="fld">Default<input class="in" placeholder="Placeholder" style=""></label><label class="fld">Focused<input class="in foc" value="Typing…" style=""></label><label class="fld err">Error<input class="in" value="0312 45" style=""><span class="msg">Enter an 11-digit number</span></label><label class="fld okk">Valid<input class="in" value="0312 4567890" style=""><span class="msg">✓ Looks good</span></label><label class="fld">Disabled<input class="in" value="ayesha.khan@gmail.com" disabled="" style=""></label></div>
+      <div class="box col"><b class="caps">Buttons</b><button class="btn btn-p">Primary</button><button class="btn btn-p" disabled=""><span class="spin" style="width:18px;height:18px;border-width:2px"></span>Loading…</button><button class="btn btn-f">Festive offer</button><button class="btn btn-s">Secondary</button><button class="btn btn-d">Destructive</button><button class="btn btn-x">Disabled</button><a href="Main.dc.html" class="btn btn-l">Link</a></div>
+      <div class="box col"><b class="caps">Inline alerts</b><div class="alert a-ok"><b>✓</b><span>Saved.</span></div><div class="alert a-er"><b>!</b><span>Couldn't save. Try again.</span></div><div class="alert a-wa"><b>!</b><span>Payment window closes in 1 h.</span></div><div class="alert a-in"><b>i</b><span>Provider replies within 24 h.</span></div><div class="alert a-go"><span>Deposit returns after a clean return.</span></div></div>
+      <div class="box col"><b class="caps">Loading</b><div class="card col"><div class="sk" style="height:160px"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:40%"></div></div><div class="row"><div class="spin"></div><span class="sm mut">Spinner for actions</span></div><div class="bar"><i style="width:62%"></i></div><span class="xs mut">Progress bar for uploads and AI</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

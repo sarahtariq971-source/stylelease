@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.nt{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;padding:16px;border-bottom:1px solid var(--bd);align-items:start;text-decoration:none;color:var(--ink)}.nt.un{background:var(--sf);box-shadow:inset 3px 0 0 var(--red)}.ni{width:40px;height:40px;display:grid;place-items:center;font-weight:600}</style>
+</helmet>
+<div class="scr" style="min-height:1250px;position:relative">
+  <dc-import name="Nav" role="{{ role }}" ann="{{ false }}" hint-size="100%,96px"></dc-import>
+  <sc-if value="{{ s.dropdown }}" hint-placeholder-val="{{ false }}">
+    <div class="wrap sec-s"><h1 class="h2 mut" style="opacity:.35">Picked for your next event</h1><div class="g4" style="margin-top:20px;opacity:.35"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div></div>
+    <div style="position:absolute;top:92px;right:32px;width:400px;max-width:calc(100% - 24px);background:var(--sf);border:1px solid var(--bd);box-shadow:0 12px 32px rgba(74,59,50,.16);z-index:3">
+      <div class="row sp" style="padding:14px 16px;border-bottom:1px solid var(--bd)"><b>Notifications</b><a href="Notifications.dc.html" class="btn btn-l xs">Mark all read</a></div>
+      <sc-for list="{{ top }}" as="n" hint-placeholder-count="4"><a href="{{ n.href }}" class="nt {{ n.u }}" style="grid-template-columns:32px minmax(0,1fr);padding:12px 16px"><span class="ni" style="width:32px;height:32px;background:{{ n.bg }};color:{{ n.fg }}">{{ n.i }}</span><span><b class="sm">{{ n.t }}</b><span class="xs mut" style="display:block">{{ n.when }}</span></span></a></sc-for>
+      <a href="Notifications.dc.html" class="btn btn-l" style="display:flex;padding:12px">See all notifications</a>
+    </div>
+  </sc-if>
+  <sc-if value="{{ page }}" hint-placeholder-val="{{ true }}">
+    <div class="wrap sec-s" style="max-width:900px">
+      <div class="row sp"><div><span class="kick">In-app notifications</span><h1 class="h1" style="margin-top:6px">Notifications</h1></div><a href="Notifications.dc.html" class="btn btn-s btn-sm">Mark all as read</a></div>
+      <div class="tabs" style="margin-top:20px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><span class="{{ t.cls }}">{{ t.label }}</span></sc-for></div>
+      <sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}"><div class="empty"><div class="ei"><svg class="ic ic24" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg></div><h2 class="h3">You're all caught up</h2><p class="mut">Booking updates and reminders will appear here.</p></div></sc-if>
+      <sc-if value="{{ hasList }}" hint-placeholder-val="{{ true }}">
+        <div class="xs mut caps" style="margin-top:20px">Today</div>
+        <sc-for list="{{ list }}" as="n" hint-placeholder-count="6"><a href="{{ n.href }}" class="nt {{ n.u }}"><span class="ni" style="background:{{ n.bg }};color:{{ n.fg }}">{{ n.i }}</span><span><b class="sm">{{ n.t }}</b><span class="sm mut" style="display:block">{{ n.d }}</span><span class="xs mut">{{ n.when }}</span></span><span class="btn btn-l xs">{{ n.a }}</span></a></sc-for>
+        <a href="Notifications.dc.html" class="btn btn-l" style="margin-top:16px">Load older notifications</a>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["all","unread","reminders","provider","empty","dropdown"],"default":"all"},"$preview":{"width":1280,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'all';
+    const s = { empty: st === 'empty', dropdown: st === 'dropdown' };
+    const C = { ok: ['var(--oks)','var(--ok)','✓'], er: ['var(--ers)','var(--er)','!'], in: ['var(--infos)','var(--info)','i'], wa: ['var(--was)','var(--wa)','⏰'], fe: ['var(--reds)','var(--redi)','★'] };
+    const cust = [
+      ['ok','Booking accepted','Noor Boutique accepted Mehndi Gharara Set for 12–15 Dec. Pay within 12 hours.','10 min ago','Pay now','Checkout.dc.html',1,'b'],
+      ['wa','Pickup tomorrow','Mehndi Gharara Set · Fri 12 Dec, 4 pm at Main Bazar. Remember your handover photos.','1 h ago','View rental','RentalDetail.dc.html',1,'r'],
+      ['wa','Return due tomorrow','Velvet Shawl Suit is due back Tue 9 Dec by 6 pm.','3 h ago','Return details','RentalDetail.dc.html',1,'r'],
+      ['er','Request rejected','Zari House couldn’t accept Tilla Gharara. Nothing was charged.','Yesterday','Find similar','Browse.dc.html',0,'b'],
+      ['ok','Deposit refunded','PKR 6,000 for Eid Chikankari Suit is on its way to your card.','2 days ago','Details','RentalDetail.dc.html',0,'b'],
+      ['fe','How was your rental?','Rate Eid Chikankari Suit and Hira A.','2 days ago','Write review','WriteReview.dc.html',0,'v']
+    ];
+    const prov = [
+      ['in','New rental request','Ayesha K. wants Mehndi Gharara Set for 12–15 Dec. Reply within 24 hours.','5 min ago','Review','ProvRequests.dc.html',1,'b'],
+      ['ok','Payment received','Booking SL-B-1093 is confirmed. PKR 5,500 rent will be paid out after return.','40 min ago','View','ProvRequests.dc.html',1,'b'],
+      ['wa','Handover today','Ayesha K. picks up at 4 pm. Upload your handover photos.','2 h ago','Upload','ProvRequests.dc.html',1,'r'],
+      ['er','Listing flagged','"Red Velvet Lehenga" was reported and is hidden while an admin reviews it.','Yesterday','See listing','ProvListings.dc.html',0,'b'],
+      ['fe','New 5-star review','Mahnoor S. reviewed Mehndi Gharara Set.','3 days ago','Read','ProviderPublic.dc.html',0,'v']
+    ];
+    const base = st === 'provider' ? prov : cust;
+    let rows = base;
+    if (st === 'unread') rows = base.filter(r => r[6]);
+    if (st === 'reminders') rows = base.filter(r => r[7] === 'r');
+    const map = r => ({ bg: C[r[0]][0], fg: C[r[0]][1], i: C[r[0]][2], t: r[1], d: r[2], when: r[3], a: r[4], href: r[5], u: r[6] ? 'un' : '' });
+    const T = [['all','All'],['unread','Unread (3)'],['bookings','Bookings'],['reminders','Reminders']];
+    const tab = st === 'provider' || st === 'empty' ? 'all' : st;
+    return { s, page: !s.dropdown, role: st === 'provider' ? 'provider' : 'customer', hasList: !s.empty, list: rows.map(map), top: cust.slice(0,4).map(map), tabs: T.map(([k,l]) => ({ label: l, cls: k === tab ? 'on' : '' })) };
+  }
+}
+</script>
+</body>
+</html>

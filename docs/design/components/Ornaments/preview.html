@@ -1,0 +1,24 @@
+<!-- @dsCard group="Patterns" height=520 subtitle="Ajrak band, gota lace, festive stripe, jaali, gold-line photo" -->
+<div style="padding:20px;display:grid;gap:22px">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <pattern id="sl-ajrak" width="40" height="30" patternUnits="userSpaceOnUse">
+      <rect width="40" height="30" style="fill:var(--accent-soft)"/>
+      <path d="M20 4 30 15 20 26 10 15Z" style="fill:var(--pop-red)"/>
+      <path d="M20 9 25 15 20 21 15 15Z" style="fill:var(--accent-soft)"/>
+      <circle cx="20" cy="15" r="2" style="fill:var(--pop-orange)"/>
+      <circle cx="0" cy="15" r="3.2" style="fill:var(--pop-orange)"/><circle cx="40" cy="15" r="3.2" style="fill:var(--pop-orange)"/>
+      <circle cx="5" cy="5" r="1.4" style="fill:var(--primary)"/><circle cx="35" cy="5" r="1.4" style="fill:var(--primary)"/><circle cx="5" cy="25" r="1.4" style="fill:var(--primary)"/><circle cx="35" cy="25" r="1.4" style="fill:var(--primary)"/>
+    </pattern>
+    <pattern id="sl-jaali" width="48" height="48" patternUnits="userSpaceOnUse">
+      <g style="fill:none;stroke:var(--accent);stroke-width:.8;opacity:.5"><circle cx="0" cy="0" r="24"/><circle cx="48" cy="0" r="24"/><circle cx="0" cy="48" r="24"/><circle cx="48" cy="48" r="24"/><circle cx="24" cy="24" r="24"/><path d="M24 14 28 24 24 34 20 24Z"/></g>
+    </pattern>
+  </defs></svg>
+
+  <div><div class="sl-kicker">Ajrak band</div><svg class="sl-ajrak"><rect width="100%" height="100%" fill="url(#sl-ajrak)"/></svg></div>
+  <div><div class="sl-kicker">Gota lace edge</div><div class="sl-gota"></div></div>
+  <div><div class="sl-kicker">Festive stripe</div><div class="sl-stripe"></div></div>
+  <div style="display:grid;grid-template-columns:1fr 160px;gap:20px;align-items:stretch">
+    <div><div class="sl-kicker">Jaali lattice (behind one hero only)</div><div style="position:relative;height:150px;background:var(--bg);border:1px solid var(--border)"><svg class="sl-jaali"><rect width="100%" height="100%" fill="url(#sl-jaali)"/></svg></div></div>
+    <div><div class="sl-kicker">Gold-line photo</div><div class="sl-photo" style="height:150px;aspect-ratio:auto">Photo</div></div>
+  </div>
+</div>

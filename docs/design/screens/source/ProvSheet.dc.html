@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Provider all states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.sh{width:2800px;padding:56px;background:#efe8dd;font-family:var(--fs);color:var(--ink)}.grp{margin-bottom:64px}.grp h2{font:600 40px/1.1 var(--fd);margin:0 0 6px}.cells{display:flex;flex-wrap:wrap;gap:36px 32px;margin-top:24px;align-items:flex-start}.cap{font-size:14px;margin-bottom:8px}.cap b{display:inline-block;min-width:44px;background:var(--ink);color:#fff;text-align:center;padding:2px 6px;margin-right:8px;font-size:12px}.web{width:640px;overflow:hidden;background:var(--bg);border:1px solid var(--bd)}.web>div{width:1280px;transform:scale(.5);transform-origin:0 0}.mob{width:293px;height:633px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 0 0 6px #e3d9cb;background:var(--bg)}.mob>div{width:390px;height:844px;overflow:auto;transform:scale(.75);transform-origin:0 0}</style>
+</helmet>
+<div class="sh">
+  <div class="kick">Modules 2 and 4 · Clothing listing management and AI attribute detection · FR-011 to FR-029 · UC-02, UC-04 · plus provider side of M7</div>
+  <h1 style="font:600 64px/1 var(--fd);margin:10px 0 56px">Provider · every state, web and mobile</h1>
+  <div class="grp"><h2>Provider dashboard</h2>
+    <div class="cells"><sc-for list="{{ a }}" as="c" hint-placeholder-count="3"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:700px"><div><dc-import name="ProvDash" state="{{ c.state }}" hint-size="1280px,1400px"></dc-import></div></div></div></sc-for><sc-for list="{{ aM }}" as="c" hint-placeholder-count="3"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="ProvDash" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+  <div class="grp"><h2>My listings</h2><p class="mut">FR-016 update, FR-017 remove, FR-018 own listings only · Draft, Active, Booked, Flagged, Removed</p>
+    <div class="cells"><sc-for list="{{ b }}" as="c" hint-placeholder-count="5"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:600px"><div><dc-import name="ProvListings" state="{{ c.state }}" hint-size="1280px,1200px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ bM }}" as="c" hint-placeholder-count="5"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="ProvListings" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+  <div class="grp"><h2>Add / edit listing with AI detection</h2><p class="mut">FR-011 to FR-015 listing wizard · FR-025 to FR-029 AI type, colour, style, pattern · UC-04 alternative flow when detection fails</p>
+    <div class="cells"><sc-for list="{{ c }}" as="x" hint-placeholder-count="11"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · web</div><div class="web" style="height:750px"><div><dc-import name="AddListing" state="{{ x.state }}" hint-size="1280px,1500px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ cM }}" as="x" hint-placeholder-count="11"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · mobile</div><div class="mob"><div><dc-import name="AddListing" state="{{ x.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+  <div class="grp"><h2>Availability calendar</h2><p class="mut">FR-015</p>
+    <div class="cells"><sc-for list="{{ d }}" as="x" hint-placeholder-count="4"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · web</div><div class="web" style="height:550px"><div><dc-import name="Availability" state="{{ x.state }}" hint-size="1280px,1100px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ dM }}" as="x" hint-placeholder-count="4"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · mobile</div><div class="mob"><div><dc-import name="Availability" state="{{ x.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+  <div class="grp"><h2>Requests, handover and returns</h2><p class="mut">FR-044 accept or reject · FR-047 handover · FR-049 before/after photos · FR-050 damage report</p>
+    <div class="cells"><sc-for list="{{ e }}" as="x" hint-placeholder-count="6"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · web</div><div class="web" style="height:800px"><div><dc-import name="ProvRequests" state="{{ x.state }}" hint-size="1280px,1600px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ eM }}" as="x" hint-placeholder-count="6"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · mobile</div><div class="mob"><div><dc-import name="ProvRequests" state="{{ x.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"int","default":261},"$preview":{"width":2800,"height":10600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let n = this.props.start ?? 261;
+    const mk = (pairs) => [pairs.map(([state,label]) => ({ state, label, n: '#' + (n++) })), pairs.map(([state,label]) => ({ state, label, n: '#' + (n++) }))];
+    const [a, aM] = mk([['default','Overview'],['new','New provider'],['loading','Loading']]);
+    const [b, bM] = mk([['all','All listings'],['drafts','Drafts'],['flagged','Flagged'],['empty','No listings'],['deleted','Removed + undo']]);
+    const [c, cM] = mk([['photos','Add photos'],['uploaded','Photos ready'],['analyzing','AI analysing'],['aifail','Detection failed'],['detected','AI attributes to confirm'],['details','Details'],['pricing','Price, deposit, handover'],['validation','Missing fields'],['review','Preview'],['published','Published'],['edit','Edit existing']]);
+    const [d, dM] = mk([['month','Month view'],['blocking','Blocking dates'],['conflict','Booked-date conflict'],['saved','Saved']]);
+    const [e, eM] = mk([['requests','New request'],['handover','Handover photos'],['active','Rental out'],['returncheck','Check return'],['damage','Report damage'],['empty','No requests']]);
+    return { a, aM, b, bM, c, cM, d, dM, e, eM };
+  }
+}
+</script>
+</body>
+</html>

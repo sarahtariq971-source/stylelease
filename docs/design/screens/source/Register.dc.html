@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Register</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="scr" style="min-height:1200px">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><span class="sm mut">Have an account? <a href="Login.dc.html">Log in</a></span></div>
+  <div class="gota"></div>
+  <div class="wrap sec" style="max-width:860px">
+    <div class="steps" style="margin-bottom:28px"><span class="{{ st1 }}">Choose role</span><span class="{{ st2 }}">Your details</span><span class="{{ st3 }}">Verify email</span></div>
+
+    <sc-if value="{{ s.role }}" hint-placeholder-val="{{ true }}">
+      <div class="ctr"><span class="kick">Step 1 of 3</span><h1 class="h1" style="margin-top:8px">How will you use StyleLease?</h1><p class="mut" style="margin-top:8px">You can only pick one role per account. Admin accounts are created by the StyleLease team.</p><div class="orn"><i></i></div></div>
+      <div class="g2" style="margin-top:32px">
+        <a href="Register.dc.html" class="card" style="text-decoration:none;color:var(--ink);padding:28px;box-shadow:inset 0 0 0 4px var(--sf),inset 0 0 0 5px var(--red);border-color:var(--red)">
+          <span class="bdg b-new">Selected</span>
+          <h2 class="h3" style="margin:14px 0 8px">I want to rent outfits</h2>
+          <p class="sm mut">Customer · search outfits near you, use the AI studio, book and pay online.</p>
+        </a>
+        <a href="Register.dc.html" class="card" style="text-decoration:none;color:var(--ink);padding:28px">
+          <span class="bdg b-mu">Clothing provider</span>
+          <h2 class="h3" style="margin:14px 0 8px">I want to lend my outfits</h2>
+          <p class="sm mut">For individual women and boutiques · list outfits, set prices and dates, manage rental requests.</p>
+        </a>
+      </div>
+      <div class="row end" style="margin-top:28px"><a href="Register.dc.html" class="btn btn-p btn-wm">Continue</a></div>
+    </sc-if>
+
+    <sc-if value="{{ form }}" hint-placeholder-val="{{ false }}">
+      <div class="row sp"><div><span class="kick">Step 2 of 3 · {{ roleLabel }}</span><h1 class="h2" style="margin-top:8px">Create your account</h1></div><a href="Register.dc.html" class="btn btn-l">Change role</a></div>
+      <sc-if value="{{ s.exists }}" hint-placeholder-val="{{ false }}"><div class="alert a-er" style="margin-top:20px"><b>!</b><span>An account with ayesha.khan@gmail.com already exists. <a href="Login.dc.html">Log in</a> or <a href="ForgotReset.dc.html">reset your password</a>.</span></div></sc-if>
+      <sc-if value="{{ s.errors }}" hint-placeholder-val="{{ false }}"><div class="alert a-er" style="margin-top:20px"><b>!</b><span>Please fix the 4 highlighted fields.</span></div></sc-if>
+      <div class="g2" style="margin-top:24px">
+        <label class="fld {{ e.name }}">Full name<input class="in" value="{{ v.name }}" placeholder="e.g. Ayesha Khan"><sc-if value="{{ s.errors }}" hint-placeholder-val="{{ false }}"><span class="msg">Enter your full name</span></sc-if></label>
+        <label class="fld {{ e.email }}">Email<input class="in" value="{{ v.email }}" placeholder="you@example.com"><span class="msg">{{ m.email }}</span></label>
+        <label class="fld {{ e.phone }}">Mobile number<input class="in" value="{{ v.phone }}" placeholder="03XX XXXXXXX"><span class="msg">{{ m.phone }}</span></label>
+        <label class="fld">City<select class="in"><option>Wah Cantt</option><option>Islamabad</option><option>Rawalpindi</option><option>Lahore</option></select></label>
+        <sc-if value="{{ s.provider }}" hint-placeholder-val="{{ false }}">
+          <label class="fld">Provider type<div class="seg"><span>Individual</span><span class="on">Boutique</span></div></label>
+          <label class="fld">Boutique name<input class="in" value="Noor Boutique"><span class="msg">Shown to customers on your storefront</span></label>
+        </sc-if>
+        <label class="fld {{ e.pass }}">Password<input class="in" type="password" value="{{ v.pass }}" placeholder="At least 8 characters"><sc-if value="{{ showMeter }}" hint-placeholder-val="{{ false }}"><div class="bar"><i style="width:{{ meterW }};background:{{ meterC }}"></i></div></sc-if><span class="msg">{{ m.pass }}</span></label>
+        <label class="fld {{ e.pass2 }}">Confirm password<input class="in" type="password" value="{{ v.pass2 }}"><span class="msg">{{ m.pass2 }}</span></label>
+      </div>
+      <label class="chk {{ e.terms }}" style="margin-top:20px"><input type="checkbox" checked="{{ termsOn }}"><span>I agree to the <a href="HowItWorks.dc.html">Terms</a>, <a href="HowItWorks.dc.html">Privacy policy</a> and the deposit and damage rules.<sc-if value="{{ s.errors }}" hint-placeholder-val="{{ false }}"><br><span style="color:var(--er)">You must accept the terms to continue</span></sc-if></span></label>
+      <div class="row sp" style="margin-top:28px">
+        <span class="xs mut">Your password is stored with secure hashing. We never share your number.</span>
+        <sc-if value="{{ s.loading }}" hint-placeholder-val="{{ false }}"><button class="btn btn-p btn-wm" disabled><span class="spin" style="width:18px;height:18px;border-width:2px"></span>Creating account…</button></sc-if>
+        <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}"><a href="Register.dc.html" class="btn btn-p btn-wm">Create account</a></sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s.verify }}" hint-placeholder-val="{{ false }}">
+      <div class="card ctr" style="padding:48px 28px">
+        <div class="empty" style="padding:0"><div class="ei"><svg class="ic ic24" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div></div>
+        <span class="kick" style="display:block;margin-top:16px">Step 3 of 3</span>
+        <h1 class="h2" style="margin-top:8px">Check your email</h1>
+        <p class="mut" style="margin:10px auto 0;max-width:46ch">We sent a confirmation link to <b>ayesha.khan@gmail.com</b>. Open it within 24 hours to activate your account.</p>
+        <div class="row" style="justify-content:center;margin-top:24px"><a href="Onboarding.dc.html" class="btn btn-p">I've confirmed, continue</a><a href="Register.dc.html" class="btn btn-l">Resend email (available in 0:45)</a></div>
+        <p class="xs mut" style="margin-top:16px">Wrong email? <a href="Register.dc.html">Go back and change it</a></p>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["role","customer","provider","errors","exists","weak","loading","verify"],"default":"role"},"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'role';
+    const s = {}; ['role','customer','provider','errors','exists','weak','loading','verify'].forEach(k => s[k] = st === k);
+    const form = !s.role && !s.verify;
+    const fill = !s.errors && st !== 'customer';
+    const v = { name: fill ? (s.provider ? 'Noor Fatima' : 'Ayesha Khan') : '', email: fill || s.exists ? (s.provider ? 'noor.boutique@gmail.com' : 'ayesha.khan@gmail.com') : (s.errors ? 'ayesha.khan@' : ''), phone: fill ? '0312 4567890' : (s.errors ? '0312 45' : ''), pass: fill || s.weak ? '••••••••' : '', pass2: fill ? '••••••••' : (s.weak ? '••••••' : '') };
+    const e = { name: s.errors ? 'err' : '', email: s.errors || s.exists ? 'err' : '', phone: s.errors ? 'err' : '', pass: s.weak ? 'err' : '', pass2: s.weak ? 'err' : '', terms: '' };
+    const m = {
+      email: s.errors ? 'Enter a valid email, like name@gmail.com' : s.exists ? 'This email is already registered' : '',
+      phone: s.errors ? 'Enter an 11-digit number starting with 03' : 'We send booking updates here',
+      pass: s.weak ? 'Weak · add a number and a capital letter' : 'Use 8+ characters with a number',
+      pass2: s.weak ? 'Passwords do not match' : ''
+    };
+    return {
+      s, form, v, e, m, notLoading: !s.loading, termsOn: !s.errors,
+      roleLabel: s.provider ? 'Clothing provider' : 'Customer',
+      showMeter: s.weak || s.loading || s.provider, meterW: s.weak ? '30%' : '85%', meterC: s.weak ? '#b3261e' : '#2f6b4a',
+      st1: s.role ? 'on' : 'dn', st2: s.verify ? 'dn' : (form ? 'on' : ''), st3: s.verify ? 'on' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

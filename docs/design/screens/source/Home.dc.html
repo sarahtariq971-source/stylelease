@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customer home</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="scr" style="min-height:2000px">
+  <dc-import name="Nav" role="customer" hint-size="100%,130px"></dc-import>
+  <section class="wrap sec-s">
+    <div class="row sp" style="align-items:flex-end">
+      <div><span class="kick">Lalarukh, Wah Cantt · 5 km</span><h1 class="h1" style="margin-top:6px">Assalam o Alaikum, Ayesha</h1></div>
+      <label class="srch" style="max-width:440px"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search lehenga, gharara, maxi…</label>
+    </div>
+  </section>
+
+  <sc-if value="{{ s.loading }}" hint-placeholder-val="{{ false }}">
+    <div class="wrap"><div class="g4"><sc-for list="{{ four }}" as="x" hint-placeholder-count="4"><div class="card col"><div class="sk" style="height:260px"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:40%"></div></div></sc-for></div></div>
+  </sc-if>
+
+  <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}">
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+      <sc-if value="{{ s.default }}" hint-placeholder-val="{{ true }}">
+        <a href="RentalDetail.dc.html" class="card" style="text-decoration:none;color:var(--ink);display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:center">
+          <div class="ph" style="padding:0;outline-offset:-6px"></div>
+          <div><span class="bdg b-ok">Confirmed</span><b style="display:block;margin-top:8px">Mehndi Gharara Set</b><p class="sm mut">Pickup Fri 12 Dec, 4 pm · return Mon 15 Dec</p><span class="btn btn-l" style="margin-top:6px">View rental</span></div>
+        </a>
+        <div class="card" style="display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:center">
+          <div class="ph" style="padding:0;outline-offset:-6px"></div>
+          <div><span class="bdg b-wa">Pending approval</span><b style="display:block;margin-top:8px">Valima Pearl Maxi</b><p class="sm mut">Sent 2 h ago · provider replies within 24 h</p></div>
+        </div>
+        <div class="card" style="background:var(--gs)"><span class="bdg b-of">Your colours · Warm</span><p class="sm" style="margin:10px 0">Rust, mustard, olive and gold suit your undertone.</p><div class="row" style="gap:6px"><span class="sw" style="background:#a8352b"></span><span class="sw" style="background:#c9a873"></span><span class="sw" style="background:#4f6b3a"></span><span class="sw" style="background:#e07b39"></span></div></div>
+      </sc-if>
+      <sc-if value="{{ s.new }}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:center;background:var(--sf)">
+          <div><span class="kick">Finish your profile</span><h2 class="h3" style="margin-top:6px">Get better matches in 2 minutes</h2></div>
+          <a href="Onboarding.dc.html" class="box" style="text-decoration:none;color:var(--ink)"><b>Add preferences</b><p class="xs mut">Occasions, styles, budget</p></a>
+          <a href="Undertone.dc.html" class="box" style="text-decoration:none;color:var(--ink)"><b>Find your colours</b><p class="xs mut">Undertone from one selfie</p></a>
+          <a href="Profile.dc.html" class="box" style="text-decoration:none;color:var(--ink)"><b>Add measurements</b><p class="xs mut">Needed for try-on</p></a>
+        </div>
+      </sc-if>
+    </div>
+
+    <section class="sec"><div class="wrap">
+      <div class="row sp" style="margin-bottom:24px"><div><span class="kick">{{ recKick }}</span><h2 class="h2" style="margin-top:6px">{{ recTitle }}</h2></div><a href="StyleMatch.dc.html" class="btn btn-l">Refine with Style match</a></div>
+      <div class="g4">
+        <sc-for list="{{ recs }}" as="r" hint-placeholder-count="4">
+          <a href="Product.dc.html" class="card pc" style="text-decoration:none"><span class="bdg {{ r.b }}">{{ r.bt }}</span><div class="ph">Model photo 3:4</div><div class="inf"><div class="nm">{{ r.name }}</div><div class="xs mut">{{ r.meta }}</div><div class="price">PKR {{ r.price }} <small>/ 3 days</small></div></div></a>
+        </sc-for>
+      </div>
+    </div></section>
+
+    <div class="band"><div class="gota"></div><section class="sec-s"><div class="wrap">
+      <div class="row sp" style="margin-bottom:20px"><h2 class="h3">Shop by occasion</h2><a href="Browse.dc.html" class="btn btn-l">See all</a></div>
+      <div class="g4">
+        <a href="Browse.dc.html" class="ph w" style="text-decoration:none;color:var(--ink);font:600 22px var(--fd)">Mehndi</a>
+        <a href="Browse.dc.html" class="ph w" style="text-decoration:none;color:var(--ink);font:600 22px var(--fd)">Baraat</a>
+        <a href="Browse.dc.html" class="ph w" style="text-decoration:none;color:var(--ink);font:600 22px var(--fd)">Valima</a>
+        <a href="Browse.dc.html" class="ph w" style="text-decoration:none;color:var(--ink);font:600 22px var(--fd)">Eid</a>
+      </div>
+    </div></section></div>
+
+    <section class="sec"><div class="wrap">
+      <div class="row sp" style="margin-bottom:24px"><div><span class="kick">Within 5 km</span><h2 class="h2" style="margin-top:6px">Near you this week</h2></div><a href="MapView.dc.html" class="btn btn-s">Map view</a></div>
+      <div class="g4">
+        <sc-for list="{{ near }}" as="r" hint-placeholder-count="4">
+          <a href="Product.dc.html" class="card pc" style="text-decoration:none"><span class="bdg b-new">{{ r.d }}</span><div class="ph">Model photo 3:4</div><div class="inf"><div class="nm">{{ r.name }}</div><div class="xs mut">{{ r.meta }}</div><div class="price">PKR {{ r.price }} <small>/ 3 days</small></div></div></a>
+        </sc-for>
+      </div>
+    </div></section>
+  </sc-if>
+  <dc-import name="Foot" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["default","new","loading"],"default":"default"},"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'default';
+    const s = { default: st === 'default', new: st === 'new', loading: st === 'loading' };
+    const recs = [['Mehndi Gharara Set','Size M · Organza · 94% match','5,500','b-ok','94% match'],['Organza Sharara','Size M · Yellow · 88% match','6,500','b-ok','88% match'],['Baraat Bridal Lehenga','Size M · Raw silk','12,500','b-wa','Only 1 left'],['Mirror-work Lehenga','Size M · Multicolour','8,000','b-fe','Festive']].map(r => ({ name: r[0], meta: r[1], price: r[2], b: r[3], bt: r[4] }));
+    const near = [['Eid Chikankari Suit','Hira A. · POF Colony','2,500','0.7 km'],['Valima Pearl Maxi','Zari House','7,000','1.8 km'],['Gota Choli Set','Noor Boutique','4,500','2.3 km'],['Silk Shalwar Suit','Mehwish R.','2,800','3.6 km']].map(r => ({ name: r[0], meta: r[1], price: r[2], d: r[3] }));
+    return {
+      s, notLoading: !s.loading, recs, near, four: [1,2,3,4],
+      recKick: s.new ? 'Popular in Wah Cantt' : 'For you · based on your preferences',
+      recTitle: s.new ? 'Most rented this month' : 'Picked for your next event'
+    };
+  }
+}
+</script>
+</body>
+</html>

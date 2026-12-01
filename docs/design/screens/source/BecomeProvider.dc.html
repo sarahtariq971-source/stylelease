@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Become a provider</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="scr" style="min-height:2000px">
+  <dc-import name="Nav" role="guest" ann="{{ false }}" hint-size="100%,96px"></dc-import>
+  <section class="wrap sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;align-items:center">
+    <div class="col" style="gap:16px">
+      <span class="kick">Lend on StyleLease · {{ who }}</span>
+      <h1 class="h-hero">{{ head }}</h1>
+      <p class="lead">{{ lead }}</p>
+      <div class="seg" style="align-self:flex-start"><span class="{{ indCls }}">I'm an individual</span><span class="{{ boutCls }}">I run a boutique</span></div>
+      <div class="row"><a href="Register.dc.html" class="btn btn-p">Create provider account</a><a href="HowItWorks.dc.html" class="btn btn-l">Read the rules</a></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end">
+      <div class="ph" style="aspect-ratio:3/5">Outfit photo</div><div class="ph" style="aspect-ratio:3/6">Outfit photo</div><div class="ph" style="aspect-ratio:3/4.4">Outfit photo</div>
+    </div>
+  </section>
+  <div class="ajrak"></div>
+  <section class="sec band"><div class="wrap">
+    <div class="sech"><span class="kick">Your tools</span><h2 class="h2">Everything to rent out safely</h2><div class="orn"><i></i></div></div>
+    <div class="g3">
+      <div class="card"><b>AI fills in the details</b><p class="sm mut" style="margin-top:6px">Upload photos and we detect clothing type, dominant colour, style and pattern. You check and correct before publishing.</p></div>
+      <div class="card"><b>You control the calendar</b><p class="sm mut" style="margin-top:6px">Block dates, set rental periods and accept or reject each request.</p></div>
+      <div class="card"><b>Deposits protect you</b><p class="sm mut" style="margin-top:6px">Customers pay a refundable deposit. Before and after photos back up any damage claim.</p></div>
+      <div class="card"><b>Pickup or delivery</b><p class="sm mut" style="margin-top:6px">Offer one or both. Your address is shared only after a confirmed booking.</p></div>
+      <div class="card"><b>Ratings build trust</b><p class="sm mut" style="margin-top:6px">Customers rate outfits and providers after each completed rental.</p></div>
+      <div class="card"><b>Admin support</b><p class="sm mut" style="margin-top:6px">Disputes are reviewed by the StyleLease admin team, not left to argument.</p></div>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sech"><span class="kick">Getting started</span><h2 class="h2">From cupboard to first booking</h2><div class="orn"><i></i></div></div>
+    <div class="g4">
+      <div class="box"><div class="kick">01</div><b>Register as provider</b><p class="sm mut">Pick individual or boutique.</p></div>
+      <div class="box"><div class="kick">02</div><b>Add your first outfit</b><p class="sm mut">Clear photos on a plain wall work best.</p></div>
+      <div class="box"><div class="kick">03</div><b>Set price and deposit</b><p class="sm mut">Per 3, 5 or 7 days.</p></div>
+      <div class="box"><div class="kick">04</div><b>Accept a request</b><p class="sm mut">You get an in-app notification.</p></div>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:32px"><a href="Register.dc.html" class="btn btn-p">Start lending</a></div>
+  </div></section>
+  <dc-import name="Foot" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["individual","boutique"],"default":"individual"},"$preview":{"width":1280,"height":2100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const b = (this.props.state ?? 'individual') === 'boutique';
+    return {
+      who: b ? 'Boutiques' : 'Individuals', indCls: b ? '' : 'on', boutCls: b ? 'on' : '',
+      head: b ? 'Rent your collection to brides across your city.' : 'Your wedding outfits can earn between weddings.',
+      lead: b ? 'Put your bridal and formal stock in front of nearby customers, with bookings, deposits and handovers handled in one place.' : 'Most formal outfits are worn once or twice. Lend yours to women nearby and keep it safe with a deposit.'
+    };
+  }
+}
+</script>
+</body>
+</html>

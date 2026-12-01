@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System pages and inline states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.sh{width:2800px;padding:56px;background:#efe8dd;font-family:var(--fs);color:var(--ink)}.grp{margin-bottom:64px}.grp h2{font:600 40px/1.1 var(--fd);margin:0 0 6px}.cells{display:flex;flex-wrap:wrap;gap:36px 32px;margin-top:24px;align-items:flex-start}.cap{font-size:14px;margin-bottom:8px}.cap b{display:inline-block;min-width:44px;background:var(--ink);color:#fff;text-align:center;padding:2px 6px;margin-right:8px;font-size:12px}.web{width:640px;height:410px;overflow:hidden;background:var(--bg);border:1px solid var(--bd)}.web>div{width:1280px;transform:scale(.5);transform-origin:0 0}.mob{width:293px;height:633px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 0 0 6px #e3d9cb;background:var(--bg)}.mob>div{width:390px;height:844px;overflow:auto;transform:scale(.75);transform-origin:0 0}.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}</style>
+</helmet>
+<div class="sh">
+  <div class="kick">Shared · error pages, offline, maintenance, access control (FR-004, NFR security), loading</div>
+  <h1 style="font:600 64px/1 var(--fd);margin:10px 0 56px">System pages and inline states</h1>
+  <div class="grp"><h2>System pages</h2>
+    <div class="cells"><sc-for list="{{ a }}" as="c" hint-placeholder-count="7"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web"><div><dc-import name="SysPage" state="{{ c.state }}" hint-size="1280px,820px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ aM }}" as="c" hint-placeholder-count="7"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="SysPage" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div>
+  </div>
+  <div class="grp"><h2>Inline states used on every screen</h2><p class="mut">Not separate pages: reuse these inside screens</p>
+    <div class="kit">
+      <div class="box col"><b class="caps">Field states</b><label class="fld">Default<input class="in" placeholder="Placeholder"></label><label class="fld">Focused<input class="in foc" value="Typing…"></label><label class="fld err">Error<input class="in" value="0312 45"><span class="msg">Enter an 11-digit number</span></label><label class="fld okk">Valid<input class="in" value="0312 4567890"><span class="msg">✓ Looks good</span></label><label class="fld">Disabled<input class="in" value="ayesha.khan@gmail.com" disabled></label></div>
+      <div class="box col"><b class="caps">Buttons</b><button class="btn btn-p">Primary</button><button class="btn btn-p" disabled><span class="spin" style="width:18px;height:18px;border-width:2px"></span>Loading…</button><button class="btn btn-f">Festive offer</button><button class="btn btn-s">Secondary</button><button class="btn btn-d">Destructive</button><button class="btn btn-x">Disabled</button><a href="Main.dc.html" class="btn btn-l">Link</a></div>
+      <div class="box col"><b class="caps">Inline alerts</b><div class="alert a-ok"><b>✓</b><span>Saved.</span></div><div class="alert a-er"><b>!</b><span>Couldn't save. Try again.</span></div><div class="alert a-wa"><b>!</b><span>Payment window closes in 1 h.</span></div><div class="alert a-in"><b>i</b><span>Provider replies within 24 h.</span></div><div class="alert a-go"><span>Deposit returns after a clean return.</span></div></div>
+      <div class="box col"><b class="caps">Loading</b><div class="card col"><div class="sk" style="height:160px"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:40%"></div></div><div class="row"><div class="spin"></div><span class="sm mut">Spinner for actions</span></div><div class="bar"><i style="width:62%"></i></div><span class="xs mut">Progress bar for uploads and AI</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"int","default":461},"$preview":{"width":2800,"height":2900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let n = this.props.start ?? 461;
+    const P = [['notfound','404 not found'],['server','500 server error'],['offline','Offline'],['maintenance','Maintenance'],['denied','403 access denied'],['browser','Unsupported browser'],['loading','App loading']];
+    const a = P.map(([state,label]) => ({ state, label, n: '#' + (n++) }));
+    const aM = P.map(([state,label]) => ({ state, label, n: '#' + (n++) }));
+    return { a, aM };
+  }
+}
+</script>
+</body>
+</html>

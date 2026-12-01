@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="scr" style="min-height:1100px">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="Home.dc.html" class="btn btn-l">Skip for now</a></div>
+  <div class="gota"></div>
+  <div class="wrap sec" style="max-width:920px">
+    <div class="steps"><span class="{{ c1 }}">Location</span><span class="{{ c2 }}">Preferences</span><span class="{{ c3 }}">Measurements</span></div>
+
+    <sc-if value="{{ loc }}" hint-placeholder-val="{{ true }}">
+      <div class="split" style="margin-top:32px">
+        <div class="col" style="gap:16px">
+          <span class="kick">Welcome, Ayesha</span>
+          <h1 class="h1">Where should we look for outfits?</h1>
+          <p class="mut">We show outfits near you first, with their distance. Your exact location is never shown to providers.</p>
+          <sc-if value="{{ s.location }}" hint-placeholder-val="{{ true }}">
+            <a href="Onboarding.dc.html" class="btn btn-p btn-wm">Use my current location</a>
+            <p class="sm mut">Or type your area instead</p>
+          </sc-if>
+          <sc-if value="{{ s.denied }}" hint-placeholder-val="{{ false }}">
+            <div class="alert a-wa"><b>!</b><span>Location access is blocked in your browser. Type your area below, or allow location in browser settings.</span></div>
+          </sc-if>
+          <label class="fld">Area or address<input class="in {{ inCls }}" value="{{ area }}" placeholder="e.g. Lalarukh, Wah Cantt"></label>
+          <label class="fld">Search radius<div class="row"><span class="chip">2 km</span><span class="chip on">5 km</span><span class="chip">10 km</span><span class="chip">Whole city</span></div></label>
+          <a href="Onboarding.dc.html" class="btn btn-p btn-wm" style="align-self:flex-start">Save and continue</a>
+        </div>
+        <div class="map" style="min-height:380px"><div class="me" style="left:48%;top:46%"></div><span class="pin" style="left:20%;top:22%">3 outfits</span><span class="pin" style="left:62%;top:30%">8 outfits</span><span class="pin" style="left:35%;top:70%">5 outfits</span><span class="osm">© OpenStreetMap</span></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s.prefs }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:32px" class="col">
+        <span class="kick">Step 2 of 3</span><h1 class="h1">What do you usually rent for?</h1><p class="mut">Used for your home page and the AI style match. Change anytime in your profile.</p>
+        <div class="col" style="gap:22px;margin-top:12px">
+          <div><b class="sm">Occasions</b><div class="row" style="margin-top:8px"><span class="chip on">Mehndi</span><span class="chip on">Baraat</span><span class="chip">Valima</span><span class="chip on">Eid</span><span class="chip">Nikkah</span><span class="chip">Party</span><span class="chip">Formal dinner</span></div></div>
+          <div><b class="sm">Outfit types</b><div class="row" style="margin-top:8px"><span class="chip on">Lehenga</span><span class="chip">Gharara</span><span class="chip on">Sharara</span><span class="chip">Maxi</span><span class="chip on">Shalwar kameez</span><span class="chip">Saree</span></div></div>
+          <div><b class="sm">Colours you like</b><div class="row" style="margin-top:8px"><span class="sw" style="background:#a8352b;outline:2px solid var(--ink);outline-offset:2px"></span><span class="sw" style="background:#c9a873"></span><span class="sw" style="background:#2f6b4a;outline:2px solid var(--ink);outline-offset:2px"></span><span class="sw" style="background:#f3eadc"></span><span class="sw" style="background:#7a2e4a"></span><span class="sw" style="background:#1f3a5f"></span><span class="sw" style="background:#e07b39"></span><span class="sw" style="background:#111"></span></div></div>
+          <div class="g2"><label class="fld">Usual size<select class="in"><option>M</option></select></label><label class="fld">Rental budget per outfit<select class="in"><option>PKR 3,000 – 8,000</option></select></label></div>
+        </div>
+        <div class="row sp" style="margin-top:20px"><a href="Onboarding.dc.html" class="btn btn-l">Back</a><a href="Onboarding.dc.html" class="btn btn-p">Save and continue</a></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s.measure }}" hint-placeholder-val="{{ false }}">
+      <div class="split" style="margin-top:32px">
+        <div class="col">
+          <span class="kick">Step 3 of 3 · optional</span><h1 class="h1">Your measurements</h1><p class="mut">Needed for virtual try-on and better size matches. Only you and the AI service can see them.</p>
+          <div class="g2" style="margin-top:8px">
+            <label class="fld">Height (cm)<input class="in" value="163"></label>
+            <label class="fld">Bust (in)<input class="in" value="34"></label>
+            <label class="fld">Waist (in)<input class="in" value="28"></label>
+            <label class="fld">Hips (in)<input class="in" value="38"></label>
+            <label class="fld err">Shoulder (in)<input class="in" value="60"><span class="msg">Looks too large. Enter a value between 12 and 22</span></label>
+            <label class="fld">Usual size<select class="in"><option>M</option></select></label>
+          </div>
+          <div class="row sp" style="margin-top:12px"><a href="Onboarding.dc.html" class="btn btn-l">Back</a><a href="Onboarding.dc.html" class="btn btn-p">Finish</a></div>
+        </div>
+        <div class="box col"><b>How to measure</b><div class="ph free" style="min-height:260px">Measuring guide illustration area</div><p class="xs mut">Measure over light clothing. Keep the tape level and snug, not tight.</p></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}">
+      <div class="card ctr" style="margin-top:32px;padding:56px 28px">
+        <span class="kick">Profile ready</span><h1 class="h1" style="margin-top:8px">You're all set, Ayesha</h1><div class="orn"><i></i></div>
+        <p class="mut" style="margin:14px auto 0;max-width:50ch">We found 16 outfits within 5 km that match your occasions and size.</p>
+        <div class="row" style="justify-content:center;margin-top:24px"><a href="Home.dc.html" class="btn btn-p">See my matches</a><a href="Undertone.dc.html" class="btn btn-s">Find my colours</a></div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["location","denied","prefs","measure","done"],"default":"location"},"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'location';
+    const s = {}; ['location','denied','prefs','measure','done'].forEach(k => s[k] = st === k);
+    const i = { location: 0, denied: 0, prefs: 1, measure: 2, done: 3 }[st];
+    const c = n => i > n ? 'dn' : i === n ? 'on' : '';
+    return { s, loc: i === 0, c1: c(0), c2: c(1), c3: c(2), area: s.location ? 'Lalarukh, Wah Cantt' : '', inCls: s.denied ? 'foc' : '' };
+  }
+}
+</script>
+</body>
+</html>

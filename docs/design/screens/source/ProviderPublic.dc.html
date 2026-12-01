@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Provider profile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.rb{display:grid;grid-template-columns:40px 1fr 40px;gap:10px;align-items:center;font-size:13px}.ptabs{display:flex;gap:28px;border-bottom:1px solid var(--bd);overflow-x:auto}.ptabs button{all:unset;cursor:pointer;padding:12px 0;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap}.ptabs button:hover{color:var(--ink)}.ptabs .on{color:var(--redi);box-shadow:0 2px 0 var(--red)}.ptabs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}.lay{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}@container (max-width:900px){.lay{grid-template-columns:1fr}}</style>
+</helmet>
+<div class="scr" style="min-height:1700px">
+  <dc-import name="Nav" role="customer" ann="{{ false }}" hint-size="100%,96px"></dc-import>
+  <div class="wrap" style="padding-top:16px"><p class="xs mut"><a href="Product.dc.html">← Back to Mehndi Gharara Set</a></p></div>
+  <section style="background:var(--alt);position:relative;margin-top:12px"><div class="jaali" style="opacity:.3"></div>
+    <div class="wrap sec-s row" style="position:relative;gap:24px;align-items:center">
+      <span class="av" style="width:110px;height:110px;font:600 40px var(--fd);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--gold)">{{ p.ini }}</span>
+      <div class="col" style="gap:6px;flex:1;min-width:260px"><span class="kick">{{ p.kind }}</span><h1 class="h1">{{ p.name }}</h1><p class="sm mut">{{ p.meta }}</p>
+        <div class="row" style="gap:18px"><span class="sm"><span class="stars">★★★★★</span> <b>{{ p.rating }}</b></span><span class="sm"><b>{{ p.rentals }}</b> completed rentals</span><span class="sm">Replies within <b>{{ p.reply }}</b></span></div></div>
+      <div class="col" style="gap:8px;align-items:flex-end"><div class="row"><span class="bdg b-ok">Pickup</span><span class="bdg b-ok">Delivery</span></div><button class="btn btn-s btn-sm" onClick="{{ toAbout }}">Provider details</button></div>
+    </div>
+  </section>
+  <div class="ajrak"></div>
+  <div class="wrap sec-s">
+    <div class="ptabs" role="tablist"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button role="tab" class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
+    <div class="lay" style="margin-top:24px">
+      <div style="min-width:0">
+        <sc-if value="{{ v.empty }}" hint-placeholder-val="{{ false }}"><div class="empty"><div class="ei"><svg class="ic ic24" viewBox="0 0 24 24"><path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.2a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.4-2.2z"/></svg></div><h2 class="h3">{{ emptyT }}</h2><p class="mut">{{ emptyD }}</p></div></sc-if>
+        <sc-if value="{{ v.outfits }}" hint-placeholder-val="{{ true }}">
+          <div class="row sp" style="margin-bottom:16px"><span class="sm mut">8 outfits · 2 booked this week</span><select class="in" style="width:auto;min-height:40px"><option>Sort: Newest</option><option>Most rented</option><option>Price: low to high</option></select></div>
+          <div class="g3"><sc-for list="{{ items }}" as="r" hint-placeholder-count="6"><a href="Product.dc.html" class="card pc" style="text-decoration:none"><span class="bdg {{ r.b }}">{{ r.bt }}</span><div class="ph">Model photo 3:4</div><div class="inf"><div class="nm">{{ r.n }}</div><div class="price">PKR {{ r.p }} <small>/ 3 days</small></div></div></a></sc-for></div>
+        </sc-if>
+        <sc-if value="{{ v.reviews }}" hint-placeholder-val="{{ false }}">
+          <div class="g2" style="grid-template-columns:240px minmax(0,1fr);align-items:start">
+            <div class="card col" style="gap:8px"><div style="font:600 56px/1 var(--fd)">4.9</div><span class="stars">★★★★★</span><p class="xs mut">from 18 reviews</p>
+              <div class="rb"><span>5 ★</span><div class="bar"><i style="width:88%;background:var(--gold)"></i></div><span>16</span></div><div class="rb"><span>4 ★</span><div class="bar"><i style="width:11%;background:var(--gold)"></i></div><span>2</span></div><div class="rb"><span>3 ★</span><div class="bar"><i style="width:0"></i></div><span>0</span></div><div class="rb"><span>2 ★</span><div class="bar"><i style="width:0"></i></div><span>0</span></div><div class="rb"><span>1 ★</span><div class="bar"><i style="width:0"></i></div><span>0</span></div></div>
+            <div class="col" style="gap:0"><sc-for list="{{ revs }}" as="r" hint-placeholder-count="4"><div style="padding:16px 0;border-bottom:1px solid var(--bd)"><div class="row sp"><b class="sm">{{ r.who }}</b><span class="xs mut">{{ r.when }}</span></div><span class="stars">{{ r.st }}</span><p class="sm" style="margin-top:6px">{{ r.t }}</p><p class="xs mut">Rented: {{ r.o }}</p></div></sc-for></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ v.about }}" hint-placeholder-val="{{ false }}">
+          <div class="col" style="gap:20px">
+            <div><h2 class="h3">About {{ p.name }}</h2><p class="mut" style="margin-top:8px">{{ p.bio }}</p></div>
+            <div class="g2">
+              <div class="box"><b class="caps">Business</b><dl class="kv" style="margin-top:12px"><dt>Provider type</dt><dd>{{ p.type }}</dd><dt>Area</dt><dd>{{ p.area }}</dd><dt>Distance from you</dt><dd>{{ p.dist }}</dd><dt>On StyleLease since</dt><dd>{{ p.since }}</dd><dt>Outfits listed</dt><dd>{{ p.listed }}</dd></dl></div>
+              <div class="box"><b class="caps">Rental record</b><dl class="kv" style="margin-top:12px"><dt>Completed rentals</dt><dd>{{ p.rentals }}</dd><dt>Average rating</dt><dd>{{ p.rating }}</dd><dt>Acceptance rate</dt><dd>{{ p.acc }}</dd><dt>Usual reply time</dt><dd>{{ p.reply }}</dd><dt>Disputes in last 6 months</dt><dd>{{ p.disp }}</dd></dl></div>
+              <div class="box"><b class="caps">Handover</b><dl class="kv" style="margin-top:12px"><dt>Pickup</dt><dd>{{ p.pick }}</dd><dt>Pickup hours</dt><dd>{{ p.hours }}</dd><dt>Delivery</dt><dd>{{ p.deliv }}</dd><dt>Gap between rentals</dt><dd>1 day for cleaning</dd></dl></div>
+              <div class="box"><b class="caps">Rental terms</b><dl class="kv" style="margin-top:12px"><dt>Rental periods</dt><dd>3, 5 or 7 days</dd><dt>Deposit</dt><dd>Set per outfit, refundable</dd><dt>Cancellation</dt><dd>Free before handover</dd><dt>Late return</dt><dd>Charged from deposit</dd></dl></div>
+            </div>
+            <div class="alert a-go"><span><b>Contact details</b> (phone and exact address) are shared with you only after a booking is confirmed and paid. This protects both sides.</span></div>
+          </div>
+        </sc-if>
+      </div>
+      <aside class="col" style="gap:16px">
+        <div class="card col" style="gap:10px"><b class="caps">At a glance</b><div class="row sp sm"><span>Rating</span><b>{{ p.rating }}</b></div><div class="row sp sm"><span>Completed rentals</span><b>{{ p.rentals }}</b></div><div class="row sp sm"><span>Replies within</span><b>{{ p.reply }}</b></div><div class="row sp sm"><span>Distance</span><b>{{ p.dist }}</b></div><div class="hr"></div><div class="map" style="min-height:150px"><span class="pin on" style="left:38%;top:40%">{{ p.short }}</span><div class="me" style="left:70%;top:65%"></div><span class="osm">© OpenStreetMap</span></div><p class="xs mut">Approximate area only</p></div>
+        <div class="box xs mut">Something wrong with this provider? Report it from a booking page so the admin team can see the rental details.</div>
+      </aside>
+    </div>
+  </div>
+  <dc-import name="Foot" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["outfits","reviews","about","empty"],"default":"outfits"},"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'outfits';
+    const nw = st === 'empty';
+    const tab = (this.state && this.state.tab) || (nw ? 'outfits' : st);
+    const pick = t => () => this.setState({ tab: t });
+    const P = nw
+      ? { ini: 'HA', short: 'Hira A.', kind: 'Individual provider · new', name: 'Hira A.', meta: 'POF Colony, Wah Cantt · joined Dec 2026', rating: 'No ratings yet', rentals: '0', reply: '—', bio: 'I lend my own wedding and Eid outfits, worn once or twice and kept dry-cleaned.', type: 'Individual', area: 'POF Colony, Wah Cantt', dist: '2.1 km', since: 'Dec 2026', listed: '0', acc: '—', disp: '0', pick: 'From home, POF Colony', hours: 'Evenings, 5–8 pm', deliv: 'Not offered' }
+      : { ini: 'NB', short: 'Noor Boutique', kind: 'Boutique · verified on StyleLease', name: 'Noor Boutique', meta: 'Main Bazar, Wah Cantt · lending since March 2026 · 1.2 km from you', rating: '4.9 (18)', rentals: '41', reply: '3 hours', bio: 'Bridal and formal wear from our Wah Cantt studio. Every outfit is dry-cleaned and steam-pressed before handover, and we can check lengths before pickup.', type: 'Boutique', area: 'Main Bazar, Wah Cantt', dist: '1.2 km', since: 'March 2026', listed: '8', acc: '94%', disp: '1 (resolved)', pick: 'From the boutique', hours: 'Mon–Sat, 11 am – 7 pm', deliv: 'Wah Cantt only · PKR 300' };
+    const T = [['outfits', 'Outfits (' + (nw ? 0 : 8) + ')'], ['reviews', 'Reviews (' + (nw ? 0 : 18) + ')'], ['about', 'Provider details']];
+    const items = [['Mehndi Gharara Set','5,500','b-fe','Festive'],['Gota Choli Set','4,500','b-new','New'],['Blush Saree','5,000','b-ok','Available'],['Pearl Pishwas','9,000','b-in','Booked till 20 Dec'],['Ivory Net Maxi','6,000','b-ok','Available'],['Silver Lehenga','10,500','b-wa','Only 1 left']].map(r => ({ n: r[0], p: r[1], b: r[2], bt: r[3] }));
+    const revs = [['Mahnoor S.','Nov 2026','★★★★★','Fitted perfectly, colour exactly like the photos.','Mehndi Gharara Set'],['Fatima Z.','Oct 2026','★★★★☆','Beautiful gota work. Dupatta was a bit heavy.','Mehndi Gharara Set'],['Ayesha K.','Sep 2026','★★★★★','Noor was so helpful with alterations before pickup.','Pearl Pishwas'],['Sidra M.','Aug 2026','★★★★★','Spotless and pressed. Will rent again for Eid.','Blush Saree']].map(r => ({ who: r[0], when: r[1], st: r[2], t: r[3], o: r[4] }));
+    const emptyList = nw && tab !== 'about';
+    return {
+      p: P, items, revs, toAbout: pick('about'),
+      tabs: T.map(([k,l]) => ({ label: l, cls: k === tab ? 'on' : '', pick: pick(k) })),
+      v: { empty: emptyList, outfits: !emptyList && tab === 'outfits', reviews: !emptyList && tab === 'reviews', about: tab === 'about' },
+      emptyT: tab === 'reviews' ? 'No reviews yet' : 'No outfits listed yet', emptyD: tab === 'reviews' ? 'Reviews appear after completed rentals.' : 'Hira joined this week. Check back soon.'
+    };
+  }
+}
+</script>
+</body>
+</html>

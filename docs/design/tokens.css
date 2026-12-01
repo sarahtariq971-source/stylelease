@@ -1,0 +1,84 @@
+/* StyleLease design tokens, generated from tokens.json (design system v1, Light theme default). */
+/* Fonts: Playfair Display (display) and Jost (sans) from Google Fonts. */
+:root {
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --surface-alt: #f5efe6;
+  --border: #ebe2d5;
+  --border-strong: #b3a596;
+  --ink: #4a3b32;
+  --ink-muted: #7a6a5e;
+  --primary: #8a6a55;
+  --primary-hover: #765844;
+  --on-primary: #ffffff;
+  --accent: #c9a873;
+  --accent-ink: #8a6a3a;
+  --accent-soft: #f3eadc;
+  --pop-red: #c8453a;
+  --pop-red-ink: #a8352b;
+  --pop-red-soft: #f8e3df;
+  --pop-orange: #e07b39;
+  --pop-orange-ink: #a34a14;
+  --pop-orange-soft: #fbe8d8;
+  --focus: #c8453a;
+  --success: #2f6b4a;
+  --success-soft: #e6f2ea;
+  --warning: #8f5b12;
+  --warning-soft: #fbf0dd;
+  --error: #b3261e;
+  --error-soft: #f9e3e1;
+  --info: #3a6ea5;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: Jost, "Helvetica Neue", Arial, sans-serif;
+  --text-hero-size: 52px; --text-hero-line: 56px; --text-hero-weight: 600;
+  --text-h1-size: 40px; --text-h1-line: 46px; --text-h1-weight: 600;
+  --text-h2-size: 32px; --text-h2-line: 38px; --text-h2-weight: 600;
+  --text-h-dialog-size: 24px; --text-h-dialog-line: 30px; --text-h-dialog-weight: 600;
+  --text-h3-size: 22px; --text-h3-line: 30px; --text-h3-weight: 500;
+  --text-body-size: 16px; --text-body-line: 27px; --text-body-weight: 400;
+  --text-small-size: 14px; --text-small-line: 22px; --text-small-weight: 400;
+  --text-caption-size: 13px; --text-caption-line: 20px; --text-caption-weight: 400;
+  --text-kicker-size: 12px; --text-kicker-line: 16px; --text-kicker-weight: 500; --text-kicker-tracking: 0.14em;
+  --text-button-size: 14px; --text-button-line: 20px; --text-button-weight: 500; --text-button-tracking: 0.1em;
+  --text-price-size: 17px; --text-price-line: 24px; --text-price-weight: 600;
+  --text-badge-size: 12px; --text-badge-line: 16px; --text-badge-weight: 500;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-none: 0px;
+  --radius-xs: 3px;
+  --radius-full: 999px;
+  --shadow-frame: inset 0 0 0 4px #ffffff, inset 0 0 0 5px #ebe2d5;
+  --shadow-gota: inset 0 0 0 3px #8a6a55, inset 0 0 0 4px #c9a873;
+  --shadow-float: 0 12px 32px rgba(74, 59, 50, 0.10);
+  --line-hair: 1px;
+  --line-rule: 2px;
+  --ajrak-height: 30px;
+  --gota-height: 10px;
+  --stripe-height: 6px;
+  --image-inset: 10px;
+}
+
+/* Medium theme: same system with slightly richer browns. Not used unless the team decides to switch. */
+[data-theme="medium"] {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-alt: #f3ede4;
+  --border: #e6ddd0;
+  --border-strong: #a89a8b;
+  --ink: #3e322b;
+  --ink-muted: #74655a;
+  --primary: #7d5a44;
+  --primary-hover: #6b4a36;
+  --on-primary: #ffffff;
+  --accent: #b8955e;
+  --accent-ink: #85673a;
+  --accent-soft: #efe4d2;
+}

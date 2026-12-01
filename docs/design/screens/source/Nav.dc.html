@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Top navigation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header style="font-family:var(--fs);color:var(--ink)">
+  <div class="stripe"></div>
+  <sc-if value="{{ showAnn }}" hint-placeholder-val="{{ true }}"><div class="ann">Wedding season is here · Free delivery in Islamabad &amp; Rawalpindi</div></sc-if>
+  <nav class="nav" aria-label="Main">
+    <div class="lk">
+      <a href="Browse.dc.html" class="{{ c.mehndi }}">Mehndi</a>
+      <a href="Browse.dc.html" class="{{ c.baraat }}">Baraat</a>
+      <a href="Browse.dc.html" class="{{ c.valima }}">Valima</a>
+      <a href="Browse.dc.html" class="{{ c.eid }}">Eid</a>
+      <a href="StyleMatch.dc.html" class="{{ c.ai }}">AI Studio</a>
+    </div>
+    <a class="logo" href="Landing.dc.html">Style<i>Lease</i></a>
+    <div class="ic-r">
+      <a href="MapView.dc.html" class="ib hide-m" aria-label="Nearby" style="border:0"><svg class="ic" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></a>
+      <a href="Browse.dc.html" class="ib" aria-label="Search" style="border:0"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>
+      <sc-if value="{{ guest }}" hint-placeholder-val="{{ true }}">
+        <a href="Login.dc.html" class="btn btn-l hide-m">Log in</a>
+        <a href="Register.dc.html" class="btn btn-p btn-sm">Sign up</a>
+      </sc-if>
+      <sc-if value="{{ signed }}" hint-placeholder-val="{{ false }}">
+        <a href="Notifications.dc.html" class="ib dot" aria-label="Notifications, 3 unread" style="border:0"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></a>
+        <a href="{{ homeHref }}" class="row hide-m" style="gap:8px;text-decoration:none;color:var(--ink)"><span class="av">{{ initials }}</span><span class="sm">{{ roleLabel }}</span></a>
+      </sc-if>
+      <button class="ib only-m" aria-label="Menu" style="border:0"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </nav>
+  <div class="gota"></div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["guest","customer","provider"],"default":"guest"},"active":{"editor":"enum","options":["none","mehndi","baraat","valima","eid","ai"],"default":"none"},"ann":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const role = this.props.role ?? 'guest';
+    const a = this.props.active ?? 'none';
+    const c = {};
+    ['mehndi','baraat','valima','eid','ai'].forEach(k => { c[k] = a === k ? 'on' : ''; });
+    return {
+      c, guest: role === 'guest', signed: role !== 'guest', showAnn: this.props.ann ?? true,
+      initials: role === 'provider' ? 'NB' : 'AK',
+      roleLabel: role === 'provider' ? 'Noor Boutique' : 'Ayesha',
+      homeHref: role === 'provider' ? 'ProvDash.dc.html' : 'MyRentals.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

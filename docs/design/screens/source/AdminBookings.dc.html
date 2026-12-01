@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking monitor</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="scr" style="min-height:1200px">
+  <div class="stripe"></div>
+  <div class="dash">
+    <div class="hide-m" style="flex:0 0 260px"><dc-import name="Side" role="admin" active="book" hint-size="260px,1200px"></dc-import></div>
+    <main class="main">
+      <div class="pad col" style="gap:20px">
+        <div class="row sp"><div><span class="kick">FR-061 · Booking monitoring</span><h1 class="h1" style="margin-top:6px">Bookings</h1></div><a href="AdminBookings.dc.html" class="btn btn-s btn-sm">Export CSV</a></div>
+        <div class="row" style="gap:8px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="7"><span class="chip {{ c.on }}">{{ c.l }}</span></sc-for></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start">
+          <div style="grid-column:span 2;min-width:0">
+            <sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}"><div class="box empty"><div class="ei" style="background:var(--oks);color:var(--ok)"><svg class="ic ic24" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><h2 class="h3">No overdue returns</h2><p class="mut">Every active rental is within its return date.</p></div></sc-if>
+            <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}">
+              <div class="tw"><table class="tbl"><thead><tr><th>Booking</th><th>Outfit</th><th>Customer → Provider</th><th>Dates</th><th>Status</th><th>Paid</th><th>Deposit</th></tr></thead><tbody>
+                <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7"><tr style="background:{{ r.bg }}"><td><a href="AdminBookings.dc.html">{{ r.id }}</a></td><td>{{ r.o }}</td><td class="xs">{{ r.w }}</td><td class="xs">{{ r.d }}</td><td><span class="bdg {{ r.b }}">{{ r.s }}</span></td><td class="n">{{ r.p }}</td><td class="xs">{{ r.dep }}</td></tr></sc-for>
+              </tbody></table></div>
+            </sc-if>
+          </div>
+          <sc-if value="{{ s.detail }}" hint-placeholder-val="{{ false }}">
+            <aside class="card col" style="gap:14px"><div class="row sp"><b>SL-B-1093</b><span class="bdg b-ok">Confirmed</span></div>
+              <dl class="kv"><dt>Outfit</dt><dd>Mehndi Gharara Set</dd><dt>Customer</dt><dd>Ayesha Khan</dd><dt>Provider</dt><dd>Noor Boutique</dd><dt>Dates</dt><dd>12 – 15 Dec</dd><dt>Handover</dt><dd>Pickup</dd></dl>
+              <div class="hr"></div><b class="sm">Payment record</b><dl class="kv"><dt>Rent</dt><dd>PKR 5,500</dd><dt>Deposit (held)</dt><dd>PKR 6,000</dd><dt>Gateway ref.</dt><dd>pi_test_8f2K…</dd><dt>Paid</dt><dd>8 Dec, 2:05 pm</dd></dl>
+              <div class="hr"></div><b class="sm">Status history</b><div class="tl"><div class="st dn"><span class="dm"></span><span class="xs">Requested · 8 Dec 10:12</span></div><div class="st dn"><span class="dm"></span><span class="xs">Accepted · 8 Dec 13:40</span></div><div class="st cu"><span class="dm"></span><span class="xs">Confirmed · 8 Dec 14:05</span></div></div>
+              <a href="Modals.dc.html" class="btn btn-sm" style="border:1px solid var(--er);color:var(--er)">Cancel and refund</a>
+            </aside>
+          </sc-if>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["all","detail","overdue","empty"],"default":"all"},"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'all';
+    const s = { detail: st === 'detail', empty: st === 'empty' };
+    const R = [['SL-B-1101','Valima Pearl Maxi','Mahnoor S. → Zari House','20–23 Dec','b-wa','Pending approval','—','—',0],['SL-B-1098','Baraat Bridal Lehenga','Sidra M. → Zari House','18–21 Dec','b-of','Payment pending','—','—',0],['SL-B-1093','Mehndi Gharara Set','Ayesha K. → Noor Boutique','12–15 Dec','b-ok','Confirmed','PKR 11,500','Held',0],['SL-B-1071','Velvet Shawl Suit','Ayesha K. → Rang Studio','6–9 Dec','b-fe','Rental active','PKR 9,000','Held',0],['SL-B-1060','Tilla Gharara','Hira M. → Zari House','1–4 Dec','b-er','Overdue · 2 days','PKR 21,000','Held',1],['SL-B-1052','Blush Saree','Sana R. → Noor Boutique','28 Nov–1 Dec','b-er','Dispute under review','PKR 10,000','On hold',0],['SL-B-1040','Silk Shalwar Suit','Fatima Z. → Mehwish R.','20–23 Nov','b-ok','Completed','PKR 5,800','Refunded',0]];
+    let rows = R;
+    if (st === 'overdue') rows = R.filter(r => r[8]);
+    const map = r => ({ id: r[0], o: r[1], w: r[2], d: r[3], b: r[4], s: r[5], p: r[6], dep: r[7], bg: s.detail && r[0] === 'SL-B-1093' ? 'var(--reds)' : 'transparent' });
+    const C = [['all','All (95)'],['p','Pending (9)'],['pay','Payment pending (4)'],['c','Confirmed (14)'],['a','Active (11)'],['overdue','Overdue (1)'],['d','Disputed (3)']];
+    const cur = st === 'overdue' || st === 'empty' ? 'overdue' : 'all';
+    return { s, hasRows: !s.empty, rows: rows.map(map), chips: C.map(([k,l]) => ({ l: s.empty && k === 'overdue' ? 'Overdue (0)' : l, on: k === cur ? 'on' : '' })) };
+  }
+}
+</script>
+</body>
+</html>

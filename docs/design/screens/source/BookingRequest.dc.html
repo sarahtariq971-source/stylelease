@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Request a rental</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.opt{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--bd);background:var(--sf)}.opt.on{border-color:var(--red);background:var(--reds)}</style>
+</helmet>
+<div class="scr" style="min-height:1400px">
+  <dc-import name="Nav" role="customer" ann="{{ false }}" hint-size="100%,96px"></dc-import>
+  <div class="wrap sec-s">
+    <a href="Product.dc.html" class="btn btn-l">← Back to outfit</a>
+    <div class="steps" style="margin-top:16px"><span class="{{ st1 }}">Request</span><span class="{{ st2 }}">Provider accepts</span><span>Pay rent + deposit</span><span>Handover</span></div>
+
+    <sc-if value="{{ s.sent }}" hint-placeholder-val="{{ false }}">
+      <div class="card ctr" style="margin-top:28px;padding:48px 24px">
+        <span class="kick">Request sent · SL-B-1093</span><h1 class="h1" style="margin-top:8px">Waiting for Noor Boutique</h1><div class="orn"><i></i></div>
+        <p class="mut" style="margin:14px auto 0;max-width:50ch">They usually reply within 3 hours, and at most 24. You'll get a notification when they accept. Nothing is charged until then.</p>
+        <div class="row" style="justify-content:center;margin-top:24px"><a href="RentalDetail.dc.html" class="btn btn-p">View request</a><a href="Browse.dc.html" class="btn btn-l">Keep browsing</a></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+    <div class="split" style="margin-top:24px">
+      <div class="col" style="gap:22px">
+        <h1 class="h2">Request this outfit</h1>
+        <sc-if value="{{ s.conflict }}" hint-placeholder-val="{{ false }}"><div class="alert a-er"><b>!</b><span>14 Dec is already booked by another customer. Choose dates that don't overlap the gold days.</span></div></sc-if>
+        <div class="box">
+          <div class="row sp"><b>1 · Rental dates</b><span class="xs mut">Minimum 3 days</span></div>
+          <div class="g2" style="margin-top:12px;gap:14px"><label class="fld {{ dCls }}">Rental start<input class="in" value="Fri 12 Dec"></label><label class="fld {{ dCls }}">Return by<input class="in" value="{{ ret }}"></label></div>
+          <div class="cal" style="margin-top:14px"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b><span>8</span><span>9</span><span>10</span><span>11</span><span class="s">12</span><span class="r">13</span><span class="{{ c14 }}">14</span><span class="{{ c15 }}">15</span><span class="bk">16</span><span class="bk">17</span><span>18</span><span>19</span><span>20</span><span>21</span></div>
+          <div class="row" style="gap:8px;margin-top:12px"><span class="chip on">3 days</span><span class="chip">5 days</span><span class="chip">7 days</span></div>
+        </div>
+        <div class="box col" style="gap:12px">
+          <b>2 · Handover</b>
+          <div class="opt {{ pCls }}"><input type="radio" checked="{{ pick }}" style="accent-color:var(--pr);margin-top:4px"><div><b class="sm">Pickup from Noor Boutique</b><p class="xs mut">Main Bazar, Wah Cantt · 1.2 km · exact address shared after payment</p></div></div>
+          <div class="opt {{ dlCls }}"><input type="radio" checked="{{ deliv }}" style="accent-color:var(--pr);margin-top:4px"><div style="flex:1"><b class="sm">Delivery · PKR 300</b><p class="xs mut">Provider's own rider, Wah Cantt only</p>
+            <sc-if value="{{ s.delivery }}" hint-placeholder-val="{{ false }}"><div class="col" style="gap:10px;margin-top:12px"><label class="fld">Delivery address<input class="in" value="House 14, Street 6, Lalarukh, Wah Cantt"></label><div class="map" style="min-height:160px"><span class="pin on" style="left:45%;top:40%">Deliver here</span><span class="osm">© OpenStreetMap</span></div><label class="fld">Preferred time<select class="in"><option>Fri 12 Dec, 2 – 5 pm</option></select></label></div></sc-if>
+          </div></div>
+        </div>
+        <div class="box"><b>3 · Note to provider (optional)</b><textarea class="in" style="margin-top:10px;min-height:80px">Mehndi is on 13 Dec. Can the gharara length be checked before pickup?</textarea></div>
+      </div>
+      <aside class="card col" style="gap:14px">
+        <div class="row" style="flex-wrap:nowrap"><div class="ph" style="width:80px;padding:0;outline-offset:-5px"></div><div><b>Mehndi Gharara Set</b><div class="xs mut">Size M · <a href="ProviderPublic.dc.html">Noor Boutique</a></div></div></div>
+        <div class="hr"></div>
+        <dl class="kv"><dt>Rent · {{ days }}</dt><dd>PKR {{ rent }}</dd><dt>Delivery</dt><dd>{{ dfee }}</dd><dt>Refundable deposit</dt><dd>PKR 6,000</dd></dl>
+        <div class="hr"></div>
+        <div class="row sp"><b>Due after acceptance</b><b class="price">PKR {{ total }}</b></div>
+        <p class="xs mut">You pay only if the provider accepts. Deposit returns within 3 working days of a clean return.</p>
+        <sc-if value="{{ s.checking }}" hint-placeholder-val="{{ false }}"><button class="btn btn-p btn-w" disabled><span class="spin" style="width:18px;height:18px;border-width:2px"></span>Checking availability…</button></sc-if>
+        <sc-if value="{{ notChecking }}" hint-placeholder-val="{{ true }}"><a href="BookingRequest.dc.html" class="btn {{ btnCls }} btn-w">Send rental request</a></sc-if>
+        <label class="chk xs"><input type="checkbox" checked>I accept the deposit and damage rules</label>
+      </aside>
+    </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["form","delivery","conflict","checking","sent"],"default":"form"},"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'form';
+    const s = {}; ['form','delivery','conflict','checking','sent'].forEach(k => s[k] = st === k);
+    const deliv = s.delivery;
+    return {
+      s, notSent: !s.sent, notChecking: !s.checking, deliv, pick: !deliv,
+      pCls: deliv ? '' : 'on', dlCls: deliv ? 'on' : '',
+      dCls: s.conflict ? 'err' : '', ret: s.conflict ? 'Sun 14 Dec' : 'Mon 15 Dec',
+      c14: s.conflict ? 'bk' : 'r', c15: s.conflict ? '' : 's',
+      days: '3 days', rent: '5,500', dfee: deliv ? 'PKR 300' : 'Free (pickup)', total: deliv ? '11,800' : '11,500',
+      btnCls: s.conflict ? 'btn-x' : 'btn-p', st1: s.sent ? 'dn' : 'on', st2: s.sent ? 'on' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

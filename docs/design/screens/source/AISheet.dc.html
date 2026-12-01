@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI features all states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.sh{width:2800px;padding:56px;background:#efe8dd;font-family:var(--fs);color:var(--ink)}.grp{margin-bottom:64px}.grp h2{font:600 40px/1.1 var(--fd);margin:0 0 6px}.cells{display:flex;flex-wrap:wrap;gap:36px 32px;margin-top:24px;align-items:flex-start}.cap{font-size:14px;margin-bottom:8px}.cap b{display:inline-block;min-width:44px;background:var(--ink);color:#fff;text-align:center;padding:2px 6px;margin-right:8px;font-size:12px}.web{width:640px;overflow:hidden;background:var(--bg);border:1px solid var(--bd)}.web>div{width:1280px;transform:scale(.5);transform-origin:0 0}.mob{width:293px;height:633px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 0 0 6px #e3d9cb;background:var(--bg)}.mob>div{width:390px;height:844px;overflow:auto;transform:scale(.75);transform-origin:0 0}</style>
+</helmet>
+<div class="sh">
+  <div class="kick">Modules 5, 6, 10 · AI styling, undertone, virtual try-on · FR-030 to FR-040, FR-066 to FR-070 · UC-05, UC-06, UC-10</div>
+  <h1 style="font:600 64px/1 var(--fd);margin:10px 0 56px">AI Studio · every state, web and mobile</h1>
+  <div class="grp"><h2>M5 · Style match</h2><p class="mut">Requirement form, matching, ranked results with scores and accessories, no matches, service error</p>
+    <div class="cells"><sc-for list="{{ a }}" as="c" hint-placeholder-count="5"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:900px"><div><dc-import name="StyleMatch" state="{{ c.state }}" hint-size="1280px,1800px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ aM }}" as="c" hint-placeholder-count="5"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="StyleMatch" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+  <div class="grp"><h2>M6 · Skin undertone</h2><p class="mut">Upload, consent, analysing, Warm / Cool / Neutral results, unsuitable image, failure</p>
+    <div class="cells"><sc-for list="{{ b }}" as="c" hint-placeholder-count="8"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:800px"><div><dc-import name="Undertone" state="{{ c.state }}" hint-size="1280px,1600px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ bM }}" as="c" hint-placeholder-count="8"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="Undertone" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+  <div class="grp"><h2>M10 · Virtual try-on</h2><p class="mut">Studio, missing measurements, unusable photo, processing pipeline, result, failure</p>
+    <div class="cells"><sc-for list="{{ c }}" as="x" hint-placeholder-count="6"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · web</div><div class="web" style="height:700px"><div><dc-import name="TryOn" state="{{ x.state }}" hint-size="1280px,1400px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ cM }}" as="x" hint-placeholder-count="6"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · mobile</div><div class="mob"><div><dc-import name="TryOn" state="{{ x.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"int","default":139},"$preview":{"width":2800,"height":7600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let n = this.props.start ?? 139;
+    const mk = (pairs) => [pairs.map(([state,label]) => ({ state, label, n: '#' + (n++) })), pairs.map(([state,label]) => ({ state, label, n: '#' + (n++) }))];
+    const [a, aM] = mk([['form','Requirements'],['loading','Matching'],['results','Ranked results'],['none','No matches'],['error','Service error']]);
+    const [b, bM] = mk([['intro','Upload'],['uploaded','Consent'],['analyzing','Analysing'],['warm','Warm result'],['cool','Cool result'],['neutral','Neutral result'],['unsuitable','Unsuitable photo'],['error','Analysis failed']]);
+    const [c, cM] = mk([['start','Studio'],['nomeasure','No measurements'],['badphoto','Unusable photo'],['processing','Processing'],['result','Preview result'],['failed','Generation failed']]);
+    return { a, aM, b, bM, c, cM };
+  }
+}
+</script>
+</body>
+</html>

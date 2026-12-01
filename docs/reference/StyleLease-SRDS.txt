@@ -1,0 +1,1489 @@
+                                                                2026
+ StyleLease “An Intelligent Women’s Clothing Rental Platform”
+
+
+
+
+Software Requirements and Design
+Specification (SRDS)
+
+Sara Tariq (FA23-BSE-012) | Khadija Rafique (FA23-BSE-044)
+Supervised by: Ma’am Maira Afzal
+
+
+
+     COMSATS University Islamabad, Wah Campus
+Software Requirements Specification & Design Description for StyleLease                                                                                         Page ii
+
+                                                                        Contents
+1       INTRODUCTION .............................................................................................................................................. 1
+    1.1         SYSTEM INTRODUCTION ............................................................................................................................... 1
+    1.2         BACKGROUND OF THE SYSTEM..................................................................................................................... 1
+    1.3         OBJECTIVES OF THE SYSTEM ........................................................................................................................ 1
+    1.4         SIGNIFICANCE OF THE SYSTEM ..................................................................................................................... 2
+2       OVERALL DESCRIPTION ............................................................................................................................. 3
+    2.1         PRODUCT PERSPECTIVE ................................................................................................................................ 3
+    2.2         PRODUCT SCOPE ........................................................................................................................................... 4
+    2.3         PRODUCT FUNCTIONALITY ........................................................................................................................... 4
+    2.4         USERS AND CHARACTERISTICS ..................................................................................................................... 5
+    2.5         OPERATING ENVIRONMENT .......................................................................................................................... 6
+3       SPECIFIC REQUIREMENTS ......................................................................................................................... 7
+    3.1      FUNCTIONAL REQUIREMENTS....................................................................................................................... 7
+       3.1.1     User Registration and Profile Management ........................................................................................ 7
+       3.1.2     Clothing Listing and Management ....................................................................................................... 7
+       3.1.3     Clothing Search and Hyperlocal Discovery ........................................................................................ 8
+       3.1.4     AI-Based Clothing Attribute Detection ................................................................................................ 9
+       3.1.5     AI-Powered Personalized Styling and Matching ................................................................................. 9
+       3.1.6     AI-Based Skin Undertone Detection and Personalized Color Suggestions ....................................... 10
+       3.1.7     Rental Booking and Handover Management ..................................................................................... 10
+       3.1.8     Reviews and Notifications .................................................................................................................. 11
+       3.1.9     Admin Management and Reports ....................................................................................................... 12
+       3.1.10    AI-Based Virtual Try-On ................................................................................................................... 12
+    3.2      BEHAVIOUR REQUIREMENTS ...................................................................................................................... 13
+       3.1.1     Use Case Diagram for StyleLease ..................................................................................................... 13
+       3.1.2     Use Case Descriptions ....................................................................................................................... 15
+    3.3      EXTERNAL INTERFACE REQUIREMENTS...................................................................................................... 21
+       3.1.3     User Interfaces................................................................................................................................... 21
+       3.1.4     Hardware Interfaces .......................................................................................................................... 21
+       3.1.5     Software Interfaces ............................................................................................................................ 21
+       3.1.6     Communications Interfaces ............................................................................................................... 22
+4       OTHER NON-FUNCTIONAL REQUIREMENTS ...................................................................................... 23
+    4.1      PERFORMANCE REQUIREMENTS ................................................................................................................. 23
+    4.2      SAFETY AND SECURITY REQUIREMENTS .................................................................................................... 23
+    4.3      SOFTWARE QUALITY ATTRIBUTES ............................................................................................................. 24
+       4.1.1     Reliability........................................................................................................................................... 24
+       4.1.2     Usability............................................................................................................................................. 24
+       4.1.3     Maintainability .................................................................................................................................. 24
+       4.1.4     Performance ...................................................................................................................................... 24
+       4.1.5     Security .............................................................................................................................................. 25
+       4.1.6     Testability .......................................................................................................................................... 25
+5       DESIGN DESCRIPTION ................................................................................................................................ 26
+    5.1      COMPOSITE VIEWPOINT .............................................................................................................................. 26
+       5.1.1     Package Diagram (Logical) .............................................................................................................. 26
+       5.1.2     Deployment Diagram (Physical) ....................................................................................................... 27
+    5.2      LOGICAL VIEWPOINT .................................................................................................................................. 28
+Software Requirements Specification & Design Description for StyleLease                                                                                Page iii
+  5.3      INFORMATION VIEWPOINT .......................................................................................................................... 28
+  5.4      INTERACTION VIEWPOINT .......................................................................................................................... 29
+     5.4.1     User Registration and Login .............................................................................................................. 29
+     5.4.2     Clothing Listing Management............................................................................................................ 31
+     5.4.3     Clothing Search and Hyperlocal Discovery ...................................................................................... 31
+     5.4.4     AI Clothing Attribute Detection ......................................................................................................... 32
+     5.4.5     Personalized Styling and Matching ................................................................................................... 32
+     5.4.6     Skin Undertone Detection .................................................................................................................. 33
+     5.4.7     Rental Booking and Handover ........................................................................................................... 33
+     5.4.8     Reviews and Notifications .................................................................................................................. 34
+     5.4.9     Admin Management and Dispute Handling ....................................................................................... 34
+     5.4.10    AI-Based Virtual Try-On ................................................................................................................... 35
+  5.5      STATE DYNAMICS VIEWPOINT ................................................................................................................... 36
+  5.6      ALGORITHM VIEWPOINT ............................................................................................................................ 37
+     5.6.1     Activity Diagram ................................................................................................................................ 37
+     5.6.2     Pseudocode of the System .................................................................................................................. 38
+Software Requirements Specification & Design Description for StyleLease                                                                       Page iv
+
+                                                          List Of Figures
+Figure 2.1: System Design ............................................................................................................................ 3
+Figure 3.1: Use Case Diagram of StyleLease ............................................................................................. 14
+Figure 5.1: Package Diagram of the System ............................................................................................... 26
+Figure 5.2: Deployment Diagram of StyleLease......................................................................................... 27
+Figure 5.3: Class Diagram of StyleLease.................................................................................................... 28
+Figure 5.4: Entity Relationship Diagram of StyleLease ............................................................................. 29
+Figure 5.5.1: Sequence Diagram for Register ............................................................................................. 30
+Figure 5.5.2: Sequence Diagram for Login................................................................................................. 30
+Figure 5.5.3: Sequence Diagram for Manage Clothing Listings ................................................................ 31
+Figure 5.5.4: Sequence Diagram for Search and Discover Clothing .......................................................... 31
+Figure 5.5.5: Sequence Diagram for AI Clothing Attribute Detection ....................................................... 32
+Figure 5.5.6: Sequence Diagram for Personalized Styling and Matching .................................................. 32
+Figure 5.5.7: Sequence Diagram for Skin Undertone Detection ................................................................ 33
+Figure 5.5.8: Sequence Diagram for Rental Booking and Handover ......................................................... 33
+Figure 5.5.9: Sequence Diagram for Reviews and Notifications ................................................................ 34
+Figure 5.5.10: Sequence Diagram for Admin Management and Dispute Handling ................................... 34
+Figure 5.5.11: Sequence Diagram for AI-Based Virtual Try-On................................................................ 35
+Figure 5.6: State Machine Diagram of StyleLease ..................................................................................... 36
+Figure 5.7: Activity Diagram of StyleLease ............................................................................................... 37
+Software Requirements Specification & Design Description for StyleLease                                                                 Page v
+
+                                                        List Of Tables
+Table 3.1 User Registration and Profile Management .................................................................................. 7
+Table 3.2 Clothing Listing and Management................................................................................................ 8
+Table 3.3 Clothing Search and Hyperlocal Discovery .................................................................................. 8
+Table 3.4 AI-Based Clothing Attribute Detection ........................................................................................ 9
+Table 3.5 AI-Powered Personalized Styling and Matching .......................................................................... 9
+Table 3.6 AI-Based Skin Undertone Detection and Personalized Color Suggestions ................................ 10
+Table 3.7 Rental Booking and Handover Management .............................................................................. 10
+Table 3.8 Reviews and Notifications .......................................................................................................... 11
+Table 3.9 Admin Management and Reports ............................................................................................... 12
+Table 3.10 AI-Based Virtual Try-On .......................................................................................................... 12
+Table 3.11 Use Case for User Registration and Login................................................................................ 15
+Table 3.12 Use Case for Manage Clothing Listings ................................................................................... 15
+Table 3.13 Use Case for Search and Discover Clothing ............................................................................. 16
+Table 3.14 Use Case for AI Clothing Attribute Detection .......................................................................... 16
+Table 3.15 Use Case for Personalized Styling and Matching ..................................................................... 17
+Table 3.16 Use Case for Skin Undertone Detection ................................................................................... 18
+Table 3.17 Use Case for Rental Booking and Handover ............................................................................ 18
+Table 3.18 Use Case for Reviews and Notifications................................................................................... 19
+Table 3.19 Use Case for Admin Management and Dispute Handling ........................................................ 20
+Table 3.20 Use Case for AI-Based Virtual Try-On .................................................................................... 20
+Software Requirements Specification & Design Description for StyleLease                             Page 1
+
+                                          1 Introduction
+1.1 System Introduction
+
+StyleLease is a web-based women’s clothing rental platform that provides a convenient way for
+customers to rent outfits for different occasions. It connects customers with individuals and
+boutiques who offer clothing for rent. The system allows customers to explore available clothing and
+rent suitable outfits without purchasing them.
+The main purpose of StyleLease is to simplify the clothing rental process by providing an online
+platform for clothing discovery, rental booking, and management. It also uses Artificial Intelligence
+(AI) to assist customers in selecting suitable outfits through personalized recommendations and
+virtual try-on features.
+
+1.2 Background of the System
+
+In the fashion industry, different online platforms are available that allow users to explore clothing,
+view product details, and purchase outfits. Some clothing rental services also provide customers with
+the option to rent outfits for special occasions instead of buying them. However, customers may still
+face difficulties in finding outfits according to their personal preferences, skin undertone, size, budget,
+and nearby availability. Managing clothing availability, rental bookings, payments, and returns can also
+be challenging when these activities are handled through separate platforms or manual processes.
+StyleLease is proposed as an intelligent women’s clothing rental platform that combines clothing
+discovery and rental management with AI-based features. Unlike basic online clothing marketplaces
+that mainly focus on buying and selling, StyleLease focuses on renting women's clothing and provides
+features such as AI-based clothing attribute detection, personalized styling and matching, skin
+undertone detection, hyperlocal clothing discovery, and virtual try-on. These features aim to help
+customers find suitable outfits more easily while providing clothing owners and boutiques with an
+organized way to manage their rental listings and bookings.
+
+1.3 Objectives of the System
+
+The major objectives of the StyleLease system are:
+
+        •   To develop a web-based platform that connects women who want to rent clothing with
+            individuals and boutiques offering outfits for rent.
+        •   To provide user registration, login, and profile management facilities.
+        •   To allow clothing providers to upload, update, and manage clothing listings.
+        •   To enable customers to search and filter clothing according to category, size, color,
+            occasion, price, availability, and location.
+        •   To provide hyperlocal clothing discovery to help customers find rental outfits near their
+            location.
+Software Requirements Specification & Design Description for StyleLease                         Page 2
+        •   To use AI-based techniques to detect clothing attributes such as type, color, style, and
+            pattern from uploaded images.
+        •   To provide personalized clothing recommendations based on customer preferences and
+            requirements.
+        •   To detect customers' skin undertones and suggest suitable clothing colors.
+        •   To provide an AI-based virtual try-on facility so customers can preview selected outfits.
+        •   To manage rental bookings, rental dates, payments, refundable security deposits, pickup
+            or delivery, and returns.
+        •   To provide ratings, reviews, notifications, and rental history.
+        •   To provide administrative facilities for managing users, listings, bookings, reports, and
+            disputes.
+
+
+1.4 Significance of the System
+StyleLease is significant because it provides a convenient and organized platform for women to rent
+clothing for different occasions without purchasing expensive outfits. It helps customers access a
+variety of clothing options at affordable rental prices and provides individuals and boutiques with an
+opportunity to earn from their unused clothing. The system also makes the clothing selection process
+easier through AI-based personalized recommendations, skin undertone detection, and virtual try-on
+features. Furthermore, it simplifies rental activities by providing online clothing discovery, booking,
+and rental management facilities.
+Software Requirements Specification & Design Description for StyleLease                       Page 3
+
+                                    2 Overall Description
+2.1 Product Perspective
+
+StyleLease is a new, self-contained web-based women’s clothing rental platform. It is designed to
+provide an online environment where customers can rent clothing from individuals and boutiques,
+while clothing providers can manage their rental listings and bookings. The system is not intended to
+replace an existing software product; rather, it provides a dedicated solution for clothing rental by
+combining clothing discovery, rental management, and AI-based fashion assistance in one platform.
+The overall system consists of a web-based user interface, a backend application, a database, and
+AI-based services. Customers interact with the platform to search for clothing, receive personalized
+recommendations, use virtual try-on, and manage rental bookings. Clothing providers use the system
+to upload and manage clothing listings and respond to rental requests. Administrators monitor users,
+listings, bookings, and platform activities. The backend processes user requests, communicates with
+the database, and connects with AI services for clothing analysis and personalized
+recommendations. External services, where integrated, support functions such as payment
+processing and location-based discovery.
+Software Requirements Specification & Design Description for StyleLease                          Page 4
+2.2 Product Scope
+StyleLease is a web-based women’s clothing rental platform that allows customers to browse,
+search, and rent outfits from individuals and boutiques. The system covers user registration and
+profile management, clothing listing and management, clothing search and hyperlocal discovery, AI-
+based clothing attribute detection, personalized styling and matching, skin undertone detection, and
+virtual try-on. It also includes rental booking, payment and refundable security deposit management,
+pickup or delivery coordination, return management, reviews, notifications, and administrative
+monitoring. The platform aims to provide a centralized solution for customers and clothing providers
+to manage clothing rental activities conveniently.
+The scope of StyleLease is limited to facilitating online clothing rental services and the related
+features defined for the platform. It does not include manufacturing or selling new clothing, operating
+physical clothing stores, or directly managing the physical transportation of rented outfits. The system
+provides facilities to coordinate pickup, delivery, and returns, but the actual physical handover is the
+responsibility of the customers and clothing providers or their selected delivery arrangements.
+Similarly, AI-based recommendations and virtual try-on provide assistance in clothing selection but
+do not guarantee the exact appearance or fitting of an outfit in real life.
+
+
+2.3 Product Functionality
+StyleLease provides the following major functions:
+    •   User Registration and Profile Management: Allows customers and clothing providers to
+        register, log in, and manage their profiles.
+    •   Clothing Listing and Management: Allows clothing providers to upload clothing images, add
+        item details, and manage their rental listings.
+    •   Clothing Search and Hyperlocal Discovery: Enables customers to search, browse, and filter
+        available clothing according to their requirements and location.
+    •   AI-Based Clothing Attribute Detection: Identifies clothing attributes such as clothing type,
+        color, style, and pattern from uploaded images.
+    •   AI-Powered Personalized Styling and Matching: Provides clothing recommendations based
+        on customer preferences and requirements.
+    •   AI-Based Skin Undertone Detection: Identifies the customer's skin undertone and suggests
+        suitable clothing colors.
+    •   Rental Booking and Handover Management: Allows customers to request clothing rentals
+        and supports booking, rental dates, pickup or delivery, and return management.
+    •   Reviews and Notifications: Allows customers to provide ratings and reviews and receive
+        booking-related notifications and reminders.
+    •   Admin Management and Reports: Enables administrators to manage users, monitor clothing
+        listings and bookings, handle disputes, and view platform activities and reports.
+    •   AI-Based Virtual Try-On: Allows customers to generate a virtual preview of selected clothing
+        using their image and body measurements.
+Software Requirements Specification & Design Description for StyleLease                          Page 5
+
+2.4 Users and Characteristics
+StyleLease is designed for three main types of users: Customers, Clothing Providers, and
+Administrators. Each user has different responsibilities, access permissions, and levels of interaction
+with the system.
+
+1.Customers
+
+Customers are the primary users of StyleLease. They are women who want to rent clothing for
+weddings, parties, cultural events, and other occasions. They can register, manage their profiles,
+search for clothing, view personalized recommendations, use AI-based features, and make rental
+bookings. Customers are expected to have basic computer or smartphone knowledge and the ability
+to use a web browser. They can access customer-related features but cannot manage other users'
+listings or administrative functions.
+
+2.Clothing Providers
+
+Clothing Providers are individuals or boutiques that offer clothing items for rent through StyleLease.
+They can create and manage clothing listings, upload images, provide clothing details, manage
+availability, and respond to rental requests. They may use the platform regularly to maintain their
+listings and manage bookings. They are expected to have basic knowledge of using web applications
+and uploading images. Their access is limited to managing their own clothing listings and related rental
+activities.
+
+3.Administrator
+
+Administrators are responsible for managing and monitoring the overall StyleLease platform. They can
+manage user accounts, monitor clothing listings and bookings, review platform activities, handle
+reported issues and disputes, and generate reports. Administrators require a higher level of system
+access and are expected to have sufficient technical knowledge to operate administrative functions.
+Their access is restricted to authorized individuals.
+
+User Priority
+
+The users of StyleLease are prioritized as follows:
+
+Primary Users (Customers): Customers are the most important users because the main purpose of
+the platform is to help them find and rent suitable clothing conveniently.
+
+Primary Users (Clothing Providers): Clothing Providers are equally important because they supply
+clothing items and maintain the listings required for the rental service.
+
+Secondary User (Administrator): Administrators support the platform by managing users,
+monitoring activities, maintaining appropriate listings, and handling reported issues.
+
+Customers and Clothing Providers are considered the most important users because the successful
+operation of StyleLease depends on interaction between them. Administrators play a supporting role
+in ensuring the proper management and operation of the platform.
+Software Requirements Specification & Design Description for StyleLease                 Page 6
+
+2.5 Operating Environment
+      StyleLease is a web-based application that will operate on desktop computers, laptops,
+      tablets, and smartphones through modern web browsers.
+
+      The minimum operating requirements are:
+         • Hardware: Dual-core processor, 4 GB RAM, and 2 GB available storage.
+         • Operating System: Windows 10 or later, macOS, Android, or iOS.
+         • Web Browser: Updated Google Chrome, Mozilla Firefox, Microsoft Edge, or Safari.
+         • Frontend: Next.js (React), TypeScript, and Tailwind CSS.
+         • Backend: Python and FastAPI.
+         • AI Frameworks: PyTorch and OpenCV.
+         • Database: MySQL or PostgreSQL.
+         • Network: Stable internet connection.
+Software Requirements Specification & Design Description for StyleLease                                 Page 7
+
+                                 3 Specific Requirements
+3.1 Functional Requirements
+3.1.1 User Registration and Profile Management
+
+                             Table 3.1 User Registration and Profile Management
+
+
+  Requirement Number                 Requirement Name                     Requirement Description
+
+ FR-001                      User Registration                     The system shall allow new
+                                                                   users to register by providing
+                                                                   their required personal
+                                                                   information.
+ FR-002                      User Role Selection                   The system shall allow users to
+                                                                   register as either a Customer or a
+                                                                   Clothing Provider.
+ FR-003                      User Login                            The system shall authenticate
+                                                                   registered users using their login
+                                                                   credentials.
+ FR-004                      Role-based Access Control             The system shall provide access
+                                                                   to system functionalities
+                                                                   according to the user's assigned
+                                                                   role.
+ FR-005                      Profile Creation                      The system shall allow users to
+                                                                   create their profiles by providing
+                                                                   relevant personal information.
+ FR-006                      Profile Management                    The system shall allow users to
+                                                                   view and update their profile
+                                                                   information.
+ FR-007                      Location Management                   The system shall allow users to
+                                                                   provide and update their location
+                                                                   information.
+ FR-008                      Preference Management                 The system shall allow
+                                                                   customers to specify and update
+                                                                   their clothing preferences.
+ FR-009                      Password Management                   The system shall allow users to
+                                                                   securely change their account
+                                                                   passwords.
+ FR-010                      Secure Password Storage               The system shall store
+                                                                   passwords using secure
+                                                                   password hashing techniques.
+
+
+
+3.1.2 Clothing Listing and Management
+Software Requirements Specification & Design Description for StyleLease                                 Page 8
+                                 Table 3.2 Clothing Listing and Management
+
+
+ Requirement Number                  Requirement Name                     Requirement Description
+
+ FR-011                      Add Clothing Listing                  The system shall allow Clothing
+                                                                   Providers to create clothing
+                                                                   listings.
+ FR-012                      Upload Clothing Images                The system shall allow Clothing
+                                                                   Providers to upload images of
+                                                                   clothing items.
+ FR-013                      Clothing Details                      The system shall allow providers
+                                                                   to enter clothing details,
+                                                                   including category, size, color,
+                                                                   and occasion.
+ FR-014                      Rental Price Management               The system shall allow providers
+                                                                   to specify and update the rental
+                                                                   price of clothing items.
+ FR-015                      Availability Management               The system shall allow providers
+                                                                   to specify clothing availability
+                                                                   and rental dates.
+ FR-016                      Update Clothing Listing               The system shall allow providers
+                                                                   to modify the information of their
+                                                                   existing listings.
+ FR-017                      Remove Clothing Listing               The system shall allow providers
+                                                                   to remove their clothing listings.
+ FR-018                      Listing Ownership                     The system shall ensure that
+                                                                   providers can manage only their
+                                                                   own clothing listings.
+
+3.1.3 Clothing Search and Hyperlocal Discovery
+
+                             Table 3.3 Clothing Search and Hyperlocal Discovery
+
+
+ Requirement Number                  Requirement Name                     Requirement Description
+
+ FR-019                      Clothing Search                       The system shall allow
+                                                                   customers to search for clothing
+                                                                   by category, size, color, and
+                                                                   occasion.
+ FR-020                      Price Filtering                       The system shall allow
+                                                                   customers to filter clothing
+                                                                   according to their rental budget.
+ FR-021                      Availability Filtering                The system shall display clothing
+                                                                   available for the selected rental
+                                                                   dates.
+ FR-022                      Location-Based Search                 The system shall allow
+                                                                   customers to discover clothing
+                                                                   listings based on their location.
+ FR-023                      Nearby Clothing Display               The system shall display nearby
+                                                                   clothing options along with their
+Software Requirements Specification & Design Description for StyleLease                                 Page 9
+                                                                   distance where location
+                                                                   information is available.
+ FR-024                      Clothing Details                      The system shall allow
+                                                                   customers to view clothing
+                                                                   images, descriptions, rental
+                                                                   prices, sizes, and availability
+                                                                   details.
+
+3.1.4 AI-Based Clothing Attribute Detection
+
+                               Table 3.4 AI-Based Clothing Attribute Detection
+
+
+ Requirement Number                  Requirement Name              Requirement Description
+
+ FR-025                      Clothing Image Analysis               The system shall analyze
+                                                                   uploaded clothing images using
+                                                                   AI-based image processing
+                                                                   techniques.
+ FR-026                      Clothing Type Detection               The system shall identify the
+                                                                   clothing type from the uploaded
+                                                                   image.
+ FR-027                      Color Detection                       The system shall identify the
+                                                                   dominant color of the clothing
+                                                                   item.
+ FR-028                      Style and Pattern Detection           The system shall identify relevant
+                                                                   clothing styles and patterns from
+                                                                   the uploaded image.
+ FR-029                      Attribute Storage                     The system shall store the
+                                                                   extracted clothing attributes with
+                                                                   their corresponding clothing
+                                                                   listings
+
+3.1.5 AI-Powered Personalized Styling and Matching
+
+                           Table 3.5 AI-Powered Personalized Styling and Matching
+
+
+  Requirement Number                 Requirement Name                     Requirement Description
+
+ FR-030                      Requirement Collection                The system shall allow
+                                                                   customers to provide clothing
+                                                                   requirements, including
+                                                                   occasion, size, height, preferred
+                                                                   color, budget, and location.
+ FR-031                      Listing Retrieval                     The system shall retrieve
+                                                                   available clothing listings and
+                                                                   their analyzed attributes from the
+                                                                   database.
+ FR-032                      Preference Matching                   The system shall compare
+                                                                   customer requirements with
+                                                                   clothing attributes and listing
+Software Requirements Specification & Design Description for StyleLease                                Page 10
+                                                                   information.
+ FR-033                      Matching Score Calculation            The system shall calculate a
+                                                                   matching score for each suitable
+                                                                   clothing item.
+ FR-034                      Recommendation Ranking                The system shall rank suitable
+                                                                   clothing items according to their
+                                                                   matching scores.
+ FR-035                      Personalized Recommendations          The system shall display clothing
+                                                                   recommendations according to
+                                                                   customer preferences.
+ FR-036                      Accessory Recommendations             The system may suggest relevant
+                                                                   accessories based on selected
+                                                                   clothing and styling preferences.
+
+3.1.6 AI-Based Skin Undertone Detection and Personalized Color Suggestions
+
+              Table 3.6 AI-Based Skin Undertone Detection and Personalized Color Suggestions
+
+
+  Requirement Number                 Requirement Name                     Requirement Description
+
+ FR-037                      Skin Image Analysis                   The system shall analyze the
+                                                                   customer's uploaded image to
+                                                                   identify relevant skin
+                                                                   characteristics.
+ FR-038                      Undertone Detection                   The system shall classify the
+                                                                   customer's skin undertone as
+                                                                   Warm, Cool, or Neutral.
+ FR-039                      Color Recommendations                 The system shall suggest
+                                                                   suitable clothing colors
+                                                                   according to the detected skin
+                                                                   undertone.
+ FR-040                      Personalized Color Display            The system shall display
+                                                                   personalized color suggestions
+                                                                   to assist customers in clothing
+                                                                   selection.
+
+3.1.7 Rental Booking and Handover Management
+
+                            Table 3.7 Rental Booking and Handover Management
+
+
+ Requirement Number                  Requirement Name                     Requirement Description
+
+ FR-041                      Rental Request                        The system shall allow
+                                                                   customers to submit rental
+                                                                   requests for selected clothing
+                                                                   items.
+ FR-042                      Rental Date Selection                 The system shall allow
+                                                                   customers to select rental and
+                                                                   return dates.
+Software Requirements Specification & Design Description for StyleLease                                Page 11
+ FR-043                      Availability Verification             The system shall verify clothing
+                                                                   availability before accepting a
+                                                                   rental request.
+ FR-044                      Rental Request Management             The system shall allow Clothing
+                                                                   Providers to review, accept, or
+                                                                   reject rental requests.
+ FR-045                      Online Payment                        The system shall support secure
+                                                                   online payment for rental
+                                                                   charges.
+ FR-046                      Security Deposit                      The system shall support the
+                                                                   collection and management of
+                                                                   refundable security deposits.
+ FR-047                      Handover Options                      The system shall support pickup
+                                                                   and delivery options for rented
+                                                                   clothing.
+ FR-048                      Rental Status Tracking                The system shall track booking,
+                                                                   delivery, rental, and return
+                                                                   statuses.
+ FR-049                      Condition Verification                The system shall allow users to
+                                                                   upload before-and-after clothing
+                                                                   photographs for condition
+                                                                   verification.
+ FR-050                      Damage Reporting                      The system shall allow users to
+                                                                   report clothing damage during
+                                                                   the rental process.
+ FR-051                      Dispute Management                    The system shall allow
+                                                                   administrators to review
+                                                                   reported damage and rental
+                                                                   disputes.
+
+3.1.8 Reviews and Notifications
+
+                                     Table 3.8 Reviews and Notifications
+
+
+  Requirement Number                 Requirement Name                     Requirement Description
+
+ FR-052                      Submit Rating                         The system shall allow
+                                                                   customers to rate clothing items
+                                                                   and providers after completing a
+                                                                   rental.
+ FR-053                      Submit Review                         The system shall allow
+                                                                   customers to submit written
+                                                                   reviews about their rental
+                                                                   experience.
+ FR-054                      Review Image Upload                   The system shall allow
+                                                                   customers to upload
+                                                                   photographs with their reviews.
+ FR-055                      Display Ratings                       The system shall display clothing
+                                                                   and provider ratings.
+ FR-056                      Booking Notifications                 The system shall notify
+                                                                   customers about booking
+Software Requirements Specification & Design Description for StyleLease                                  Page 12
+                                                                   confirmations, acceptances, and
+                                                                   rejections.
+ FR-057                      Rental Reminders                      The system shall send rental and
+                                                                   return reminders to customers.
+ FR-058                      Rental History                        The system shall maintain
+                                                                   customers' previous rental
+                                                                   records.
+
+3.1.9 Admin Management and Reports
+
+                                  Table 3.9 Admin Management and Reports
+
+
+  Requirement Number                 Requirement Name                     Requirement Description
+
+ FR-059                      User Management                       The system shall allow
+                                                                   administrators to view and
+                                                                   manage registered user
+                                                                   accounts.
+ FR-060                      Role Management                       The system shall allow
+                                                                   administrators to manage user
+                                                                   roles.
+ FR-061                      Booking Monitoring                    The system shall allow
+                                                                   administrators to monitor rental
+                                                                   bookings and their statuses.
+ FR-062                      Platform Activity Monitoring          The system shall allow
+                                                                   administrators to monitor overall
+                                                                   platform activities.
+ FR-063                      Listing Moderation                    The system shall allow
+                                                                   administrators to review and
+                                                                   manage reported or
+                                                                   inappropriate clothing listings.
+ FR-064                      Dispute Review                        The system shall allow
+                                                                   administrators to review
+                                                                   reported damage and resolve
+                                                                   rental disputes.
+ FR-065                      Reports                               The system shall provide
+                                                                   administrators with reports
+                                                                   regarding users, clothing listings,
+                                                                   bookings, and platform activities.
+
+3.1.10 AI-Based Virtual Try-On
+
+                                       Table 3.10 AI-Based Virtual Try-On
+
+
+ Requirement Number          Requirement Name                      Requirement Description
+
+ FR-066                      Customer Image Upload                 The system shall allow
+                                                                   customers to upload their
+                                                                   images for virtual try-on.
+Software Requirements Specification & Design Description for StyleLease                               Page 13
+ FR-067                      Body Measurement Retrieval            The system shall retrieve the
+                                                                   customer's previously provided
+                                                                   body measurements.
+ FR-068                      Clothing Selection                    The system shall allow
+                                                                   customers to select clothing
+                                                                   items from available rental
+                                                                   listings.
+ FR-069                      Virtual Clothing Application          The system shall use AI-based
+                                                                   image processing to virtually
+                                                                   apply selected clothing to the
+                                                                   customer's image.
+ FR-070                      Virtual Preview Generation            The system shall generate and
+                                                                   display a virtual preview of the
+                                                                   selected outfit.
+
+
+3.2 Behaviour Requirements
+      This section describes the interactions between StyleLease users and the system. A Use Case
+      Diagram is used to represent the system's overall functionality, actors, and their interactions.
+
+3.1.1 Use Case Diagram for StyleLease
+Software Requirements Specification & Design Description for StyleLease   Page 14
+Software Requirements Specification & Design Description for StyleLease                    Page 15
+3.1.2 Use Case Descriptions
+
+        The following use cases describe the major interactions between StyleLease actors and the
+        system.
+Use Case 1: User Registration and Login
+                             Table 3.11 Use Case for User Registration and Login
+ Attribute
+                       Description
+
+
+ Use Case ID           UC-01
+
+ Primary Actor         Customer, Clothing Provider
+
+ Description           Allows new users to create accounts and registered users to
+                       access the system.
+
+ Preconditions         User has access to the platform.
+
+ Main Flow             1. User opens the registration page. 2. User enters required
+                       information. 3. User selects Customer or Clothing Provider. 4.
+                       System validates the information. 5. System creates the
+                       account. 6. User enters login credentials. 7. System
+                       authenticates the user and opens the appropriate dashboard.
+
+ Postconditions        User account is created, or an authenticated session is
+                       established.
+
+ Alternative Flow      If information is invalid or the account already exists, the
+                       system displays an appropriate error message.
+
+
+Use Case 2: Manage Clothing Listings
+                              Table 3.12 Use Case for Manage Clothing Listings
+
+ Attribute
+                               Description
+
+
+ Use Case ID                   UC-02
+
+ Primary Actor                 Clothing Provider
+
+ Description                   Allows providers to add, update, and remove clothing
+                               listings.
+
+ Preconditions                 Provider is registered and logged in.
+Software Requirements Specification & Design Description for StyleLease                      Page 16
+
+ Main Flow                    1. Provider opens the listing management section. 2.
+                              Provider selects Add Listing. 3. Provider uploads clothing
+                              images. 4. Provider enters category, size, color, occasion,
+                              rental price, and availability. 5. System validates the
+                              information. 6. System saves the listing.
+
+ Postconditions               Clothing listing is stored and available for customer
+                              discovery.
+
+ Alternative Flow             If required information or images are missing, the system
+                              displays validation errors.
+
+Use Case 3: Search and Discover Clothing
+
+                           Table 3.13 Use Case for Search and Discover Clothing
+
+ Attribute
+                               Description
+
+
+ Use Case ID                  UC-03
+
+ Primary Actor                Customer
+
+ Supporting Actor             Location Service
+
+ Description                  Allows customers to search for clothing and discover
+                              nearby rental options.
+
+ Preconditions                Customer has opened the clothing discovery section.
+
+ Main Flow                    1. Customer enters search criteria. 2. Customer selects
+                              category, size, color, occasion, price, and rental dates. 3.
+                              Customer provides or selects a location. 4. System
+                              retrieves matching available listings. 5. System displays
+                              nearby clothing options and their distances where
+                              available.
+
+ Postconditions               Matching clothing listings are displayed.
+
+ Alternative Flow             If no matching listings are available, the system displays
+                              an appropriate message.
+
+Use Case 4: AI Clothing Attribute Detection
+
+                           Table 3.14 Use Case for AI Clothing Attribute Detection
+
+ Attribute
+                               Description
+Software Requirements Specification & Design Description for StyleLease                      Page 17
+
+
+
+
+ Use Case ID                  UC-04
+
+ Primary Actor                Clothing Provider
+
+ Supporting Actor             AI Services
+
+ Description                  Analyzes uploaded clothing images and identifies their
+                              visual attributes.
+
+ Preconditions                Provider is logged in and has uploaded a clothing image.
+
+ Main Flow                    1. Provider uploads an image. 2. System sends the image
+                              for AI analysis. 3. AI service analyzes the image. 4. System
+                              receives detected clothing type, color, style, and pattern.
+                              5. System stores the extracted attributes with the listing.
+
+ Postconditions               Clothing attributes are saved with the corresponding
+                              listing.
+
+ Alternative Flow             If the image cannot be analyzed, the system displays an
+                              error and requests another image.
+
+
+Use Case 5: Personalized Styling and Matching
+
+                         Table 3.15 Use Case for Personalized Styling and Matching
+
+ Attribute
+                               Description
+
+
+ Use Case ID                  UC-05
+
+ Primary Actor                Customer
+
+ Supporting Actor             AI Services
+
+ Description                  Generates personalized clothing recommendations
+                              according to customer requirements.
+
+ Preconditions                Customer has access to the recommendation feature
+                              and relevant clothing listings exist.
+
+ Main Flow                    1. Customer enters clothing requirements. 2. System
+                              retrieves matching available listings. 3. AI service
+                              compares customer preferences with clothing attributes.
+                              4. System calculates matching scores. 5. System ranks
+Software Requirements Specification & Design Description for StyleLease                  Page 18
+                              suitable clothing items. 6. System displays personalized
+                              recommendations.
+
+ Postconditions               Ranked clothing recommendations are displayed.
+
+ Alternative Flow             If no suitable clothing is found, the system informs the
+                              customer that no matching recommendations are
+                              available.
+
+Use Case 6: Skin Undertone Detection
+
+                              Table 3.16 Use Case for Skin Undertone Detection
+
+ Attribute
+                               Description
+
+
+ Use Case ID                  UC-06
+
+ Primary Actor                Customer
+
+ Supporting Actor             AI Services
+
+ Description                  Detects the customer's skin undertone and
+                              recommends suitable clothing colors.
+
+ Preconditions                Customer has access to the feature and provides an
+                              appropriate image.
+
+ Main Flow                    1. Customer uploads an image. 2. System sends the
+                              image for analysis. 3. AI service analyzes skin
+                              characteristics. 4. System identifies Warm, Cool, or
+                              Neutral undertone. 5. System retrieves suitable clothing
+                              color suggestions. 6. System displays the results.
+
+ Postconditions               Skin undertone and personalized color suggestions are
+                              displayed.
+
+ Alternative Flow             If the uploaded image is unsuitable, the system requests
+                              another image.
+
+Use Case 7: Rental Booking and Handover
+
+                            Table 3.17 Use Case for Rental Booking and Handover
+
+ Attribute
+                               Description
+
+
+ Use Case ID                  UC-07
+Software Requirements Specification & Design Description for StyleLease                     Page 19
+
+ Primary Actor                Customer
+
+ Supporting Actor             Clothing Provider, Payment Gateway
+
+ Description                  Allows customers to request clothing rentals and
+                              manage payment and handover activities.
+
+ Preconditions                Customer is logged in and the selected clothing item is
+                              available.
+
+ Main Flow                    1. Customer selects clothing. 2. Customer selects rental
+                              and return dates. 3. System checks availability. 4.
+                              Customer submits a rental request. 5. Provider reviews
+                              and accepts the request. 6. System initiates rental
+                              payment and refundable security deposit processing. 7.
+                              Payment gateway processes the transaction. 8. System
+                              confirms the booking. 9. Customer and provider
+                              coordinate pickup or delivery. 10. System tracks rental
+                              and return status.
+
+ Postconditions               Booking and payment status are recorded, and rental
+                              activities are tracked.
+
+ Alternative Flow             If the item is unavailable, the system rejects the request.
+                              If payment fails, the system displays a failure message
+                              and does not confirm the paid booking.
+
+Use Case 8: Reviews and Notifications
+
+                              Table 3.18 Use Case for Reviews and Notifications
+
+ Attribute
+                               Description
+
+
+ Use Case ID                  UC-08
+
+ Primary Actor                Customer
+
+ Supporting Actor             Notification Service
+
+ Description                  Allows customers to review completed rentals and
+                              receive rental-related notifications.
+
+ Preconditions                Customer has an account. A completed rental is
+                              required for submitting a rental review.
+
+ Main Flow                    1. System sends booking and rental notifications. 2.
+                              Customer receives booking updates and reminders. 3.
+                              After completing the rental, customer opens the review
+Software Requirements Specification & Design Description for StyleLease                   Page 20
+                              section. 4. Customer submits a rating and written review.
+                              5. Customer optionally uploads a photograph. 6. System
+                              saves and displays the review.
+
+ Postconditions               Review is stored and rental history is updated.
+
+ Alternative Flow             If the rental is not completed, the system prevents
+                              submission of a rental review.
+
+Use Case 9: Admin Management and Dispute Handling
+
+                     Table 3.19 Use Case for Admin Management and Dispute Handling
+
+ Attribute
+                               Description
+
+
+ Use Case ID                  UC-09
+
+ Primary Actor                Administrator
+
+ Description                  Allows administrators to monitor platform activities and
+                              manage users, listings, and reported disputes.
+
+ Preconditions                Administrator is authenticated and authorized.
+
+ Main Flow                    1. Administrator opens the admin dashboard. 2. System
+                              displays users, listings, and booking information. 3.
+                              Administrator selects the required management
+                              function. 4. Administrator reviews reported listings or
+                              disputes. 5. Administrator takes the appropriate
+                              management action. 6. System updates the relevant
+                              records.
+
+ Postconditions               Administrative actions and updated records are stored.
+
+ Alternative Flow             If no reported issue exists, the system displays an
+                              appropriate message.
+
+Use Case 10: AI-Based Virtual Try-On
+
+                               Table 3.20 Use Case for AI-Based Virtual Try-On
+
+ Attribute
+                               Description
+
+
+ Use Case ID                  UC-10
+
+ Primary Actor                Customer
+Software Requirements Specification & Design Description for StyleLease                               Page 21
+
+ Supporting Actor             AI Services
+
+ Description                  Generates a virtual preview of selected clothing using
+                              the customer's image and previously provided body
+                              measurements.
+
+ Preconditions                Customer is logged in and has provided an appropriate
+                              image and body measurements.
+
+ Main Flow                    1. Customer opens the virtual try-on feature. 2. Customer
+                              uploads or selects their image. 3. System retrieves
+                              previously provided body measurements. 4. Customer
+                              selects a clothing item. 5. System sends the image,
+                              measurements, and clothing image for AI processing. 6.
+                              AI service virtually applies the selected clothing. 7.
+                              System displays the generated preview.
+
+ Postconditions               Virtual clothing preview is generated and displayed to
+                              the customer.
+
+ Alternative Flow             If the image or measurements are unsuitable, the
+                              system requests updated information. If processing
+                              fails, the system displays an error message.
+
+
+
+3.3 External Interface Requirements
+3.1.3 User Interfaces
+<Describe the logical characteristics of each interface between the software product and the users. This may
+include sample screen images, standard buttons and functions (e.g., Cancel) that will appear on every screen,
+error message display standards, and so on. Define the software components for which a user interface is
+needed.
+TO DO: Describe in words the different User Interfaces and the different screens that will be available to the
+user. >
+
+Note: Include Section 3.3.2, 3.3.3, 3.3.4 in the this document if you have hardware project or your system is
+interacting with other system/ APIs or any communication functions required by your system/product,
+including e-mail, web browser, network server communications protocols.
+
+3.1.4 Hardware Interfaces
+
+StyleLease does not require any specialized hardware devices. Users will access the system through
+computers, laptops, tablets, or smartphones connected to the internet. A built-in or external camera may be
+used to capture or upload customer images for skin undertone detection and virtual try-on. Clothing Providers
+may use cameras to capture clothing images for their listings.
+
+3.1.5 Software Interfaces
+StyleLease will interact with the following software components:
+Software Requirements Specification & Design Description for StyleLease                              Page 22
+
+
+    •   Frontend: Next.js (React), TypeScript, and Tailwind CSS will provide the user interface.
+    •   Backend: Python with FastAPI will process user requests and manage communication between
+        system components.
+    •   Database: MySQL or PostgreSQL will store user information, clothing listings, rental bookings, and
+        other system records.
+    •   AI Processing: PyTorch and OpenCV will support clothing image analysis, personalized
+        recommendations, skin undertone detection, and virtual try-on.
+    •   Payment Service: An external payment gateway will process rental payments and refundable
+        security deposits.
+    •   Location Service: A location or mapping API will support nearby clothing discovery.
+
+
+3.1.6 Communications Interfaces
+
+StyleLease will use internet-based communication to exchange information between users, the web
+application, backend services, and external APIs.
+
+    •   HTTPS: Secure communication between users' browsers and the application server.
+    •   REST APIs: Communication between the frontend, backend, AI services, and external services.
+    •   JSON: Standard data format for exchanging information between application components.
+    •   Email/Notifications: Communication services will be used to deliver account-related messages,
+        booking updates, and rental reminders.
+    •   Authentication: User credentials and authentication tokens will be transmitted securely to protect
+        user accounts and information.
+Software Requirements Specification & Design Description for StyleLease                               Page 23
+
+                     4 Other Non-functional Requirements
+4.1 Performance Requirements
+The following performance requirements define the expected response time of StyleLease under normal
+operating conditions:
+
+    •   Page Loading: The system shall load standard pages within 3 seconds.
+    •   User Authentication: Login and registration operations shall complete within 5 seconds.
+    •   Clothing Search: Search results shall be displayed within 5 seconds.
+    •   Clothing Listings: The system shall save or update clothing listings within 5 seconds, excluding
+        image upload time.
+    •   AI Processing: Clothing attribute detection and personalized recommendations shall complete
+        within 10 seconds.
+    •   Skin Undertone Detection: The system shall provide analysis results within 10 seconds.
+    •   Virtual Try-On: The system shall generate a virtual clothing preview within 20 seconds.
+    •   Rental Booking: The system shall process booking requests within 5 seconds, excluding external
+        payment processing time.
+    •   Notifications: The system shall generate booking notifications within 5 seconds of the relevant
+        event.
+    •   Concurrent Users: The system shall support at least 50 concurrent users under normal operating
+        conditions.
+
+
+4.2 Safety and Security Requirements
+
+StyleLease requires a secure level of protection to safeguard user accounts, personal information, uploaded
+images, clothing listings, and rental transactions. The system shall prevent unauthorized access, protect
+sensitive information, and maintain the confidentiality and integrity of stored data. The following security
+requirements shall be implemented:
+1. User Authentication: The system shall require users to authenticate themselves before accessing
+protected functionalities.
+2. Password Protection: The system shall store user passwords using secure password hashing techniques
+and shall never store passwords in plain text.
+3. Role-Based Access Control: The system shall restrict access to functionalities according to user roles,
+including Customer, Clothing Provider, and Administrator.
+4. Data Privacy: The system shall protect personal information, location details, body measurements, and
+uploaded images from unauthorized access.
+5. Secure Communication: The system shall use HTTPS to encrypt data exchanged between users'
+browsers and the application server.
+6. Input Validation: The system shall validate user inputs and uploaded data to prevent invalid or malicious
+information from entering the system.
+Software Requirements Specification & Design Description for StyleLease                               Page 24
+7. Payment Security: The system shall process rental payments and refundable security deposits through a
+secure payment gateway without storing sensitive payment card information directly.
+8. Image Privacy: The system shall restrict access to customer images uploaded for skin undertone
+detection and virtual try-on to authorized processing operations.
+9. Booking Protection: The system shall prevent unauthorized users from modifying or cancelling rental
+bookings belonging to other users.
+10. Listing Authorization: The system shall allow Clothing Providers to modify or delete only their own
+clothing listings.
+11. Admin Authorization: The system shall restrict administrative functions to authenticated and authorized
+administrators.
+12. Transaction Integrity: The system shall maintain accurate records of rental payments, security deposits,
+booking statuses, and return activities.
+13. Session Security: The system shall securely manage user sessions and prevent unauthorized access
+through expired or invalid authentication tokens.
+14. Data Backup: The system shall maintain regular database backups to reduce the risk of permanent data
+loss.
+15. Damage and Dispute Protection: The system shall maintain before-and-after clothing photographs and
+related reports to support rental damage verification and dispute resolution.
+
+
+
+4.3 Software Quality Attributes
+4.1.1 Reliability
+    •   The system shall operate consistently without losing user or booking data.
+    •   The system shall prevent duplicate rental bookings.
+    •   The system shall maintain regular database backups.
+
+
+4.1.2 Usability
+    •   The system shall provide a simple and user-friendly interface.
+    •   The system shall provide clear navigation and error messages.
+    •   The interface shall support desktop, tablet, and mobile devices.
+
+
+4.1.3 Maintainability
+    •   The system shall use separate frontend, backend, database, and AI modules.
+    •   The code shall be organized and reusable to simplify future modifications.
+
+4.1.4 Performance
+    •   Standard pages shall load within 3 seconds.
+    •   Search results shall appear within 5 seconds.
+    •   AI processing shall complete within the specified response times.
+Software Requirements Specification & Design Description for StyleLease                        Page 25
+4.1.5 Security
+    •   The system shall implement secure authentication and role-based access.
+    •   User information and uploaded images shall be protected against unauthorized access.
+
+
+4.1.6 Testability
+    •   Each module shall support independent testing.
+    •   Authentication, booking, payment, and AI functions shall have defined test cases.
+Software Requirements Specification & Design Description for StyleLease                              Page 26
+
+                                    5 Design Description
+5.1 Composite Viewpoint
+The Composite Viewpoint describes the overall architecture of StyleLease and identifies its major software
+components and their relationships. The system consists of a frontend application, backend services,
+database, AI processing services, and external APIs.
+
+
+5.1.1 Package Diagram (Logical)
+Software Requirements Specification & Design Description for StyleLease   Page 27
+
+
+
+5.1.2 Deployment Diagram (Physical)
+Software Requirements Specification & Design Description for StyleLease                             Page 28
+
+5.2 Logical Viewpoint
+The Logical Viewpoint represents the static structure of StyleLease through a Class Diagram. It
+identifies the major classes, their attributes, operations, and relationships
+
+
+
+
+5.3 Information Viewpoint
+The Information Viewpoint represents the database structure of StyleLease using an Entity Relationship
+Diagram (ERD).
+Software Requirements Specification & Design Description for StyleLease   Page 29
+
+
+
+
+5.4 Interaction Viewpoint
+5.4.1 User Registration and Login
+Software Requirements Specification & Design Description for StyleLease   Page 30
+Software Requirements Specification & Design Description for StyleLease   Page 31
+5.4.2 Clothing Listing Management
+
+
+
+
+5.4.3 Clothing Search and Hyperlocal Discovery
+Software Requirements Specification & Design Description for StyleLease   Page 32
+5.4.4 AI Clothing Attribute Detection
+
+
+
+
+5.4.5 Personalized Styling and Matching
+Software Requirements Specification & Design Description for StyleLease   Page 33
+5.4.6 Skin Undertone Detection
+
+
+
+
+5.4.7 Rental Booking and Handover
+Software Requirements Specification & Design Description for StyleLease   Page 34
+
+
+5.4.8 Reviews and Notifications
+
+
+
+
+5.4.9 Admin Management and Dispute Handling
+Software Requirements Specification & Design Description for StyleLease   Page 35
+
+
+5.4.10 AI-Based Virtual Try-On
+Software Requirements Specification & Design Description for StyleLease   Page 36
+
+5.5 State Dynamics Viewpoint
+Software Requirements Specification & Design Description for StyleLease   Page 37
+
+5.6 Algorithm Viewpoint
+5.6.1 Activity Diagram
+Software Requirements Specification & Design Description for StyleLease   Page 38
+5.6.2 Pseudocode of the System
+BEGIN
+
+   DISPLAY "Login Page"
+ PROMPT user to Enter Credentials
+ SYSTEM: Receive Credentials
+ SYSTEM: Validate Authentication
+
+ IF Credentials are Valid THEN
+   SYSTEM: Grant Access
+   DISPLAY "Home Page"
+ ELSE
+   DISPLAY "Invalid Credentials. Try Again"
+   TERMINATE
+ END IF
+
+ DISPLAY "Main Menu Options"
+
+ LOOP UNTIL user selects "Logout"
+
+   DISPLAY options:
+     - Manage Profile
+     - Clothing Listing Management
+     - Clothing Search and Discovery
+     - AI Clothing Attribute Detection
+     - Personalized Styling and Matching
+     - Skin Undertone Detection
+     - Rental Booking and Handover
+     - Reviews and Notifications
+     - AI Virtual Try-On
+     - Admin Dashboard (if user is Admin)
+
+   PROMPT user to select an option
+
+   SWITCH user_selection
+
+     CASE "Manage Profile":
+      DISPLAY Profile Options:
+        - View Profile
+        - Update Profile
+        - Manage Preferences
+
+       PROMPT user for action
+
+       IF Update Profile THEN
+         PROMPT for updated information
+         SYSTEM: Validate Information
+         SYSTEM: Update Profile
+         DISPLAY "Profile Updated Successfully"
+
+       ELSE IF Manage Preferences THEN
+        PROMPT for clothing preferences
+Software Requirements Specification & Design Description for StyleLease   Page 39
+        SYSTEM: Save Customer Preferences
+       END IF
+
+     CASE "Clothing Listing Management":
+      IF user_role == "Clothing Provider" THEN
+        DISPLAY Listing Options:
+          - Add Clothing
+          - Update Clothing
+          - Delete Clothing
+          - Manage Availability
+
+        PROMPT provider for action
+
+        IF Add Clothing THEN
+          PROMPT for clothing details and images
+          SYSTEM: Validate Listing Information
+          SYSTEM: Save Clothing Listing
+          DISPLAY "Listing Added Successfully"
+
+        ELSE IF Update Clothing THEN
+         PROMPT for listing details
+         SYSTEM: Update Clothing Listing
+
+        ELSE IF Delete Clothing THEN
+         PROMPT provider to select listing
+         SYSTEM: Remove Clothing Listing
+
+        ELSE IF Manage Availability THEN
+         PROMPT for available rental dates
+         SYSTEM: Update Availability
+        END IF
+
+       ELSE
+        DISPLAY "Access Denied"
+       END IF
+
+     CASE "Clothing Search and Discovery":
+      PROMPT user for search criteria:
+        - Category
+        - Size
+        - Color
+        - Occasion
+        - Rental Budget
+        - Location
+        - Rental Dates
+
+       SYSTEM: Retrieve Clothing Listings
+       SYSTEM: Apply Search Filters
+       SYSTEM: Check Availability
+       SYSTEM: Retrieve Nearby Listings
+
+       IF Matching Listings Found THEN
+         DISPLAY Clothing Search Results
+Software Requirements Specification & Design Description for StyleLease   Page 40
+        DISPLAY Clothing Details
+        DISPLAY Nearby Clothing Options
+       ELSE
+        DISPLAY "No Matching Clothing Found"
+       END IF
+
+     CASE "AI Clothing Attribute Detection":
+      IF user_role == "Clothing Provider" THEN
+        PROMPT provider to Upload Clothing Image
+        SYSTEM: Analyze Clothing Image
+        SYSTEM: Detect Clothing Type
+        SYSTEM: Detect Color, Style and Pattern
+        SYSTEM: Store Clothing Attributes
+        DISPLAY "Clothing Attributes Detected"
+
+       ELSE
+        DISPLAY "Access Denied"
+       END IF
+
+     CASE "Personalized Styling and Matching":
+      PROMPT customer for styling requirements:
+        - Occasion
+        - Size
+        - Preferred Color
+        - Budget
+        - Style
+
+       SYSTEM: Retrieve Available Clothing
+       SYSTEM: Compare Customer Preferences
+       SYSTEM: Calculate Matching Scores
+       SYSTEM: Rank Suitable Clothing
+
+       DISPLAY "Personalized Recommendations"
+
+       IF Accessories are Suitable THEN
+         DISPLAY "Suggested Accessories"
+       END IF
+
+     CASE "Skin Undertone Detection":
+      PROMPT customer to Upload Image
+      SYSTEM: Validate Image
+      SYSTEM: Analyze Skin Characteristics
+      SYSTEM: Detect Skin Undertone
+
+       IF Undertone == "Warm" THEN
+         SYSTEM: Suggest Warm Colors
+
+       ELSE IF Undertone == "Cool" THEN
+        SYSTEM: Suggest Cool Colors
+
+       ELSE
+        SYSTEM: Suggest Neutral Colors
+       END IF
+Software Requirements Specification & Design Description for StyleLease   Page 41
+
+
+       DISPLAY "Skin Undertone Result"
+       DISPLAY "Personalized Color Suggestions"
+
+     CASE "Rental Booking and Handover":
+      PROMPT customer to Select Clothing
+      PROMPT customer to Enter Rental and Return Dates
+      SYSTEM: Check Clothing Availability
+
+       IF Clothing is Available THEN
+         SYSTEM: Create Rental Request
+         SYSTEM: Notify Clothing Provider
+
+        IF Provider Accepts Request THEN
+          SYSTEM: Calculate Rental Charges
+          SYSTEM: Calculate Security Deposit
+          DISPLAY "Proceed to Payment"
+
+          SYSTEM: Process Payment
+
+          IF Payment is Successful THEN
+            SYSTEM: Confirm Booking
+            SYSTEM: Update Booking Status
+            SYSTEM: Send Booking Notification
+            DISPLAY "Booking Confirmed"
+
+          ELSE
+           DISPLAY "Payment Failed"
+           SYSTEM: Keep Booking Unconfirmed
+          END IF
+
+        ELSE
+         SYSTEM: Update Request Status
+         DISPLAY "Rental Request Rejected"
+        END IF
+
+       ELSE
+        DISPLAY "Clothing is Not Available"
+       END IF
+
+       DISPLAY Rental Options:
+        - Pickup
+        - Delivery
+        - Return
+        - Upload Condition Photos
+        - Report Damage
+
+       PROMPT user for rental action
+       SYSTEM: Update Rental Status
+       SYSTEM: Store Condition Records
+
+     CASE "Reviews and Notifications":
+      DISPLAY Review Options:
+Software Requirements Specification & Design Description for StyleLease   Page 42
+        - Submit Rating
+        - Write Review
+        - Upload Review Images
+        - View Reviews
+        - View Rental History
+
+       PROMPT customer for action
+
+       IF Submit Review THEN
+         SYSTEM: Verify Completed Rental
+         PROMPT customer for rating and comments
+         SYSTEM: Store Review
+         DISPLAY "Review Submitted Successfully"
+
+       ELSE IF View Reviews THEN
+        SYSTEM: Retrieve Reviews
+        DISPLAY Ratings and Reviews
+
+       ELSE IF View Rental History THEN
+        SYSTEM: Retrieve Previous Rentals
+        DISPLAY Rental History
+       END IF
+
+       SYSTEM: Retrieve Notifications
+       DISPLAY Booking Updates and Rental Reminders
+
+     CASE "AI Virtual Try-On":
+      PROMPT customer to Upload or Select Image
+      SYSTEM: Retrieve Customer Body Measurements
+      PROMPT customer to Select Clothing Item
+
+       SYSTEM: Validate Images and Measurements
+
+       IF Input is Valid THEN
+         SYSTEM: Process Images Using AI
+         SYSTEM: Apply Selected Clothing Virtually
+         SYSTEM: Generate Try-On Result
+         DISPLAY "Virtual Try-On Preview"
+
+       ELSE
+        DISPLAY "Invalid Input. Upload Again"
+       END IF
+
+     CASE "Admin Dashboard":
+      IF user_role == "Admin" THEN
+        DISPLAY Admin Options:
+          - Manage Users
+          - Manage User Roles
+          - Monitor Clothing Listings
+          - Monitor Rental Bookings
+          - Manage Reported Listings
+          - Review Disputes
+          - Generate Reports
+Software Requirements Specification & Design Description for StyleLease   Page 43
+          - Monitor System Activities
+
+        PROMPT admin for action
+        SYSTEM: Process Admin Action
+        SYSTEM: Update Relevant Records
+        DISPLAY "Admin Action Completed"
+
+       ELSE
+        DISPLAY "Access Denied"
+       END IF
+
+   END SWITCH
+
+ END LOOP
+
+ SYSTEM: Terminate User Session
+ DISPLAY "Logged Out Successfully"
+
+END
+

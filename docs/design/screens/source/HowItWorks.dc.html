@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Help centre</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}details{border-bottom:1px solid var(--bd);padding:16px 0}summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between}summary::after{content:"+";color:var(--redi);font-size:20px}details[open] summary::after{content:"–"}details p{margin-top:10px;color:var(--mut);font-size:15px}</style>
+</helmet>
+<div class="scr" style="min-height:1500px">
+  <dc-import name="Nav" role="guest" ann="{{ false }}" hint-size="100%,96px"></dc-import>
+  <section style="background:var(--alt);position:relative"><div class="jaali" style="opacity:.25"></div>
+    <div class="wrap sec-s" style="position:relative"><span class="kick">Help centre</span><h1 class="h1" style="margin-top:8px">{{ title }}</h1><p class="lead" style="margin-top:8px">{{ sub }}</p>
+      <div class="tabs" style="margin-top:24px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><span class="{{ t.cls }}">{{ t.label }}</span></sc-for></div>
+    </div>
+  </section>
+  <div class="wrap sec">
+    <sc-if value="{{ p.how }}" hint-placeholder-val="{{ true }}">
+      <div class="g2">
+        <div class="col" style="gap:18px"><span class="kick">For customers</span>
+          <div class="box"><b>1 · Find an outfit</b><p class="sm mut">Search by occasion, size, colour, budget, dates and distance, or let Style match rank outfits for you.</p></div>
+          <div class="box"><b>2 · Request your dates</b><p class="sm mut">Choose rental and return dates and pickup or delivery. The provider has 24 hours to accept.</p></div>
+          <div class="box"><b>3 · Pay rent and deposit</b><p class="sm mut">Pay online once accepted. The deposit is held, not spent.</p></div>
+          <div class="box"><b>4 · Handover with photos</b><p class="sm mut">Both sides upload photos at handover so condition is on record.</p></div>
+          <div class="box"><b>5 · Return and review</b><p class="sm mut">If return photos match, the deposit is refunded. Then rate the outfit and provider.</p></div>
+        </div>
+        <div class="col" style="gap:18px"><span class="kick">For providers</span>
+          <div class="box"><b>1 · List an outfit</b><p class="sm mut">Upload photos. AI detects type, colour, style and pattern; you confirm and add size, price and dates.</p></div>
+          <div class="box"><b>2 · Accept requests</b><p class="sm mut">Review each request and accept or reject it. Overlapping dates are blocked automatically.</p></div>
+          <div class="box"><b>3 · Hand over</b><p class="sm mut">Upload before photos and mark the outfit handed over.</p></div>
+          <div class="box"><b>4 · Check the return</b><p class="sm mut">Compare after photos. Report damage within 24 hours if needed; an admin reviews disputes.</p></div>
+          <div class="alert a-go"><span><b>Deposit rule:</b> deposits are refunded within 3 working days of a clean return.</span></div>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ p.faq }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:820px">
+        <label class="srch" style="max-width:none;margin-bottom:20px"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search questions</label>
+        <details open><summary>What happens if the outfit gets damaged?</summary><p>Report it from the rental page with photos. The admin compares before and after photos and decides how much of the deposit goes to the provider.</p></details>
+        <details><summary>Can I cancel a booking?</summary><p>Yes, any time before handover. Rent and deposit are refunded to the same payment method.</p></details>
+        <details><summary>Is virtual try-on exact?</summary><p>No. It is a preview to help you choose. Fit and colour can look different in real life.</p></details>
+        <details><summary>Who can see my photos and measurements?</summary><p>Only you and the AI service that processes them. Providers never see them.</p></details>
+        <details><summary>How is the distance calculated?</summary><p>From the area you saved in your profile to the provider's area, in a straight line.</p></details>
+        <details><summary>Why was my rental request rejected?</summary><p>The provider may have the dates blocked or the outfit may need alteration. You get a notification either way.</p></details>
+      </div>
+    </sc-if>
+    <sc-if value="{{ p.contact }}" hint-placeholder-val="{{ false }}">
+      <div class="split">
+        <div class="box col" style="gap:16px">
+          <sc-if value="{{ s.sent }}" hint-placeholder-val="{{ false }}"><div class="alert a-ok"><b>✓</b><span>Message sent. Ticket #SL-2041. We reply within 1 working day.</span></div></sc-if>
+          <sc-if value="{{ s.contacterr }}" hint-placeholder-val="{{ false }}"><div class="alert a-er"><b>!</b><span>Couldn't send your message. Check your connection and try again.</span></div></sc-if>
+          <div class="g2"><label class="fld">Name<input class="in" value="Ayesha Khan"></label><label class="fld">Email<input class="in" value="ayesha.khan@gmail.com"></label></div>
+          <label class="fld">Topic<select class="in"><option>Booking or payment</option></select></label>
+          <label class="fld">Booking ID (optional)<input class="in" value="SL-B-1093"></label>
+          <label class="fld {{ msgCls }}">Message<textarea class="in">{{ msg }}</textarea><span class="msg">{{ msgHint }}</span></label>
+          <a href="HowItWorks.dc.html" class="btn btn-p" style="align-self:flex-start">Send message</a>
+        </div>
+        <div class="col" style="gap:14px"><div class="box"><b>Email</b><p class="sm mut">support@stylelease.pk</p></div><div class="box"><b>Hours</b><p class="sm mut">Mon–Sat, 10 am – 6 pm</p></div><div class="box"><b>Disputes</b><p class="sm mut">Report damage from your rental page so photos are attached.</p></div></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ p.legal }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:780px" class="col">
+        <p class="xs mut">Last updated 1 Dec 2026</p>
+        <h2 class="h3">{{ legal1 }}</h2><p class="mut">{{ legal1t }}</p>
+        <h2 class="h3">{{ legal2 }}</h2><p class="mut">{{ legal2t }}</p>
+        <h2 class="h3">{{ legal3 }}</h2><p class="mut">{{ legal3t }}</p>
+        <p class="note" style="align-self:flex-start">Final legal text to be written by the team</p>
+      </div>
+    </sc-if>
+  </div>
+  <dc-import name="Foot" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["how","faq","contact","sent","contacterr","terms","privacy"],"default":"how"},"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'how';
+    const tab = ['sent','contacterr'].includes(st) ? 'contact' : ['terms','privacy'].includes(st) ? st : st;
+    const p = { how: tab === 'how', faq: tab === 'faq', contact: tab === 'contact', legal: tab === 'terms' || tab === 'privacy' };
+    const L = [['how','How it works'],['faq','FAQ'],['contact','Contact us'],['terms','Terms'],['privacy','Privacy']];
+    const tabs = L.map(([k,l]) => ({ label: l, cls: k === tab ? 'on' : '' }));
+    const H = { how: ['How StyleLease works','Renting and lending, step by step.'], faq: ['Frequently asked questions','Quick answers about rentals, deposits and AI features.'], contact: ['Contact us','We usually reply within 1 working day.'], terms: ['Terms of use','The rules for renting and lending on StyleLease.'], privacy: ['Privacy policy','What we collect, why, and who can see it.'] }[tab];
+    const priv = tab === 'privacy';
+    return {
+      p, tabs, title: H[0], sub: H[1], s: { sent: st === 'sent', contacterr: st === 'contacterr' },
+      msg: st === 'contacterr' ? 'My deposit has not come back after return.' : (st === 'sent' ? '' : ''), msgCls: '', msgHint: 'At least 20 characters',
+      legal1: priv ? 'What we collect' : 'Accounts and roles', legal1t: priv ? 'Name, email, phone, area, preferences, and (only if you use them) photos and measurements for AI features.' : 'One role per account: customer or clothing provider. Admin accounts are created by StyleLease.',
+      legal2: priv ? 'Photos and measurements' : 'Deposits and damage', legal2t: priv ? 'Used only for undertone detection and try-on, never shown to providers, and deletable from your profile.' : 'Deposits are held during the rental and refunded after a clean return. Damage claims are decided by an admin using before and after photos.',
+      legal3: priv ? 'Payments' : 'Listings', legal3t: priv ? 'Card details are handled by the payment gateway. StyleLease never stores them.' : 'Providers may only list outfits they own. Reported listings can be hidden or removed by admins.'
+    };
+  }
+}
+</script>
+</body>
+</html>

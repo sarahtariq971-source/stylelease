@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public site, all states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.sh{width:2800px;padding:56px;background:#efe8dd;font-family:var(--fs);color:var(--ink)}.grp{margin-bottom:64px}.grp h2{font:600 40px/1.1 var(--fd);margin:0 0 6px}.cells{display:flex;flex-wrap:wrap;gap:36px 32px;margin-top:24px;align-items:flex-start}.cap{font-size:14px;margin-bottom:8px}.cap b{display:inline-block;min-width:44px;background:var(--ink);color:#fff;text-align:center;padding:2px 6px;margin-right:8px;font-size:12px}.web{width:640px;overflow:hidden;background:var(--bg);border:1px solid var(--bd)}.web>div{width:1280px;transform:scale(.5);transform-origin:0 0}.mob{width:293px;height:633px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 0 0 6px #e3d9cb;background:var(--bg)}.mob>div{width:390px;height:844px;overflow:auto;transform:scale(.75);transform-origin:0 0}</style>
+</helmet>
+<div class="sh">
+  <div class="kick">Public site · guests and signed-in visitors</div>
+  <h1 style="font:600 64px/1 var(--fd);margin:10px 0 56px">Public · every state, web and mobile</h1>
+  <div class="grp"><h2>Landing</h2><p class="mut">Runway hero (click looks and occasions in Play), search bar, nearby map, AI studio, renting steps, lend CTA</p>
+    <div class="cells"><sc-for list="{{ land }}" as="c" hint-placeholder-count="2"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:2150px"><div><dc-import name="Landing" role="{{ c.state }}" hint-size="1280px,4300px"></dc-import></div></div></div></sc-for>
+    <sc-for list="{{ landM }}" as="c" hint-placeholder-count="2"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="Landing" role="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div>
+  </div>
+  <div class="grp"><h2>Help centre</h2><p class="mut">How it works, FAQ, contact (sent and failed), terms, privacy</p>
+    <div class="cells"><sc-for list="{{ help }}" as="c" hint-placeholder-count="7"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:850px"><div><dc-import name="HowItWorks" state="{{ c.state }}" hint-size="1280px,1700px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ helpM }}" as="c" hint-placeholder-count="7"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="HowItWorks" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div>
+  </div>
+  <div class="grp"><h2>Become a provider</h2><p class="mut">Individual and boutique versions</p>
+    <div class="cells"><sc-for list="{{ bp }}" as="c" hint-placeholder-count="2"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:1050px"><div><dc-import name="BecomeProvider" state="{{ c.state }}" hint-size="1280px,2100px"></dc-import></div></div></div></sc-for>
+    <sc-for list="{{ bpM }}" as="c" hint-placeholder-count="2"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="BecomeProvider" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"int","default":75},"$preview":{"width":2800,"height":6000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let n = this.props.start ?? 75;
+    const mk = (pairs) => [pairs.map(([state,label]) => ({ state, label, n: '#' + (n++) })), pairs.map(([state,label]) => ({ state, label, n: '#' + (n++) }))];
+    const [land, landM] = mk([['guest','Guest'],['customer','Signed-in customer']]);
+    const [help, helpM] = mk([['how','How it works'],['faq','FAQ'],['contact','Contact form'],['sent','Message sent'],['contacterr','Send failed'],['terms','Terms'],['privacy','Privacy']]);
+    const [bp, bpM] = mk([['individual','Individual'],['boutique','Boutique']]);
+    return { land, landM, help, helpM, bp, bpM };
+  }
+}
+</script>
+</body>
+</html>

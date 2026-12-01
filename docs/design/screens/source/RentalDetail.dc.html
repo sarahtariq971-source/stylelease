@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rental detail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.lay{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:24px;align-items:start}@container (max-width:980px){.lay{grid-template-columns:1fr}}.phg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}</style>
+</helmet>
+<div class="scr" style="min-height:1900px">
+  <dc-import name="Nav" role="customer" ann="{{ false }}" hint-size="100%,96px"></dc-import>
+  <div class="wrap sec-s">
+    <a href="MyRentals.dc.html" class="btn btn-l">← My rentals</a>
+    <div class="row sp" style="margin-top:14px"><div><span class="kick">Booking SL-B-1093</span><h1 class="h1" style="margin-top:6px">Mehndi Gharara Set</h1><p class="sm mut"><a href="ProviderPublic.dc.html">Noor Boutique</a> · 12 – 15 Dec · {{ hand }}</p></div><span class="bdg {{ b }}" style="font-size:14px;padding:8px 14px">{{ status }}</span></div>
+    <div class="lay" style="margin-top:24px">
+      <aside class="box"><b class="caps">Status</b><div class="tl" style="margin-top:16px"><sc-for list="{{ steps }}" as="t" hint-placeholder-count="6"><div class="st {{ t.cls }}"><span class="dm"></span><div><b class="sm">{{ t.label }}</b><div class="xs mut">{{ t.when }}</div></div></div></sc-for></div></aside>
+      <section class="col" style="gap:20px">
+        <div class="card col" style="gap:12px;border-color:{{ panelBd }}">
+          <span class="kick">{{ pk }}</span><h2 class="h3">{{ ph }}</h2><p class="sm mut">{{ pt }}</p>
+          <sc-if value="{{ s.confirmed }}" hint-placeholder-val="{{ false }}">
+            <div class="phg"><div class="ph sq" style="border:1.5px dashed var(--bds);outline:0">+ Front</div><div class="ph sq" style="border:1.5px dashed var(--bds);outline:0">+ Back</div><div class="ph sq" style="border:1.5px dashed var(--bds);outline:0">+ Dupatta</div><div class="ph sq" style="border:1.5px dashed var(--bds);outline:0">+ Close-up</div></div>
+            <p class="xs mut">Take at least 3 photos at pickup. The provider uploads theirs too. JPG/PNG, 8 MB each.</p>
+          </sc-if>
+          <sc-if value="{{ showPhotos }}" hint-placeholder-val="{{ false }}">
+            <div class="row sp"><b class="sm">Condition photos</b><span class="xs mut">FR-049</span></div>
+            <div class="g2" style="gap:12px"><div><div class="xs mut" style="margin-bottom:6px">Before · at handover (4)</div><div class="phg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="ph sq">Front</div><div class="ph sq">Back</div></div></div><div><div class="xs mut" style="margin-bottom:6px">{{ afterLbl }}</div><div class="phg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="ph sq">{{ aft1 }}</div><div class="ph sq" style="{{ dmgStyle }}">{{ aft2 }}</div></div></div></div>
+          </sc-if>
+          <sc-if value="{{ s.damage }}" hint-placeholder-val="{{ false }}"><div class="alert a-wa"><b>!</b><span><b>Provider's report:</b> "Tear near the dupatta border, about 4 cm." Claimed PKR 2,500 of the deposit. Admin decision expected within 3 working days.</span></div><a href="Modals.dc.html" class="btn btn-s btn-sm" style="align-self:flex-start">Add my response and photos</a></sc-if>
+          <sc-if value="{{ s.resolved }}" hint-placeholder-val="{{ false }}"><div class="alert a-ok"><b>✓</b><span><b>Admin decision:</b> minor damage confirmed. PKR 1,500 paid to the provider, PKR 4,500 refunded to you.</span></div></sc-if>
+          <div class="row"><sc-for list="{{ acts }}" as="a" hint-placeholder-count="2"><a href="{{ a.href }}" class="btn {{ a.c }} btn-sm">{{ a.t }}</a></sc-for></div>
+        </div>
+        <sc-if value="{{ showHand }}" hint-placeholder-val="{{ true }}">
+          <div class="box col" style="gap:12px"><div class="row sp"><b>Pickup details</b><span class="xs mut">FR-047</span></div>
+            <div class="g2" style="gap:14px"><div class="map" style="min-height:180px"><span class="pin on" style="left:40%;top:40%">Noor Boutique</span><div class="me" style="left:70%;top:66%"></div><span class="osm">© OpenStreetMap</span></div><dl class="kv" style="align-content:start"><dt>Where</dt><dd>{{ addr }}</dd><dt>When</dt><dd>Fri 12 Dec, 4 – 6 pm</dd><dt>Return</dt><dd>Mon 15 Dec, by 6 pm</dd><dt>Contact</dt><dd>{{ phone }}</dd></dl></div>
+          </div>
+        </sc-if>
+      </section>
+      <aside class="col" style="gap:16px">
+        <div class="card col" style="gap:10px"><div class="row" style="flex-wrap:nowrap"><div class="ph" style="width:70px;padding:0;outline-offset:-5px"></div><div><b class="sm">Mehndi Gharara Set</b><div class="xs mut">Size M</div></div></div><div class="hr"></div><dl class="kv"><dt>Rent</dt><dd>PKR 5,500</dd><dt>Deposit</dt><dd>PKR 6,000</dd><dt>Deposit status</dt><dd><span class="bdg {{ depB }}">{{ dep }}</span></dd></dl></div>
+        <div class="box col" style="gap:8px"><b class="sm">Need help?</b><a href="Modals.dc.html" class="btn btn-l xs">Report damage</a><a href="HowItWorks.dc.html" class="btn btn-l xs">Contact support</a><a href="Modals.dc.html" class="btn btn-l xs" style="color:var(--er)">{{ cancelTxt }}</a></div>
+      </aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["pending","accepted","confirmed","active","returned","completed","damage","resolved","rejected","cancelled"],"default":"confirmed"},"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'confirmed';
+    const s = {}; ['pending','accepted','confirmed','active','returned','completed','damage','resolved','rejected','cancelled'].forEach(k => s[k] = st === k);
+    const lvl = { pending: 0, accepted: 1, confirmed: 2, active: 3, returned: 4, damage: 4, resolved: 5, completed: 5, rejected: 0, cancelled: 2 }[st];
+    const L = [['Requested','8 Dec, 10:12 am'],['Accepted by provider','8 Dec, 1:40 pm'],['Paid · booking confirmed','8 Dec, 2:05 pm'],['Handed over','12 Dec, 4:20 pm'],['Returned','15 Dec, 5:10 pm'],['Completed · deposit settled','16 Dec']];
+    const steps = L.map((x,i) => ({ label: x[0], when: i < lvl ? x[1] : (i === lvl ? 'Now' : ''), cls: i < lvl ? 'dn' : (i === lvl ? 'cu' : '') }));
+    if (s.rejected) { steps[1] = { label: 'Rejected by provider', when: '8 Dec, 1:40 pm', cls: 'cu' }; }
+    if (s.cancelled) { steps[2] = { label: 'Cancelled by you', when: '10 Dec', cls: 'cu' }; }
+    if (s.damage) { steps[4] = { label: 'Damage reported · under review', when: '15 Dec', cls: 'cu' }; }
+    const P = {
+      pending: ['b-wa','Pending approval','Waiting for the provider','Noor Boutique has until 9 Dec, 10 am to reply. You pay only after they accept.',[['Cancel request','btn-s','Modals.dc.html']]],
+      accepted: ['b-in','Accepted','Pay to confirm','Your request was accepted. Pay rent and deposit within 11 h 42 min to lock the dates.',[['Pay PKR 11,500','btn-p','Checkout.dc.html']]],
+      confirmed: ['b-ok','Confirmed','Upload handover photos','At pickup, photograph the outfit so its condition is on record for the return.',[['Upload photos','btn-p','RentalDetail.dc.html'],['Mark as received','btn-s','RentalDetail.dc.html']]],
+      active: ['b-fe','Rental active','Enjoy the mehndi','Return by Mon 15 Dec, 6 pm. We will remind you the day before. Late returns can be charged from the deposit.',[['Upload return photos','btn-p','RentalDetail.dc.html'],['Report damage','btn-s','Modals.dc.html']]],
+      returned: ['b-go','Returned','Provider is checking the outfit','Noor Boutique has 24 hours to compare return photos with handover photos.',[]],
+      completed: ['b-ok','Completed','Deposit refunded','PKR 6,000 is on its way to your card (3 working days). How was it?',[['Rate and review','btn-p','WriteReview.dc.html'],['Rent again','btn-s','Product.dc.html']]],
+      damage: ['b-er','Dispute under review','Damage reported','The provider reported damage. An admin will compare the before and after photos.',[]],
+      resolved: ['b-ok','Dispute resolved','Decision made','Read the admin decision below. You can still review the rental.',[['Rate and review','btn-p','WriteReview.dc.html']]],
+      rejected: ['b-er','Rejected','Request not accepted','Provider note: "Sorry, this outfit is being altered that week." No money was taken.',[['Find similar outfits','btn-p','Browse.dc.html']]],
+      cancelled: ['b-mu','Cancelled','You cancelled this booking','PKR 11,500 (rent and deposit) is being refunded to your card within 5 working days.',[['Rent again','btn-s','Product.dc.html']]]
+    }[st];
+    const after = ['returned','completed','damage','resolved'].includes(st);
+    const shareAddr = ['confirmed','active','returned','completed','damage','resolved'].includes(st);
+    return {
+      s, steps, b: P[0], status: P[1], pk: 'What happens now', ph: P[2], pt: P[3], acts: P[4].map(a => ({ t: a[0], c: a[1], href: a[2] })),
+      panelBd: s.damage ? 'var(--wa)' : 'var(--bd)',
+      showPhotos: after || s.active, afterLbl: after ? 'After · at return (4)' : 'After · upload at return', aft1: after ? 'Front' : '—', aft2: s.damage || s.resolved ? 'Tear marked' : (after ? 'Back' : '—'),
+      dmgStyle: s.damage || s.resolved ? 'outline-color:var(--er);outline-width:2px' : '',
+      showHand: !s.rejected && !s.cancelled, hand: 'Pickup',
+      addr: shareAddr ? 'Shop 12, Main Bazar, Wah Cantt' : 'Shared after payment', phone: shareAddr ? '0300 1112233' : 'Shared after payment',
+      dep: { completed: 'Refunded', resolved: 'PKR 4,500 refunded', damage: 'On hold', cancelled: 'Refunding', rejected: 'Not charged', pending: 'Not charged', accepted: 'Not charged' }[st] || 'Held',
+      depB: { completed: 'b-ok', resolved: 'b-ok', damage: 'b-wa' }[st] || 'b-mu',
+      cancelTxt: ['pending','accepted','confirmed'].includes(st) ? 'Cancel booking' : 'Cancellation not available'
+    };
+  }
+}
+</script>
+</body>
+</html>

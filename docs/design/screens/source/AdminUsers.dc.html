@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Users and roles</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="scr" style="min-height:1300px">
+  <div class="stripe"></div>
+  <div class="dash">
+    <div class="hide-m" style="flex:0 0 260px"><dc-import name="Side" role="admin" active="users" hint-size="260px,1300px"></dc-import></div>
+    <main class="main">
+      <div class="pad col" style="gap:20px">
+        <div class="row sp"><div><span class="kick">FR-059 · FR-060</span><h1 class="h1" style="margin-top:6px">Users and roles</h1></div><a href="AdminUsers.dc.html" class="btn btn-s btn-sm">Export CSV</a></div>
+        <sc-if value="{{ s.suspended }}" hint-placeholder-val="{{ false }}"><div class="alert a-ok"><b>✓</b><span>Bilal T. is suspended. Their 2 listings are hidden and they can't log in. Logged to activity.</span></div></sc-if>
+        <div class="row"><label class="srch" style="max-width:360px"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>{{ q }}</label><select class="in" style="width:auto;min-height:44px"><option>All roles</option></select><select class="in" style="width:auto;min-height:44px"><option>All statuses</option></select></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;align-items:start">
+          <div style="grid-column:span 2;min-width:0">
+            <sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}"><div class="box empty"><div class="ei"><svg class="ic ic24" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg></div><h2 class="h3">No users match "zainab"</h2><p class="mut">Check the spelling or clear the filters.</p><a href="AdminUsers.dc.html" class="btn btn-s btn-sm">Clear search</a></div></sc-if>
+            <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}">
+              <div class="tw"><table class="tbl"><thead><tr><th>User</th><th>Role</th><th>City</th><th>Joined</th><th>Rentals</th><th>Status</th><th></th></tr></thead><tbody>
+                <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7"><tr style="background:{{ r.bg }}"><td><div class="row" style="flex-wrap:nowrap;gap:10px"><span class="av">{{ r.i }}</span><div><b>{{ r.n }}</b><div class="xs mut">{{ r.e }}</div></div></div></td><td><span class="bdg {{ r.rb }}">{{ r.r }}</span></td><td>{{ r.c }}</td><td class="xs">{{ r.j }}</td><td class="n">{{ r.k }}</td><td><span class="bdg {{ r.sb }}">{{ r.s }}</span></td><td><a href="AdminUsers.dc.html" class="btn btn-l xs">Manage</a></td></tr></sc-for>
+              </tbody></table></div>
+              <div class="row sp xs mut" style="margin-top:12px"><span>Showing 1–7 of 1,284</span><div class="row" style="gap:6px"><span class="chip on">1</span><span class="chip">2</span><span class="chip">3</span></div></div>
+            </sc-if>
+          </div>
+          <sc-if value="{{ drawer }}" hint-placeholder-val="{{ false }}">
+            <aside class="card col" style="gap:14px">
+              <div class="row"><span class="av av-l">HA</span><div><b>Hira A.</b><div class="xs mut">hira.a@gmail.com · 0321 •••• 456</div><div class="xs mut">Joined 2 Dec 2026 · POF Colony, Wah</div></div></div>
+              <dl class="kv"><dt>Rentals as customer</dt><dd>3</dd><dt>Listings</dt><dd>0</dd><dt>Reports against</dt><dd>0</dd></dl>
+              <label class="fld">Role<select class="in {{ roleFoc }}"><option>{{ roleVal }}</option><option>Customer</option><option>Clothing provider</option><option>Administrator</option></select></label>
+              <sc-if value="{{ s.rolechange }}" hint-placeholder-val="{{ false }}"><div class="alert a-wa"><b>!</b><span>Changing Customer → Clothing provider lets Hira create listings. Her current rentals are unaffected.</span></div><div class="row"><a href="AdminUsers.dc.html" class="btn btn-p btn-sm">Confirm role change</a><a href="AdminUsers.dc.html" class="btn btn-l xs">Cancel</a></div></sc-if>
+              <div class="hr"></div>
+              <a href="AdminUsers.dc.html" class="btn btn-s btn-sm">Reset password link</a>
+              <a href="Modals.dc.html" class="btn btn-sm" style="border:1px solid var(--er);color:var(--er)">Suspend account</a>
+            </aside>
+          </sc-if>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["list","detail","rolechange","suspended","empty"],"default":"detail"},"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'detail';
+    const s = { suspended: st === 'suspended', empty: st === 'empty', rolechange: st === 'rolechange' };
+    const R = [['AK','Ayesha Khan','ayesha.khan@gmail.com','Customer','b-new','Wah Cantt','12 Nov 2026','9','Active','b-ok'],['NB','Noor Fatima','noor.boutique@gmail.com','Provider · boutique','b-go','Wah Cantt','3 Mar 2026','41','Active','b-ok'],['HA','Hira A.','hira.a@gmail.com','Customer','b-new','Wah Cantt','2 Dec 2026','3','Active','b-ok'],['ZH','Zari House','zari.house@gmail.com','Provider · boutique','b-go','Taxila','14 Apr 2026','27','Active','b-ok'],['BT','Bilal T.','bilal.t@gmail.com','Provider · individual','b-go','Rawalpindi','2 Aug 2026','4','Suspended','b-er'],['MS','Mahnoor S.','mahnoor.s@gmail.com','Customer','b-new','Islamabad','9 Sep 2026','5','Active','b-ok'],['ST','Sara T.','sara.t@stylelease.pk','Administrator','b-in','Wah Cantt','1 Jan 2026','—','Active','b-ok']];
+    const rows = R.filter(r => s.suspended || r[8] !== 'Suspended' || true).map(r => ({ i: r[0], n: r[1], e: r[2], r: r[3], rb: r[4], c: r[5], j: r[6], k: r[7], s: s.suspended && r[1] === 'Bilal T.' ? 'Suspended' : r[8], sb: r[9], bg: (st === 'detail' || s.rolechange) && r[1] === 'Hira A.' ? 'var(--reds)' : 'transparent' }));
+    return { s, rows, hasRows: !s.empty, drawer: st === 'detail' || s.rolechange, q: s.empty ? 'zainab' : 'Search by name, email or phone', roleVal: s.rolechange ? 'Clothing provider' : 'Customer', roleFoc: s.rolechange ? 'foc' : '' };
+  }
+}
+</script>
+</body>
+</html>

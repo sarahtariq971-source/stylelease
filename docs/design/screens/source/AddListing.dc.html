@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add listing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.upl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@container (max-width:760px){.upl{grid-template-columns:repeat(2,minmax(0,1fr))}}.attr{display:grid;grid-template-columns:140px minmax(0,1fr) 110px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}@container (max-width:760px){.attr{grid-template-columns:1fr}}</style>
+</helmet>
+<div class="scr" style="min-height:1500px">
+  <div class="stripe"></div>
+  <div class="dash">
+    <div class="hide-m" style="flex:0 0 260px"><dc-import name="Side" role="provider" active="add" hint-size="260px,1500px"></dc-import></div>
+    <main class="main">
+      <div class="topb"><a href="ProvListings.dc.html" class="btn btn-l">← My listings</a><div class="row"><span class="xs mut">{{ saveTxt }}</span><a href="ProvListings.dc.html" class="btn btn-s btn-sm">Save draft</a></div></div>
+      <div class="pad col" style="gap:20px;max-width:980px">
+        <div><span class="kick">{{ kick }}</span><h1 class="h1" style="margin-top:6px">{{ title }}</h1></div>
+        <div class="steps"><sc-for list="{{ steps }}" as="t" hint-placeholder-count="5"><span class="{{ t.c }}">{{ t.l }}</span></sc-for></div>
+        <sc-if value="{{ s.edit }}" hint-placeholder-val="{{ false }}"><div class="alert a-in"><b>i</b><span>This outfit has a confirmed booking on 12–15 Dec. Price changes apply only to new requests.</span></div></sc-if>
+        <sc-if value="{{ s.validation }}" hint-placeholder-val="{{ false }}"><div class="alert a-er"><b>!</b><span>Fix 3 things before publishing: add at least 3 photos, choose a size, and set a rental price.</span></div></sc-if>
+
+        <sc-if value="{{ g.photos }}" hint-placeholder-val="{{ true }}">
+          <section class="box col" style="gap:14px"><div class="row sp"><b>Photos</b><span class="xs mut">3 to 8 photos · JPG/PNG · 8 MB each</span></div>
+            <div class="upl">
+              <sc-for list="{{ photos }}" as="p" hint-placeholder-count="4"><div class="ph sq" style="{{ p.st }}">{{ p.t }}</div></sc-for>
+              <label class="ph sq" style="border:1.5px dashed var(--bds);outline:0;cursor:pointer;background:var(--sf)">+ Add photo<br><span class="xs">or drag here</span></label>
+            </div>
+            <p class="xs mut">Tip: hang the outfit on a plain wall in daylight. Include front, back, dupatta and a close-up of the work.</p>
+            <sc-if value="{{ s.uploaded }}" hint-placeholder-val="{{ false }}"><div class="row sp alert a-go"><span>4 photos ready. Next, AI reads the clothing type, colour, style and pattern.</span><a href="AddListing.dc.html" class="btn btn-p btn-sm">Detect attributes</a></div></sc-if>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{ s.analyzing }}" hint-placeholder-val="{{ false }}">
+          <section class="card col" style="gap:14px;align-items:center;text-align:center;padding:40px"><div class="spin"></div><h2 class="h3">Analysing your photos…</h2><div class="bar" style="width:320px"><i style="width:55%"></i></div><p class="sm mut">Detecting clothing type · dominant colour · style · pattern. Usually under 10 seconds.</p></section>
+        </sc-if>
+        <sc-if value="{{ s.aifail }}" hint-placeholder-val="{{ false }}">
+          <section class="card col" style="gap:12px;padding:28px;border-color:var(--er)"><span class="bdg b-er" style="align-self:flex-start">Detection failed</span><h2 class="h3">We couldn't read the outfit in these photos</h2><p class="sm mut">Photo 1 is too blurry and the outfit is folded in photo 2. Upload a clearer front photo, or fill in the details yourself.</p><div class="row"><a href="AddListing.dc.html" class="btn btn-p">Upload another photo</a><a href="AddListing.dc.html" class="btn btn-l">Enter details manually</a></div></section>
+        </sc-if>
+        <sc-if value="{{ s.detected }}" hint-placeholder-val="{{ false }}">
+          <section class="card col" style="gap:4px;padding:24px"><div class="row sp"><div><span class="bdg b-go">AI detected · FR-025 to FR-029</span><h2 class="h3" style="margin-top:8px">Check what we found</h2></div><span class="xs mut">You can change anything</span></div>
+            <div class="attr"><b class="sm">Clothing type</b><select class="in"><option>Gharara</option></select><span class="bdg b-ok">96% sure</span></div>
+            <div class="attr"><b class="sm">Dominant colour</b><div class="row" style="flex-wrap:nowrap"><span class="sw" style="width:36px;height:36px;background:#e0b23a"></span><select class="in"><option>Mustard</option></select></div><span class="bdg b-ok">91% sure</span></div>
+            <div class="attr"><b class="sm">Style</b><select class="in"><option>Traditional</option></select><span class="bdg b-ok">88% sure</span></div>
+            <div class="attr" style="border:0"><b class="sm">Pattern</b><select class="in"><option>Gota work</option></select><span class="bdg b-wa">62% · please check</span></div>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{ g.details }}" hint-placeholder-val="{{ false }}">
+          <section class="box col" style="gap:16px"><b>Details</b>
+            <div class="g2" style="gap:14px"><label class="fld">Outfit name<input class="in" value="Mehndi Gharara Set"></label><label class="fld">Category<select class="in"><option>Gharara</option></select></label>
+              <label class="fld {{ e }}">Size<select class="in"><option>{{ size }}</option></select><sc-if value="{{ s.validation }}" hint-placeholder-val="{{ false }}"><span class="msg">Choose a size</span></sc-if></label><label class="fld">Occasions<div class="row" style="gap:6px"><span class="chip on">Mehndi</span><span class="chip on">Dholki</span><span class="chip">Eid</span></div></label>
+              <label class="fld" style="grid-column:1/-1">Description<textarea class="in">Mustard organza kurti with green gota-work gharara and dupatta. Dry-cleaned after every rental.</textarea></label>
+              <label class="fld">Fabric<input class="in" value="Organza, raw silk"></label><label class="fld">Pieces included<input class="in" value="Kurti, gharara, dupatta"></label></div>
+          </section>
+        </sc-if>
+        <sc-if value="{{ g.pricing }}" hint-placeholder-val="{{ false }}">
+          <section class="box col" style="gap:16px"><b>Price, deposit and handover</b>
+            <div class="g3" style="gap:14px"><label class="fld {{ e }}">3 days (PKR)<input class="in" value="{{ p3 }}"><sc-if value="{{ s.validation }}" hint-placeholder-val="{{ false }}"><span class="msg">Set a price</span></sc-if></label><label class="fld">5 days (PKR)<input class="in" value="7,500"></label><label class="fld">7 days (PKR)<input class="in" value="9,500"></label>
+              <label class="fld">Security deposit (PKR)<input class="in" value="6,000"><span class="msg">Refunded after a clean return</span></label><label class="fld">Handover<div class="row" style="gap:6px"><span class="chip on">Pickup</span><span class="chip on">Delivery</span></div></label><label class="fld">Delivery fee (PKR)<input class="in" value="300"></label></div>
+            <div class="row sp alert a-go"><span>Availability: free all month except 6–8 Dec.</span><a href="Availability.dc.html" class="btn btn-s btn-sm">Edit calendar</a></div>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{ s.review }}" hint-placeholder-val="{{ false }}">
+          <section class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px"><div class="ph w">Cover photo</div><div class="col" style="gap:10px"><span class="kick">How customers will see it</span><h2 class="h2">Mehndi Gharara Set</h2><div class="row" style="gap:6px"><span class="bdg b-go">Gharara</span><span class="bdg b-go">Mustard</span><span class="bdg b-go">Traditional</span><span class="bdg b-go">Gota work</span></div><dl class="kv"><dt>Size</dt><dd>M</dd><dt>3 / 5 / 7 days</dt><dd>PKR 5,500 / 7,500 / 9,500</dd><dt>Deposit</dt><dd>PKR 6,000</dd><dt>Handover</dt><dd>Pickup, delivery</dd></dl></div></section>
+        </sc-if>
+        <sc-if value="{{ s.published }}" hint-placeholder-val="{{ false }}">
+          <section class="card ctr" style="padding:48px 24px"><span class="kick">Listing is live · SL-L-2287</span><h2 class="h1" style="margin-top:8px">Your outfit is now in search</h2><div class="orn"><i></i></div><p class="mut" style="margin:14px auto 0;max-width:46ch">Customers within 10 km can find it by occasion, size, colour and dates. You'll be notified of each request.</p><div class="row" style="justify-content:center;margin-top:20px"><a href="Product.dc.html" class="btn btn-p">View listing</a><a href="AddListing.dc.html" class="btn btn-s">Add another</a></div></section>
+        </sc-if>
+
+        <sc-if value="{{ nav }}" hint-placeholder-val="{{ true }}"><div class="row sp"><a href="AddListing.dc.html" class="btn btn-l">Back</a><a href="AddListing.dc.html" class="btn {{ nextCls }}">{{ next }}</a></div></sc-if>
+        <sc-if value="{{ s.edit }}" hint-placeholder-val="{{ false }}"><a href="Modals.dc.html" class="btn btn-l" style="color:var(--er);align-self:flex-start">Remove this listing</a></sc-if>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["photos","uploaded","analyzing","aifail","detected","details","pricing","validation","review","published","edit"],"default":"detected"},"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'detected';
+    const s = {}; ['photos','uploaded','analyzing','aifail','detected','details','pricing','validation','review','published','edit'].forEach(k => s[k] = st === k);
+    const g = { photos: s.photos || s.uploaded || s.validation, details: s.details || s.validation || s.edit, pricing: s.pricing || s.validation || s.edit };
+    const at = { photos: 0, uploaded: 0, analyzing: 1, aifail: 1, detected: 1, details: 2, pricing: 3, validation: 4, review: 4, published: 5, edit: 2 }[st];
+    const steps = ['Photos','AI attributes','Details','Price & dates','Review'].map((l,i) => ({ l, c: i < at ? 'dn' : i === at ? 'on' : '' }));
+    const ph = s.photos ? [] : [{ t: 'Front', st: '' },{ t: 'Back', st: '' },{ t: 'Dupatta', st: '' },{ t: 'Close-up', st: '' }];
+    if (s.validation) ph.splice(2);
+    const nx = { photos: 'Continue', uploaded: 'Continue', detected: 'Looks right, continue', details: 'Continue', pricing: 'Review listing', validation: 'Publish listing', review: 'Publish listing', edit: 'Save changes' }[st] || 'Continue';
+    return {
+      s, g, steps, photos: ph, nav: !s.published && !s.analyzing && !s.aifail, next: nx, nextCls: s.photos ? 'btn-x' : 'btn-p',
+      kick: s.edit ? 'Editing SL-L-2287' : 'M2 · New listing', title: s.edit ? 'Edit Mehndi Gharara Set' : 'List an outfit',
+      saveTxt: s.photos ? '' : 'Draft saved 1 min ago', e: s.validation ? 'err' : '', size: s.validation ? 'Choose size' : 'M', p3: s.validation ? '' : '5,500'
+    };
+  }
+}
+</script>
+</body>
+</html>

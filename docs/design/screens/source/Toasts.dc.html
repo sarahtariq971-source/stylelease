@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All toast notifications</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px}.tg .toast{max-width:none}.n{font:600 11px/1 var(--fs);background:var(--ink);color:#fff;padding:3px 6px;margin-bottom:6px;display:inline-block}</style>
+</helmet>
+<div class="scr" style="width:1280px;padding:48px;background:#efe8dd">
+  <div class="kick">Shared · appear top-right on web, top-centre on mobile · auto-hide after 5 s, errors stay until closed</div>
+  <h1 class="h1" style="margin:8px 0 10px">All toast notifications</h1>
+  <p class="mut sm" style="margin-bottom:28px">Success = green, error = red, info = blue, warning = amber, festive/AI = ajrak red. Every toast has an icon and words, never colour alone.</p>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
+    <h2 class="h3" style="margin:28px 0 14px">{{ g.t }}</h2>
+    <div class="tg"><sc-for list="{{ g.items }}" as="x" hint-placeholder-count="6"><div><span class="n">{{ x.n }}</span><div class="toast {{ x.c }}" role="status"><span class="ti">{{ x.i }}</span><div><b>{{ x.h }}</b>{{ x.d }}<sc-if value="{{ x.a }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px"><a href="Main.dc.html" class="btn btn-l xs">{{ x.a }}</a></div></sc-if></div><span class="x" aria-label="Close">✕</span></div></div></sc-for></div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"int","default":379},"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let n = this.props.start ?? 379;
+    const I = { ok: ['t-ok','✓'], er: ['t-er','!'], in: ['t-in','i'], wa: ['t-wa','!'], fe: ['t-fe','★'] };
+    const G = [
+      ['Accounts (M1)', [['ok','Welcome to StyleLease','Your account is ready.',''],['ok','Email confirmed','You can now book outfits.',''],['ok','Profile saved','Changes are live.',''],['ok','Password changed','Other devices were logged out.',''],['er','Couldn’t log in','Email or password is incorrect.',''],['wa','Session ending','You’ll be logged out in 2 minutes.','Stay logged in'],['in','Location updated','Nearby results now use Lalarukh.',''],['ok','Logged out','See you soon.','']]],
+      ['Listings and AI detection (M2, M4)', [['ok','Listing published','Mehndi Gharara Set is now in search.','View'],['ok','Draft saved','You can finish later.',''],['ok','Listing updated','New price applies to new requests.',''],['ok','Listing removed','It no longer appears in search.','Undo'],['fe','Attributes detected','Gharara · Mustard · Traditional · Gota work.','Review'],['er','Detection failed','Upload a clearer front photo.','Retry'],['er','Photo too large','Use JPG or PNG under 8 MB.',''],['wa','Can’t remove','This outfit has an active booking.',''],['ok','Dates blocked','22–24 Dec are unavailable.','']]],
+      ['Search and AI styling (M3, M5, M6, M10)', [['in','Filters applied','24 outfits match.',''],['wa','Location off','Showing results for your saved area.','Change'],['fe','12 matches found','Ranked by match score.',''],['fe','Undertone: Warm','Saved to your profile.','See colours'],['er','Photo not usable','Face too dark. Try daylight.','Upload again'],['fe','Try-on ready','Your preview is ready.','View'],['er','Try-on failed','The service timed out.','Retry'],['ok','Preview saved','Find it in your profile.','']]],
+      ['Booking, payment, handover (M7)', [['ok','Request sent','Noor Boutique replies within 24 h.',''],['er','Dates unavailable','14 Dec is already booked.',''],['ok','Request accepted','Pay within 12 h to confirm.','Pay now'],['er','Request rejected','Nothing was charged.','Find similar'],['ok','Payment successful','Booking SL-B-1093 confirmed.','View'],['er','Payment failed','Card declined. You weren’t charged.','Try again'],['wa','Payment window closing','1 hour left to pay.','Pay now'],['ok','Booking cancelled','Refund in 5 working days.',''],['ok','Photos uploaded','4 handover photos saved.',''],['ok','Marked as handed over','Rental is now active.',''],['ok','Deposit refunded','PKR 6,000 on its way.',''],['wa','Damage reported','An admin will review it.','']]],
+      ['Reviews and notifications (M8)', [['ok','Review posted','Thank you for your feedback.',''],['wa','Can’t review yet','Available after the rental completes.',''],['in','3 new notifications','Booking updates waiting.','Open'],['ok','All marked as read','','']]],
+      ['Admin (M9)', [['ok','Role changed','Hira A. is now a provider.',''],['ok','User suspended','Their listings are hidden.','Undo'],['ok','Report dismissed','Listing is live again.',''],['ok','Listing removed','Provider and reporter notified.',''],['ok','Dispute resolved','PKR 1,500 to provider, 4,500 refunded.',''],['ok','Report exported','bookings-nov-2026.csv','Download'],['er','Action failed','Couldn’t save. Try again.','Retry']]],
+      ['System', [['er','You’re offline','Changes will sync when you reconnect.',''],['ok','Back online','All changes saved.',''],['er','Something went wrong','Please try again in a moment.','Retry'],['wa','Scheduled maintenance','StyleLease pauses at 2 am for 30 min.','']]]
+    ];
+    const groups = G.map(([t, items]) => ({ t, items: items.map(x => ({ n: '#' + (n++), c: I[x[0]][0], i: I[x[0]][1], h: x[1], d: x[2], a: x[3] })) }));
+    return { groups };
+  }
+}
+</script>
+</body>
+</html>

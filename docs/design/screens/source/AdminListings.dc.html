@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Listing moderation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.q{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px;border-bottom:1px solid var(--bd)}.q.on{background:var(--reds);box-shadow:inset 3px 0 0 var(--red)}</style>
+</helmet>
+<div class="scr" style="min-height:1300px">
+  <div class="stripe"></div>
+  <div class="dash">
+    <div class="hide-m" style="flex:0 0 260px"><dc-import name="Side" role="admin" active="list" hint-size="260px,1300px"></dc-import></div>
+    <main class="main">
+      <div class="pad col" style="gap:20px">
+        <div><span class="kick">FR-063 · Listing moderation</span><h1 class="h1" style="margin-top:6px">Listings</h1></div>
+        <div class="tabs"><span class="{{ t1 }}">Reported ({{ cnt }})</span><span class="{{ t2 }}">All listings (742)</span><span>Removed (12)</span></div>
+        <sc-if value="{{ s.approved }}" hint-placeholder-val="{{ false }}"><div class="alert a-ok"><b>✓</b><span>Report dismissed. "Red Velvet Lehenga" is visible in search again. The provider and reporter were notified.</span></div></sc-if>
+        <sc-if value="{{ s.removed }}" hint-placeholder-val="{{ false }}"><div class="alert a-ok"><b>✓</b><span>"Red Velvet Lehenga" was removed. Its 1 future booking was cancelled and refunded.</span></div></sc-if>
+        <sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}"><div class="box empty"><div class="ei" style="background:var(--oks);color:var(--ok)"><svg class="ic ic24" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><h2 class="h3">No reported listings</h2><p class="mut">Nothing needs review right now.</p></div></sc-if>
+        <sc-if value="{{ s.all }}" hint-placeholder-val="{{ false }}">
+          <div class="row"><label class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search listings</label><select class="in" style="width:auto;min-height:44px"><option>All statuses</option></select></div>
+          <div class="tw"><table class="tbl"><thead><tr><th>Listing</th><th>Provider</th><th>Category</th><th>Status</th><th>Price</th><th>Bookings</th><th></th></tr></thead><tbody>
+            <sc-for list="{{ all }}" as="r" hint-placeholder-count="6"><tr><td><div class="row" style="flex-wrap:nowrap;gap:10px"><div class="ph" style="width:40px;padding:0;outline-offset:-3px"></div><b>{{ r.n }}</b></div></td><td>{{ r.p }}</td><td>{{ r.c }}</td><td><span class="bdg {{ r.b }}">{{ r.s }}</span></td><td class="n">PKR {{ r.pr }}</td><td class="n">{{ r.k }}</td><td><a href="AdminListings.dc.html" class="btn btn-l xs">Open</a></td></tr></sc-for>
+          </tbody></table></div>
+        </sc-if>
+        <sc-if value="{{ s.flagged }}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start">
+            <aside class="box" style="padding:0"><sc-for list="{{ q }}" as="r" hint-placeholder-count="4"><div class="q {{ r.on }}"><div class="ph" style="padding:0;outline-offset:-4px"></div><div><b class="sm">{{ r.n }}</b><div class="xs mut">{{ r.p }}</div><span class="bdg b-wa" style="margin-top:4px">{{ r.r }}</span></div></div></sc-for></aside>
+            <section class="card col" style="gap:14px;grid-column:span 2;padding:24px">
+              <div class="row sp"><div><span class="kick">SL-L-2210 · reported 2 times</span><h2 class="h3" style="margin-top:6px">Red Velvet Lehenga</h2><p class="xs mut">Noor Boutique · listed 4 Jun 2026 · 9 completed rentals · 4.7 ★</p></div><span class="bdg b-wa">Hidden while under review</span></div>
+              <div class="g4" style="gap:10px"><div class="ph">Photo 1</div><div class="ph">Photo 2</div><div class="ph">Photo 3</div><div class="ph">AI: Lehenga · Maroon</div></div>
+              <div class="box col" style="gap:10px"><b class="sm">Reports</b><div class="sm"><b>Customer · 5 Dec:</b> "Colour in photos is bright red but the outfit is maroon. Photos look edited."</div><div class="sm"><b>Customer · 30 Nov:</b> "Misleading photos."</div><p class="xs mut">AI detected dominant colour: <b>Maroon</b>, while the title says red.</p></div>
+              <label class="fld">Note to provider (sent with your decision)<textarea class="in">Please replace photos with unedited daylight photos and update the colour to maroon.</textarea></label>
+              <div class="row end"><a href="AdminListings.dc.html" class="btn btn-s">Dismiss report, keep live</a><a href="AdminListings.dc.html" class="btn btn-s">Ask provider to fix</a><a href="Modals.dc.html" class="btn btn-d">Remove listing</a></div>
+            </section>
+          </div>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["flagged","all","approved","removed","empty"],"default":"flagged"},"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'flagged';
+    const s = { flagged: st === 'flagged', all: st === 'all', approved: st === 'approved', removed: st === 'removed', empty: st === 'empty' };
+    if (s.approved || s.removed) s.flagged = false;
+    const q = [['Red Velvet Lehenga','Noor Boutique','Misleading photos',1],['Bridal Zardozi Set','Bilal T.','Duplicate listing',0],['Party Saree','Rang Studio','Inappropriate photo',0],['Kids Frock','Mehwish R.','Not women’s clothing',0]].map(r => ({ n: r[0], p: r[1], r: r[2], on: r[3] ? 'on' : '' }));
+    const all = [['Mehndi Gharara Set','Noor Boutique','Gharara','b-in','Booked','5,500','18'],['Red Velvet Lehenga','Noor Boutique','Lehenga','b-wa','Flagged','14,000','9'],['Valima Pearl Maxi','Zari House','Maxi','b-ok','Active','7,000','11'],['Silver Lehenga','Noor Boutique','Lehenga','b-mu','Draft','—','0'],['Eid Chikankari Suit','Hira A.','Shalwar kameez','b-ok','Active','2,500','6'],['Bridal Zardozi Set','Bilal T.','Lehenga','b-er','Removed','18,000','0']].map(r => ({ n: r[0], p: r[1], c: r[2], b: r[3], s: r[4], pr: r[5], k: r[6] }));
+    return { s, q, all, cnt: s.empty ? 0 : 4, t1: s.all ? '' : 'on', t2: s.all ? 'on' : '' };
+  }
+}
+</script>
+</body>
+</html>

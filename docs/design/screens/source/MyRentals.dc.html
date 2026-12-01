@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My rentals</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.rr{display:grid;grid-template-columns:90px minmax(0,1fr) 200px auto;gap:20px;align-items:center;padding:16px;background:var(--sf);border:1px solid var(--bd)}@container (max-width:760px){.rr{grid-template-columns:72px minmax(0,1fr)}.rr .ac{grid-column:1/-1}}</style>
+</helmet>
+<div class="scr" style="min-height:1400px">
+  <dc-import name="Nav" role="customer" ann="{{ false }}" hint-size="100%,96px"></dc-import>
+  <div class="wrap sec-s">
+    <div class="row sp"><div><span class="kick">Account</span><h1 class="h1" style="margin-top:6px">My rentals</h1></div><a href="Browse.dc.html" class="btn btn-s">Find an outfit</a></div>
+    <div class="tabs" style="margin-top:20px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><span class="{{ t.cls }}">{{ t.label }}</span></sc-for></div>
+    <sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}">
+      <div class="box empty" style="margin-top:24px"><div class="ei"><svg class="ic ic24" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg></div><h2 class="h3">No rentals yet</h2><p class="mut">When you request an outfit, it shows up here with its status.</p><a href="Browse.dc.html" class="btn btn-p">Browse outfits</a></div>
+    </sc-if>
+    <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}">
+      <div class="col" style="gap:12px;margin-top:24px">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+          <div class="rr">
+            <div class="ph" style="padding:0;outline-offset:-6px"></div>
+            <div><b>{{ r.name }}</b><div class="xs mut">{{ r.meta }}</div><div class="xs mut">{{ r.id }}</div></div>
+            <div class="col" style="gap:4px"><span class="bdg {{ r.b }}" style="align-self:flex-start">{{ r.status }}</span><span class="xs mut">{{ r.when }}</span></div>
+            <div class="ac row end"><a href="{{ r.href }}" class="btn {{ r.bc }} btn-sm">{{ r.act }}</a><a href="RentalDetail.dc.html" class="btn btn-l xs">Details</a></div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ s.history }}" hint-placeholder-val="{{ false }}"><p class="xs mut" style="margin-top:16px">Rental history is kept for your records (FR-058). Showing 4 of 9 completed rentals.</p></sc-if>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["active","requests","history","cancelled","empty"],"default":"active"},"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'active';
+    const s = { empty: st === 'empty', history: st === 'history' };
+    const tab = st === 'empty' ? 'active' : st;
+    const T = [['active','Active & upcoming'],['requests','Requests'],['history','History'],['cancelled','Cancelled & rejected']];
+    const D = {
+      active: [['Mehndi Gharara Set','Noor Boutique · Pickup','SL-B-1093','b-ok','Confirmed','Pickup Fri 12 Dec, 4 pm','Upload handover photos','btn-p','RentalDetail.dc.html'],['Velvet Shawl Suit','Rang Studio · Delivery','SL-B-1071','b-fe','Rental active','Return by Tue 9 Dec','Return details','btn-s','RentalDetail.dc.html'],['Organza Sharara','Hira A. · Pickup','SL-B-1066','b-go','Returned','Awaiting provider check','View','btn-s','RentalDetail.dc.html']],
+      requests: [['Valima Pearl Maxi','Zari House','SL-B-1101','b-wa','Pending approval','Sent 2 h ago','Cancel request','btn-s','Modals.dc.html'],['Baraat Bridal Lehenga','Zari House','SL-B-1098','b-of','Payment pending','Pay within 11 h 42 min','Pay now','btn-p','Checkout.dc.html'],['Silk Shalwar Suit','Mehwish R.','SL-B-1095','b-in','Accepted','Pay to confirm','Pay now','btn-p','Checkout.dc.html']],
+      history: [['Eid Chikankari Suit','Hira A.','SL-B-0988','b-ok','Completed','Apr 2026 · deposit refunded','Write review','btn-p','WriteReview.dc.html'],['Mirror-work Lehenga','Zari House','SL-B-0951','b-ok','Review submitted','Mar 2026 · ★ 5','View review','btn-s','WriteReview.dc.html'],['Kalidar Frock','Rang Studio','SL-B-0902','b-ok','Dispute resolved','Feb 2026 · PKR 1,500 kept','View decision','btn-s','RentalDetail.dc.html'],['Blush Saree','Noor Boutique','SL-B-0877','b-ok','Completed','Jan 2026 · deposit refunded','Rent again','btn-s','Product.dc.html']],
+      cancelled: [['Tilla Gharara','Zari House','SL-B-1040','b-er','Rejected','Provider: dates unavailable','Find similar','btn-s','Browse.dc.html'],['Pearl Pishwas','Noor Boutique','SL-B-1012','b-mu','Cancelled','You cancelled · PKR 9,000 refunded','Rent again','btn-s','Product.dc.html'],['Lawn Kurta Set','Hira A.','SL-B-1003','b-er','Payment expired','Not paid within 12 h','Request again','btn-s','Product.dc.html']]
+    };
+    const rows = (D[tab] || []).map(r => ({ name: r[0], meta: r[1], id: 'Booking ' + r[2], b: r[3], status: r[4], when: r[5], act: r[6], bc: r[7], href: r[8] }));
+    return { s, hasRows: !s.empty, rows, tabs: T.map(([k,l]) => ({ label: l, cls: k === tab ? 'on' : '' })) };
+  }
+}
+</script>
+</body>
+</html>

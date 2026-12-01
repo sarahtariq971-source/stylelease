@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Password recovery</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="scr" style="min-height:820px;position:relative">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="Login.dc.html" class="btn btn-l">Back to log in</a></div>
+  <div class="ajrak"></div>
+  <div class="wrap sec" style="display:grid;place-items:center">
+    <div class="card" style="width:100%;max-width:480px;padding:36px 32px">
+      <div class="col" style="gap:16px">
+        <span class="kick">{{ kick }}</span>
+        <h1 class="h2">{{ title }}</h1>
+        <p class="sm mut">{{ sub }}</p>
+
+        <sc-if value="{{ s.forgot }}" hint-placeholder-val="{{ true }}">
+          <label class="fld">Email<input class="in foc" value="ayesha.khan@gmail.com"><span class="msg">Use the email you registered with</span></label>
+          <a href="ForgotReset.dc.html" class="btn btn-p btn-w">Send reset link</a>
+        </sc-if>
+
+        <sc-if value="{{ s.sent }}" hint-placeholder-val="{{ false }}">
+          <div class="alert a-ok"><b>✓</b><span>If an account exists for ayesha.khan@gmail.com, a reset link is on its way. It works for 30 minutes.</span></div>
+          <a href="ForgotReset.dc.html" class="btn btn-s btn-w">Resend link</a>
+          <p class="xs mut">Didn't get it? Check spam, or try again in 60 seconds.</p>
+        </sc-if>
+
+        <sc-if value="{{ showNew }}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{ s.current }}" hint-placeholder-val="{{ false }}"><label class="fld {{ curCls }}">Current password<input class="in" type="password" value="••••••••"><sc-if value="{{ s.currenterr }}" hint-placeholder-val="{{ false }}"><span class="msg">Current password is incorrect</span></sc-if></label></sc-if>
+          <label class="fld {{ errCls }}">New password<input class="in" type="password" value="••••••••"><div class="bar"><i style="width:{{ meter }};background:{{ meterC }}"></i></div><span class="msg">{{ m1 }}</span></label>
+          <label class="fld {{ errCls }}">Confirm new password<input class="in" type="password" value="{{ conf }}"><span class="msg">{{ m2 }}</span></label>
+          <a href="ForgotReset.dc.html" class="btn btn-p btn-w">{{ btn }}</a>
+        </sc-if>
+
+        <sc-if value="{{ s.expired }}" hint-placeholder-val="{{ false }}">
+          <div class="alert a-wa"><b>!</b><span>This link expired or was already used. Reset links work once, for 30 minutes.</span></div>
+          <a href="ForgotReset.dc.html" class="btn btn-p btn-w">Send a new link</a>
+        </sc-if>
+
+        <sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}">
+          <div class="alert a-ok"><b>✓</b><span>Password updated. For your safety we logged you out of other devices.</span></div>
+          <a href="Login.dc.html" class="btn btn-p btn-w">Log in</a>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["forgot","sent","reset","mismatch","expired","done","current","currenterr"],"default":"forgot"},"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'forgot';
+    const s = {}; ['forgot','sent','reset','mismatch','expired','done','current','currenterr'].forEach(k => s[k] = st === k);
+    s.current = st === 'current' || st === 'currenterr';
+    const T = {
+      forgot: ['Password help','Forgot your password?','Enter your email and we will send a link to set a new one.'],
+      sent: ['Link sent','Check your inbox',''],
+      reset: ['Set new password','Choose a new password','Use at least 8 characters, with a number and a capital letter.'],
+      mismatch: ['Set new password','Choose a new password','Use at least 8 characters, with a number and a capital letter.'],
+      expired: ['Link expired','This reset link has expired',''],
+      done: ['All set','Password changed',''],
+      current: ['Settings · security','Change password','Changing it will log you out of other devices.'],
+      currenterr: ['Settings · security','Change password','Changing it will log you out of other devices.']
+    }[st];
+    const bad = st === 'mismatch';
+    return {
+      s, kick: T[0], title: T[1], sub: T[2],
+      showNew: ['reset','mismatch','current','currenterr'].includes(st),
+      errCls: bad ? 'err' : '', curCls: st === 'currenterr' ? 'err' : '',
+      meter: bad ? '30%' : '85%', meterC: bad ? '#b3261e' : '#2f6b4a',
+      m1: bad ? 'Weak · add a number' : 'Strong password', m2: bad ? 'Passwords do not match' : '',
+      conf: bad ? '•••••' : '••••••••', btn: s.current ? 'Update password' : 'Save new password'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.bars{display:flex;align-items:flex-end;gap:12px;height:200px;border-bottom:1px solid var(--bd);padding-top:10px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:12px}.bars i{display:block;width:100%;background:var(--pr)}.bars .cur i{background:var(--red)}.lg{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}</style>
+</helmet>
+<div class="scr" style="min-height:1600px">
+  <div class="stripe"></div>
+  <div class="dash">
+    <div class="hide-m" style="flex:0 0 260px"><dc-import name="Side" role="admin" active="dash" hint-size="260px,1600px"></dc-import></div>
+    <main class="main">
+      <div class="topb"><label class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search users, listings, bookings</label><div class="row"><select class="in" style="width:auto;min-height:40px"><option>Last 30 days</option></select><span class="av">ST</span></div></div>
+      <div class="pad col" style="gap:24px">
+        <div><span class="kick">M9 · Administrator</span><h1 class="h1" style="margin-top:6px">Platform overview</h1></div>
+        <sc-if value="{{ s.error }}" hint-placeholder-val="{{ false }}"><div class="alert a-er"><b>!</b><span>Some numbers couldn't load (reports service timed out). Lists below are still live. <a href="AdminDash.dc.html">Retry</a></span></div></sc-if>
+        <sc-if value="{{ s.loading }}" hint-placeholder-val="{{ false }}"><div class="g4"><sc-for list="{{ four }}" as="x" hint-placeholder-count="4"><div class="stat col"><div class="sk" style="width:60%"></div><div class="sk" style="height:30px;width:40%"></div></div></sc-for></div><div class="box col"><div class="sk" style="height:200px"></div></div></sc-if>
+        <sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
+          <div class="g4">
+            <div class="stat"><span class="xs mut caps">Users</span><div class="v">{{ v1 }}</div><span class="xs mut">{{ m1 }}</span></div>
+            <div class="stat"><span class="xs mut caps">Active listings</span><div class="v">{{ v2 }}</div><span class="xs mut">{{ m2 }}</span></div>
+            <div class="stat"><span class="xs mut caps">Bookings (30 days)</span><div class="v">{{ v3 }}</div><span class="xs mut">{{ m3 }}</span></div>
+            <div class="stat" style="border-color:var(--red)"><span class="xs mut caps">Needs review</span><div class="v" style="color:var(--redi)">7</div><span class="xs mut">4 flagged listings · 3 disputes</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start">
+            <section class="box" style="grid-column:span 2"><div class="row sp"><h2 class="h3">Bookings per week</h2><span class="xs mut">sample data</span></div>
+              <div class="bars" style="margin-top:16px"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="8"><div class="{{ b.c }}"><b>{{ b.v }}</b><i style="height:{{ b.h }}"></i><span class="mut">{{ b.l }}</span></div></sc-for></div>
+              <div class="row" style="gap:10px;margin-top:16px"><span class="bdg b-wa">Pending 9</span><span class="bdg b-ok">Confirmed 14</span><span class="bdg b-fe">Active 11</span><span class="bdg b-ok">Completed 52</span><span class="bdg b-er">Disputed 3</span><span class="bdg b-mu">Cancelled 6</span></div>
+            </section>
+            <section class="box col" style="gap:4px"><div class="row sp"><h2 class="h3">Action queue</h2></div>
+              <a href="AdminListings.dc.html" class="lg" style="text-decoration:none;color:var(--ink)"><span class="bdg b-wa">Flagged</span><span>Red Velvet Lehenga · reported as misleading photos</span></a>
+              <a href="DisputeDetail.dc.html" class="lg" style="text-decoration:none;color:var(--ink)"><span class="bdg b-er">Dispute</span><span>SL-B-1093 · tear claim PKR 2,500</span></a>
+              <a href="AdminListings.dc.html" class="lg" style="text-decoration:none;color:var(--ink)"><span class="bdg b-wa">Flagged</span><span>Bridal set · duplicate of another listing</span></a>
+              <a href="AdminUsers.dc.html" class="lg" style="text-decoration:none;color:var(--ink);border:0"><span class="bdg b-in">Report</span><span>User reported for no-show at handover</span></a>
+            </section>
+          </div>
+          <section class="box"><div class="row sp"><h2 class="h3">Recent platform activity</h2><a href="AdminReports.dc.html" class="btn btn-l xs">Full activity log</a></div>
+            <sc-for list="{{ logs }}" as="l" hint-placeholder-count="6"><div class="lg"><span class="xs mut">{{ l.t }}</span><span>{{ l.x }}</span></div></sc-for>
+          </section>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["default","loading","error"],"default":"default"},"$preview":{"width":1280,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'default';
+    const s = { loading: st === 'loading', error: st === 'error' };
+    const B = [['W1',8],['W2',12],['W3',10],['W4',15],['W5',13],['W6',18],['W7',16],['W8',21]];
+    const bars = B.map((b,i) => ({ l: b[0], v: b[1], h: Math.round(b[1] / 21 * 85) + '%', c: i === 7 ? 'cur' : '' }));
+    const logs = [['10:42','Noor Boutique accepted booking SL-B-1093'],['10:31','New customer registered · ayesha.khan@…'],['10:05','Listing SL-L-2210 flagged by a customer'],['09:50','Payment received · SL-B-1098 · PKR 26,000'],['09:12','Admin Sara T. changed Hira A. to Clothing provider'],['08:40','Dispute opened · SL-B-1093']].map(l => ({ t: l[0], x: l[1] }));
+    const e = s.error;
+    return { s, ready: !s.loading, four: [1,2,3,4], bars, logs,
+      v1: e ? '—' : '1,284', m1: e ? 'Couldn’t load' : '962 customers · 318 providers · 4 admins',
+      v2: e ? '—' : '742', m2: e ? 'Couldn’t load' : '+38 this month',
+      v3: e ? '—' : '95', m3: e ? 'Couldn’t load' : '52 completed · 3 disputed' };
+  }
+}
+</script>
+</body>
+</html>

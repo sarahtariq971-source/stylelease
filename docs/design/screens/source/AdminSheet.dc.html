@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin all states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.sh{width:2800px;padding:56px;background:#efe8dd;font-family:var(--fs);color:var(--ink)}.grp{margin-bottom:64px}.grp h2{font:600 40px/1.1 var(--fd);margin:0 0 6px}.cells{display:flex;flex-wrap:wrap;gap:36px 32px;margin-top:24px;align-items:flex-start}.cap{font-size:14px;margin-bottom:8px}.cap b{display:inline-block;min-width:44px;background:var(--ink);color:#fff;text-align:center;padding:2px 6px;margin-right:8px;font-size:12px}.web{width:640px;overflow:hidden;background:var(--bg);border:1px solid var(--bd)}.web>div{width:1280px;transform:scale(.5);transform-origin:0 0}.mob{width:293px;height:633px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 0 0 6px #e3d9cb;background:var(--bg)}.mob>div{width:390px;height:844px;overflow:auto;transform:scale(.75);transform-origin:0 0}</style>
+</helmet>
+<div class="sh">
+  <div class="kick">Module 9 · Admin management and reports · FR-059 to FR-065 · UC-09 · on mobile the sidebar collapses</div>
+  <h1 style="font:600 64px/1 var(--fd);margin:10px 0 56px">Admin · every state, web and mobile</h1>
+  <div class="grp"><h2>Dashboard</h2>
+    <div class="cells"><sc-for list="{{ a }}" as="c" hint-placeholder-count="3"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:800px"><div><dc-import name="AdminDash" state="{{ c.state }}" hint-size="1280px,1600px"></dc-import></div></div></div></sc-for><sc-for list="{{ aM }}" as="c" hint-placeholder-count="3"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="AdminDash" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+  <div class="grp"><h2>Users and roles</h2>
+    <div class="cells"><sc-for list="{{ b }}" as="c" hint-placeholder-count="5"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:650px"><div><dc-import name="AdminUsers" state="{{ c.state }}" hint-size="1280px,1300px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ bM }}" as="c" hint-placeholder-count="5"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="AdminUsers" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+  <div class="grp"><h2>Listing moderation</h2>
+    <div class="cells"><sc-for list="{{ c }}" as="x" hint-placeholder-count="5"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · web</div><div class="web" style="height:650px"><div><dc-import name="AdminListings" state="{{ x.state }}" hint-size="1280px,1300px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ cM }}" as="x" hint-placeholder-count="5"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · mobile</div><div class="mob"><div><dc-import name="AdminListings" state="{{ x.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+  <div class="grp"><h2>Booking monitor</h2>
+    <div class="cells"><sc-for list="{{ d }}" as="x" hint-placeholder-count="4"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · web</div><div class="web" style="height:600px"><div><dc-import name="AdminBookings" state="{{ x.state }}" hint-size="1280px,1200px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ dM }}" as="x" hint-placeholder-count="4"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · mobile</div><div class="mob"><div><dc-import name="AdminBookings" state="{{ x.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+  <div class="grp"><h2>Disputes</h2>
+    <div class="cells"><sc-for list="{{ e }}" as="x" hint-placeholder-count="3"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · web</div><div class="web" style="height:550px"><div><dc-import name="AdminDisputes" state="{{ x.state }}" hint-size="1280px,1100px"></dc-import></div></div></div></sc-for><sc-for list="{{ eM }}" as="x" hint-placeholder-count="3"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · mobile</div><div class="mob"><div><dc-import name="AdminDisputes" state="{{ x.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+  <div class="grp"><h2>Dispute review and resolution</h2>
+    <div class="cells"><sc-for list="{{ f }}" as="x" hint-placeholder-count="4"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · web</div><div class="web" style="height:850px"><div><dc-import name="DisputeDetail" state="{{ x.state }}" hint-size="1280px,1700px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ fM }}" as="x" hint-placeholder-count="4"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · mobile</div><div class="mob"><div><dc-import name="DisputeDetail" state="{{ x.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+  <div class="grp"><h2>Reports</h2>
+    <div class="cells"><sc-for list="{{ g }}" as="x" hint-placeholder-count="6"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · web</div><div class="web" style="height:700px"><div><dc-import name="AdminReports" state="{{ x.state }}" hint-size="1280px,1400px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ gM }}" as="x" hint-placeholder-count="6"><div><div class="cap"><b>{{ x.n }}</b>{{ x.label }} · mobile</div><div class="mob"><div><dc-import name="AdminReports" state="{{ x.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"int","default":319},"$preview":{"width":2800,"height":11800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let n = this.props.start ?? 319;
+    const mk = (pairs) => [pairs.map(([state,label]) => ({ state, label, n: '#' + (n++) })), pairs.map(([state,label]) => ({ state, label, n: '#' + (n++) }))];
+    const [a, aM] = mk([['default','Overview'],['loading','Loading'],['error','Stats failed']]);
+    const [b, bM] = mk([['list','User list'],['detail','User detail'],['rolechange','Change role'],['suspended','Suspended'],['empty','No search results']]);
+    const [c, cM] = mk([['flagged','Reported queue'],['all','All listings'],['approved','Report dismissed'],['removed','Listing removed'],['empty','No reports']]);
+    const [d, dM] = mk([['all','All bookings'],['detail','Booking detail'],['overdue','Overdue returns'],['empty','No overdue']]);
+    const [e, eM] = mk([['open','Open disputes'],['resolved','Resolved'],['empty','No reported issues']]);
+    const [f, fM] = mk([['review','Awaiting customer'],['decide','Deciding split'],['needinfo','More info requested'],['resolved','Resolved']]);
+    const [g, gM] = mk([['users','Users report'],['listings','Listings report'],['bookings','Bookings report'],['activity','Activity log'],['generating','Generating'],['nodata','No data']]);
+    return { a, aM, b, bM, c, cM, d, dM, e, eM, f, fM, g, gM };
+  }
+}
+</script>
+</body>
+</html>

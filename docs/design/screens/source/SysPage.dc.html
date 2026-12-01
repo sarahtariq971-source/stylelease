@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System page</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="scr" style="min-height:820px;display:flex;flex-direction:column">
+  <div class="stripe"></div>
+  <div class="wrap row sp" style="padding-block:18px;width:100%"><a class="logo" href="Landing.dc.html">Style<i>Lease</i></a><a href="HowItWorks.dc.html" class="btn btn-l">Help</a></div>
+  <div class="ajrak"></div>
+  <div style="flex:1;position:relative;display:grid;place-items:center;padding:56px 20px">
+    <div class="jaali" style="opacity:.25"></div>
+    <sc-if value="{{ s.loading }}" hint-placeholder-val="{{ false }}"><div class="col" style="align-items:center;gap:18px;position:relative"><div class="logo" style="font-size:40px">Style<i>Lease</i></div><div class="bar" style="width:220px"><i style="width:45%"></i></div><p class="xs mut">Loading…</p></div></sc-if>
+    <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}">
+      <div class="col ctr" style="align-items:center;gap:14px;max-width:560px;position:relative">
+        <div style="font:600 120px/1 var(--fd);color:var(--gs);-webkit-text-stroke:1.5px var(--gold)">{{ code }}</div>
+        <span class="kick">{{ kick }}</span>
+        <h1 class="h1">{{ title }}</h1>
+        <p class="mut">{{ text }}</p>
+        <div class="row" style="justify-content:center;margin-top:8px"><a href="{{ href1 }}" class="btn btn-p">{{ b1 }}</a><a href="Landing.dc.html" class="btn btn-l">{{ b2 }}</a></div>
+        <p class="xs mut">{{ foot }}</p>
+      </div>
+    </sc-if>
+  </div>
+  <div class="stripe"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["notfound","server","offline","maintenance","denied","browser","loading"],"default":"notfound"},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'notfound';
+    const P = {
+      notfound: ['404','Page not found','This page has gone to another wedding','The link may be old, or the outfit was removed by its provider.','Browse outfits','Browse.dc.html','Go home',''],
+      server: ['500','Server error','Something went wrong on our side','Your bookings and payments are safe. Please try again in a moment.','Try again','Main.dc.html','Go home','Error ID: 7f3a-91c2 · share it with support'],
+      offline: ['','No connection','You’re offline','Check your Wi-Fi or mobile data. We’ll reload this page when you’re back.','Retry','Main.dc.html','Go home',''],
+      maintenance: ['','Scheduled maintenance','Back by 2:30 am','We’re updating StyleLease. Active rentals and deposits are not affected.','Check again','Main.dc.html','Status page','Started 2:00 am · about 30 minutes'],
+      denied: ['403','Access denied','You don’t have access to this page','This area is for administrators. If you think this is a mistake, contact the StyleLease team.','Go to my dashboard','Home.dc.html','Log in as someone else',''],
+      browser: ['','Unsupported browser','Please update your browser','StyleLease works on the latest Chrome, Firefox, Edge and Safari.','How to update','HowItWorks.dc.html','Continue anyway','']
+    }[st] || [];
+    return { s: { loading: st === 'loading' }, notLoading: st !== 'loading', code: P[0], kick: P[1], title: P[2], text: P[3], b1: P[4], href1: P[5], b2: P[6], foot: P[7] };
+  }
+}
+</script>
+</body>
+</html>

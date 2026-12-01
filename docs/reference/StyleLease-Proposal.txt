@@ -1,0 +1,261 @@
+                                      FYP Proposal Submission Form – FA’22 & onwards
+
+
+                                      DO NOT SUBMIT HANDWRITTEN FORM                                              FYP/CUI/CS-WAH/015
+
+
+
+
+      * Project Title:                                            StyleLease “An Intelligent Women’s Clothing Rental Platform”
+      (150 characters)
+
+
+
+     ________________________________________________________________________________________________________________________________________________________________________
+
+                                                                 For weddings, parties, cultural events, and other occasions, women often spend a
+      * Which real world problem                                 significant amount on outfits that may only be worn a few times. Many individuals
+      shall be solved by this FYP?                               also own expensive or previously worn clothes that remain unused but could be a
+                                                                 source of additional income. At the same time, customers may find it difficult to
+      (800 characters)                                           access stylish and suitable outfits at affordable prices. This project addresses these
+                                                                 issues through a web-based women’s clothing rental platform where individuals,
+                                                                 boutiques, and clothing providers can list outfits for rent, while customers can
+                                                                 discover and book suitable clothes based on size, preferences, occasion, budget,
+                                                                 availability, and distance. AI-based recommendations further help customers find
+                                                                 suitable outfits.
+     ________________________________________________________________________________________________________________________________________________________________________
+
+
+
+      Detail of Project Members:                                       1: CIIT/FA23-BSE-012/WAH                    Sara Tariq
+
+                                                                       2: CIIT/FA23-BSE-044/WAH                    Khadija Rafique
+
+
+
+
+      Supervised By:                                                Maira Afzal
+
+
+     ________________________________________________________________________________________________________________________________________________________________________
+
+      Project Streams:                                            ☒Web-based FYPs                                     ☐Desktop Applications
+
+[‘                                                                ☐Mobile Apps FYPs                                   ☐Game-based FYPs
+
+                                                                  ☐Hardware-based
+
+
+     ________________________________________________________________________________________________________________________________________________________________________
+
+
+      * Project Description:                                   Note: Login/logout and authentication/authorization shall be the default
+      (3000 characters)                                        functionalities of Web/Gaming/Mobile/Desktop FYPs.
+
+                                                               (a) What is the overall working/summary of this FYP? (1000 characters)
+
+                                                                    The proposed system is a web-based hyperlocal clothing rental platform that
+                                                                    connects clothing owners with nearby customers. Users can register as either
+                                                                    clothing providers or renters. Providers, including individuals and boutiques,
+                                                                    can list their clothing by uploading images and specifying details such as
+                                                                    category, size, color, occasion, rental price, availability, and location. Renters
+                                                                    can browse and search available clothing, or specify their requirements
+                                                                    occasion, size, height, preferred color, budget, and location to receive AI-
+                                                                    based outfit recommendations ranked according to their preferences. The
+                                                                    platform allows customers to view clothing details, request rentals, manage
+                                                                    bookings, and leave ratings and reviews after the rental period. An admin
+                                                                    dashboard provides centralized management of user accounts, clothing
+                                                                    listings, bookings, reviews, reported content, and overall platform activities,
+                                                                    along with basic reports to ensure smooth and secure operation of the
+                                                                    system.
+(b) Write name and detail of each module in your FYP.
+
+ The modules of the proposed system are:
+ Module 1: User Registration & Profile Management
+    • User registration and secure login
+(c) Member-wise    Module
+    • User role selection   Information
+                          (Customer,   Provider)
+    • Profile creation and profile information management
+    • User location and clothing preferences
+    • Account update and password management
+
+ Module 2: Clothing Listing & Management
+   • Upload clothing images and basic clothing details
+   • Clothing category, size, color and style information
+   • Occasion and rental price management
+   • Clothing availability and rental dates
+   • Add, update and remove clothing listings
+
+ Module 3: Clothing Search & Hyperlocal Discovery
+   • Search clothing by category, size, color and occasion
+   • Filter clothes according to rental price and availability
+   • Location-based search for nearby clothing
+   • Display distance or nearby clothing options
+   • Show only available clothing for selected rental dates
+
+ Module 4: AI-Based Clothing Attribute Detection
+   • Analyze uploaded clothing images using AI.
+   • Detect clothing type, color, style, and pattern.
+   • Extract relevant visual features from clothing images.
+   • Store the extracted features with the corresponding clothing listing.
+   • Maintain analyzed clothing features in the database for later recommendation and
+      matching.
+    •
+ Module 5: AI-Powered Personalized Styling & Matching
+   • Collect customer's clothing requirements and preferences.
+   • Retrieve analyzed clothing listings and their stored features from the database.
+   • Compare customer requirements with the features of available clothing.
+   • Consider factors such as occasion, size, color, budget, clothing type, and style.
+   • Calculate a matching/recommendation score for each suitable clothing item.
+   • Rank available clothing according to the matching score.
+   • Display and recommend the most suitable clothing to the customer.
+
+ Module 6: AI-Based Skin Tone Detection & Personalized Color Suggestions
+   • Allow users to upload their photo.
+   • Detect the user's face and skin region.
+   • Extract dominant skin colors.
+   • Classify the skin undertone as Warm, Cool, or Neutral.
+   • Recommend suitable clothing colors based on the detected skin tone.
+   • Use skin-tone compatibility as an additional factor in the clothing matching score.
+
+ Module 7: Rental Booking & Handover Management
+   • Send rental requests for selected clothing
+   • Select rental and return dates
+   • Check clothing availability before booking
+   • Owner accepts or rejects rental requests
+   • Manage pickup or local delivery option
+   • Track clothing handover, rental and return status
+
+ Module 8: Reviews & Notifications
+   • Customer ratings and reviews after rental
+   • Customers can upload a picture of the rental dress along with their rating and review
+   • Display clothing/owner ratings
+   • Booking confirmation notifications
+   • Rental and return reminders
+   • Notifications for booking acceptance or rejection
+   • Maintain rental history
+
+ Module 9: Admin Management & Reports
+   • Manage registered users and user roles
+   • Manage clothing listings and categories
+   • Monitor rental bookings and platform activity
+   • Manage reported or inappropriate listings
+   • Manage ratings and reviews
+   • View basic rental and platform reports
+                                                                Module 10: AI-Based Virtual Try-On
+                                                                     •   Allow customers to provide an image for virtual try-on.
+                                                                     •   Allow customers to select a clothing item from available rental listings.
+                                                                     •   Virtually apply the selected clothing item for a try-on preview.
+                                                                     •   Generate a virtual preview of the selected outfit.
+                                                                     •   Allow customers to preview the outfit before making a rental booking.
+
+
+
+                                                             1: Which module shall be developed by CIIT/FA23-BSE-012/WAH (SARAH TARIQ)?
+                                                              (500 characters)
+
+                                                                Sara Tariq will develop Module 2: Clothing Listing & Management, Module 4: AI-Based
+                                                                Clothing Attribute Detection, Module 7: Rental Booking & Handover Management, Module
+                                                                9: Admin Management & Reports, and Module 10: AI-Based Virtual Try-On.
+
+
+
+                                                            2: Which module shall be developed by CIIT/FA23-BSE-044/WAH (KHADIJA RAFIQUE)?
+                                                              (500 characters)
+
+                                                                Khadija Rafique will develop Module 1: User Registration & Profile Management,
+                                                                Module 3: Clothing Search & Hyperlocal Discovery, Module 5: AI-Powered
+                                                                Personalized Styling & Matching, Module 6: AI-Based AI Based Skin Tone Detection
+                                                                & Personalized Color Suggestions, and Module 8: Reviews & Notifications.
+
+
+
+
+                                                              (d) Were similar FYPs already developed on the same topic in your
+                                                              department?
+
+                                                                 Yes                 No
+
+                                                              (d-1) Copy name(s) of latest one or two similar FYPs from RMS student console
+                                                              and paste below. (150 characters)
+
+                                                                Bridal Ease – A Smart Bridal Dress Renting and Selling Platform for Personalized Bridal
+                                                                Experience
+
+                                                                RoyalAura –Luxury Wedding Fashion & Styling Platform
+
+
+
+                                                              (d-2) Mention below the three (3) new, but main, functionalities you are
+                                                              adding to this FYP. (600 characters)
+
+                                                               AI-Powered Personalized Styling & Matching: Matches customer requirements with
+                                                               analyzed clothing listings, generates matching scores, and recommends the most suitable
+                                                               available outfits.
+
+
+                                                               AI-Based Skin Tone Detection & Personalized Color Suggestions: Analyzes the user's skin
+                                                               tone and recommends clothing colors that best complement their complexion.
+
+
+
+
+                                                               Hyperlocal Clothing Discovery: Enables customers to find and explore nearby rental
+                                                               clothing based on their location, clothing requirements, availability, rental dates, and
+                                                               preferences.
+    ________________________________________________________________________________________________________________________________________________________________________
+
+
+
+     Development Environment:
+                                                               Select tools, DBMS and platform as per above stream that you have chosen.
+-   Tools (e.g.Dot Net platform, Android Studio,               Web App:
+-    Xcode, Swift, Ionic, Xamarin, PhpStorm
+-   /Php Laravel, WordPress, Maya, Unity 3D,                   Tool(s): Next.js (React), TypeScript, Tailwind CSS, Python, FastAPI, PyTorch, OpenCV,
+-    Photoshop, MATLAB, ns-2, Python,                          Git, GitHub
+-   Java EE, Java ME, NetBeans, Java Script,
+-    Node.js, Angular.js, JSON, OpenCV)
+-   DBMS (e.g. SQL Server, MySQL, SQLite,                      DBMS: MySQL /PostgreSQL
+-    Oracle, Teradata)
+-   Platform (e.g. Windows, Linux
+                                                               Platform: Web-based (cross-platform via browser); development on Windows.
+  Evaluation Criteria for 7th Semester:
+  (Week 14 - 16)
+
+
+
+1. SRDS (Functional & Non-functional requirements, Use case diagram, Sequence
+diagram, Class diagram, Entity relationship diagram / Detailed hardware
+configuration)
+
+2. Implementation of ONE major use case (>=30% FYP work), which does not
+includelogin/logout.
+
+3. Interface with complete functionality of major use case / In case of hardware,
+provideconfiguration of major use case functionality.
+
+
+
+
+  Evaluation Criteria for Internal 8th Viva:
+  (Week 12 & 13)
+
+
+
+ 1. Implementation of all use cases (>=90% FYP work)
+
+ 2.     Project in running and working form as per Use case, Class and Sequence
+ diagrams asmentioned in SRDS
+
+ 3. Initial FYP report
+
+ 4. Deployment
+    - Web: Your website must be online on any free/paid hosting service
+    - Mobile App: Your app must be in APK/iOS form so that it can be installed
+    - Gaming: Your game must be in executable form so that it can be installed
+    -    Desktop Application: Your application must be in executable form so that it
+ can beinstalled
+   -    Hardware: Your final product must be in proper casing and should give look
+ and feelof sellable item
+

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>M1 all states, web and mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.sh{width:2800px;padding:56px;background:#efe8dd;font-family:var(--fs);color:var(--ink)}.grp{margin-bottom:64px}.grp h2{font:600 40px/1.1 var(--fd);margin:0 0 6px}.cells{display:flex;flex-wrap:wrap;gap:36px 32px;margin-top:24px;align-items:flex-start}.cap{font-size:14px;margin-bottom:8px}.cap b{display:inline-block;min-width:44px;background:var(--ink);color:#fff;text-align:center;padding:2px 6px;margin-right:8px;font-size:12px}.web{width:640px;overflow:hidden;background:var(--bg);border:1px solid var(--bd)}.web>div{width:1280px;transform:scale(.5);transform-origin:0 0}.mob{width:293px;height:633px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 0 0 6px #e3d9cb;background:var(--bg)}.mob>div{width:390px;height:844px;overflow:auto;transform:scale(.75);transform-origin:0 0}</style>
+</helmet>
+<div class="sh">
+  <div class="kick">Module 1 · User registration and profile management · FR-001 to FR-010 · UC-01</div>
+  <h1 style="font:600 64px/1 var(--fd);margin:10px 0 56px">M1 · every state, web and mobile</h1>
+
+  <div class="grp"><h2>Log in</h2><p class="mut">FR-003, FR-004 · one login for all roles, then role-based dashboard</p>
+    <div class="cells"><sc-for list="{{ login }}" as="c" hint-placeholder-count="8"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:450px"><div><dc-import name="Login" state="{{ c.state }}" hint-size="1280px,900px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ loginM }}" as="c" hint-placeholder-count="8"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="Login" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div>
+  </div>
+
+  <div class="grp"><h2>Register</h2><p class="mut">FR-001, FR-002, FR-010 · role choice, details, email verification</p>
+    <div class="cells"><sc-for list="{{ reg }}" as="c" hint-placeholder-count="8"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:640px"><div><dc-import name="Register" state="{{ c.state }}" hint-size="1280px,1280px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ regM }}" as="c" hint-placeholder-count="8"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="Register" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div>
+  </div>
+
+  <div class="grp"><h2>Forgot, reset and change password</h2><p class="mut">FR-009</p>
+    <div class="cells"><sc-for list="{{ pw }}" as="c" hint-placeholder-count="8"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:430px"><div><dc-import name="ForgotReset" state="{{ c.state }}" hint-size="1280px,860px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ pwM }}" as="c" hint-placeholder-count="8"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="ForgotReset" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div>
+  </div>
+
+  <div class="grp"><h2>Onboarding</h2><p class="mut">FR-005, FR-007, FR-008 · location, preferences, measurements</p>
+    <div class="cells"><sc-for list="{{ onb }}" as="c" hint-placeholder-count="5"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:550px"><div><dc-import name="Onboarding" state="{{ c.state }}" hint-size="1280px,1100px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ onbM }}" as="c" hint-placeholder-count="5"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="Onboarding" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div>
+  </div>
+
+  <div class="grp"><h2>Profile and settings</h2><p class="mut">FR-006, FR-007, FR-008, FR-009 · customer and provider</p>
+    <div class="cells"><sc-for list="{{ prof }}" as="c" hint-placeholder-count="8"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · web</div><div class="web" style="height:640px"><div><dc-import name="Profile" state="{{ c.state }}" hint-size="1280px,1280px"></dc-import></div></div></div></sc-for></div>
+    <div class="cells"><sc-for list="{{ profM }}" as="c" hint-placeholder-count="8"><div><div class="cap"><b>{{ c.n }}</b>{{ c.label }} · mobile</div><div class="mob"><div><dc-import name="Profile" state="{{ c.state }}" hint-size="390px,844px"></dc-import></div></div></div></sc-for></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"int","default":1},"$preview":{"width":2800,"height":9800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let n = this.props.start ?? 1;
+    const mk = (pairs) => {
+      const web = pairs.map(([state,label]) => ({ state, label, n: '#' + (n++) }));
+      const mob = pairs.map(([state,label]) => ({ state, label, n: '#' + (n++) }));
+      return [web, mob];
+    };
+    const [login, loginM] = mk([['default','Default'],['loading','Logging in'],['empty','Empty fields'],['wrong','Wrong password'],['locked','Locked after attempts'],['suspended','Suspended account'],['expired','Session expired'],['loggedout','Logged out']]);
+    const [reg, regM] = mk([['role','Choose role'],['customer','Customer form'],['provider','Provider form'],['errors','Validation errors'],['exists','Email already used'],['weak','Weak password'],['loading','Creating account'],['verify','Verify email']]);
+    const [pw, pwM] = mk([['forgot','Forgot password'],['sent','Link sent'],['reset','New password'],['mismatch','Mismatch / weak'],['expired','Link expired'],['done','Password changed'],['current','Change (logged in)'],['currenterr','Wrong current password']]);
+    const [onb, onbM] = mk([['location','Location'],['denied','Location blocked'],['prefs','Preferences'],['measure','Measurements + error'],['done','All set']]);
+    const [prof, profM] = mk([['personal','Personal info'],['location','Location'],['prefs','Preferences'],['measure','Measurements'],['security','Security'],['business','Provider boutique'],['saved','Saved'],['error','Save error']]);
+    return { login, loginM, reg, regM, pw, pwM, onb, onbM, prof, profM };
+  }
+}
+</script>
+</body>
+</html>

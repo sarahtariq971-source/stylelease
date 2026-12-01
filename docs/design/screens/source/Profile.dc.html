@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile and settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="scr" style="min-height:1300px">
+  <dc-import name="Nav" role="{{ navRole }}" ann="{{ false }}" hint-size="100%,96px"></dc-import>
+  <div class="wrap sec-s">
+    <div class="row sp"><div><span class="kick">Account</span><h1 class="h1" style="margin-top:6px">Profile and settings</h1></div><span class="bdg {{ roleBdg }}">{{ roleTxt }}</span></div>
+    <sc-if value="{{ s.saved }}" hint-placeholder-val="{{ false }}"><div class="alert a-ok" style="margin-top:20px"><b>✓</b><span>Profile updated. Your new location is used for nearby search.</span></div></sc-if>
+    <sc-if value="{{ s.error }}" hint-placeholder-val="{{ false }}"><div class="alert a-er" style="margin-top:20px"><b>!</b><span>We couldn't save your changes. Check the highlighted field and try again.</span></div></sc-if>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:28px;align-items:start">
+      <div class="card col" style="gap:14px;align-items:center;text-align:center;max-width:340px">
+        <span class="av av-l">{{ ini }}</span>
+        <div><b>{{ who }}</b><div class="xs mut">{{ mail }}</div></div>
+        <a href="Profile.dc.html" class="btn btn-s btn-sm">Change photo</a>
+        <div class="hr" style="width:100%"></div>
+        <nav class="col" style="gap:0;width:100%;text-align:left">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><a href="Profile.dc.html" style="padding:10px 12px;text-decoration:none;color:var(--ink);font-size:14px;background:{{ t.bg }};box-shadow:{{ t.sh }}">{{ t.label }}</a></sc-for>
+        </nav>
+      </div>
+      <div class="box col" style="gap:18px;grid-column:span 2">
+        <sc-if value="{{ p.personal }}" hint-placeholder-val="{{ true }}">
+          <h2 class="h3">Personal information</h2>
+          <div class="g2">
+            <label class="fld">Full name<input class="in" value="Ayesha Khan"></label>
+            <label class="fld">Email<input class="in" value="ayesha.khan@gmail.com" disabled><span class="msg">Contact support to change your email</span></label>
+            <label class="fld {{ phoneCls }}">Mobile number<input class="in" value="{{ phone }}"><span class="msg">{{ phoneMsg }}</span></label>
+            <label class="fld">City<select class="in"><option>Wah Cantt</option></select></label>
+          </div>
+        </sc-if>
+        <sc-if value="{{ p.business }}" hint-placeholder-val="{{ false }}">
+          <h2 class="h3">Boutique details</h2>
+          <div class="g2">
+            <label class="fld">Provider type<div class="seg"><span>Individual</span><span class="on">Boutique</span></div></label>
+            <label class="fld">Boutique name<input class="in" value="Noor Boutique"></label>
+            <label class="fld" style="grid-column:1/-1">About your boutique<textarea class="in">Bridal and formal wear from our Wah Cantt studio. Every outfit is steam-pressed before handover.</textarea></label>
+            <label class="fld">Pickup address<input class="in" value="Shop 12, Main Bazar, Wah Cantt"><span class="msg">Shown to customers only after a booking is confirmed</span></label>
+            <label class="fld">Handover options<div class="row"><span class="chip on">Pickup</span><span class="chip on">Delivery</span></div></label>
+          </div>
+        </sc-if>
+        <sc-if value="{{ p.location }}" hint-placeholder-val="{{ false }}">
+          <h2 class="h3">Location</h2>
+          <div class="map" style="min-height:240px"><div class="me" style="left:46%;top:48%"></div><span class="osm">© OpenStreetMap</span></div>
+          <div class="g2"><label class="fld">Area<input class="in" value="Lalarukh, Wah Cantt"></label><label class="fld">Search radius<select class="in"><option>5 km</option></select></label></div>
+          <a href="Profile.dc.html" class="btn btn-l" style="align-self:flex-start">Use my current location</a>
+        </sc-if>
+        <sc-if value="{{ p.prefs }}" hint-placeholder-val="{{ false }}">
+          <h2 class="h3">Clothing preferences</h2>
+          <div><b class="sm">Occasions</b><div class="row" style="margin-top:8px"><span class="chip on">Mehndi</span><span class="chip on">Baraat</span><span class="chip">Valima</span><span class="chip on">Eid</span><span class="chip">Party</span></div></div>
+          <div><b class="sm">Styles</b><div class="row" style="margin-top:8px"><span class="chip on">Lehenga</span><span class="chip on">Sharara</span><span class="chip">Maxi</span><span class="chip on">Shalwar kameez</span></div></div>
+          <div class="g2"><label class="fld">Usual size<select class="in"><option>M</option></select></label><label class="fld">Budget per outfit<select class="in"><option>PKR 3,000 – 8,000</option></select></label></div>
+          <div class="alert a-go"><span>Skin undertone: <b>Warm</b> · detected 12 Nov. <a href="Undertone.dc.html">Run again</a></span></div>
+        </sc-if>
+        <sc-if value="{{ p.measure }}" hint-placeholder-val="{{ false }}">
+          <h2 class="h3">Body measurements</h2>
+          <p class="sm mut">Used only for virtual try-on and size matching. Private to you.</p>
+          <div class="g3"><label class="fld">Height (cm)<input class="in" value="163"></label><label class="fld">Bust (in)<input class="in" value="34"></label><label class="fld">Waist (in)<input class="in" value="28"></label><label class="fld">Hips (in)<input class="in" value="38"></label><label class="fld">Shoulder (in)<input class="in" value="15"></label><label class="fld">Usual size<select class="in"><option>M</option></select></label></div>
+          <a href="Profile.dc.html" class="btn btn-l" style="align-self:flex-start;color:var(--er)">Delete my measurements</a>
+        </sc-if>
+        <sc-if value="{{ p.security }}" hint-placeholder-val="{{ false }}">
+          <h2 class="h3">Security</h2>
+          <div class="row sp box"><div><b>Password</b><div class="xs mut">Last changed 3 months ago</div></div><a href="ForgotReset.dc.html" class="btn btn-s btn-sm">Change password</a></div>
+          <div class="row sp box"><div><b>Logged-in devices</b><div class="xs mut">Chrome on Windows · this device<br>Safari on iPhone · 2 days ago</div></div><a href="Login.dc.html" class="btn btn-s btn-sm">Log out others</a></div>
+          <div class="row sp box"><div><b style="color:var(--er)">Delete account</b><div class="xs mut">Only possible with no active rentals</div></div><a href="Modals.dc.html" class="btn btn-sm" style="border:1px solid var(--er);color:var(--er)">Delete</a></div>
+        </sc-if>
+        <div class="row end"><a href="Profile.dc.html" class="btn btn-l">Cancel</a><a href="Profile.dc.html" class="btn btn-p">Save changes</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["personal","location","prefs","measure","security","business","saved","error"],"default":"personal"},"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'personal';
+    const s = { saved: st === 'saved', error: st === 'error' };
+    const tab = st === 'saved' ? 'location' : st === 'error' ? 'personal' : st;
+    const p = {}; ['personal','location','prefs','measure','security','business'].forEach(k => p[k] = tab === k);
+    const prov = st === 'business';
+    const list = prov ? [['personal','Personal information'],['business','Boutique details'],['location','Location'],['security','Security']]
+      : [['personal','Personal information'],['location','Location'],['prefs','Preferences'],['measure','Measurements'],['security','Security']];
+    const tabs = list.map(([k,l]) => ({ label: l, bg: k === tab ? 'var(--reds)' : 'transparent', sh: k === tab ? 'inset 3px 0 0 var(--red)' : 'none' }));
+    return {
+      s, p, tabs, navRole: prov ? 'provider' : 'customer',
+      ini: prov ? 'NB' : 'AK', who: prov ? 'Noor Fatima · Noor Boutique' : 'Ayesha Khan', mail: prov ? 'noor.boutique@gmail.com' : 'ayesha.khan@gmail.com',
+      roleBdg: prov ? 'b-go' : 'b-new', roleTxt: prov ? 'Clothing provider' : 'Customer',
+      phone: s.error ? '0312 45' : '0312 4567890', phoneCls: s.error ? 'err' : '', phoneMsg: s.error ? 'Enter an 11-digit number starting with 03' : 'Used for booking updates'
+    };
+  }
+}
+</script>
+</body>
+</html>

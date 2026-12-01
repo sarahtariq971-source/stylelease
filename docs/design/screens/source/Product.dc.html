@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Outfit detail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.gal{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px}@container (max-width:760px){.gal{grid-template-columns:1fr}.gal .th{flex-direction:row!important;order:2}}</style>
+</helmet>
+<div class="scr" style="min-height:2600px">
+  <dc-import name="Nav" role="{{ navRole }}" active="mehndi" ann="{{ false }}" hint-size="100%,96px"></dc-import>
+  <div class="wrap" style="padding-top:18px"><p class="xs mut"><a href="Home.dc.html">Home</a> / <a href="Browse.dc.html">Mehndi</a> / Mehndi Gharara Set</p></div>
+
+  <sc-if value="{{ s.removed }}" hint-placeholder-val="{{ false }}">
+    <div class="wrap sec"><div class="box empty"><div class="ei"><svg class="ic ic24" viewBox="0 0 24 24"><path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.2a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.4-2.2z"/></svg></div><h1 class="h3">This outfit is no longer listed</h1><p class="mut">The provider removed it or it is under review.</p><a href="Browse.dc.html" class="btn btn-p">See similar outfits</a></div></div>
+  </sc-if>
+
+  <sc-if value="{{ notRemoved }}" hint-placeholder-val="{{ true }}">
+  <section class="wrap sec-s split">
+    <div class="gal">
+      <div class="th col" style="gap:10px"><div class="ph" style="padding:0;outline-color:var(--red)"></div><div class="ph" style="padding:0"></div><div class="ph" style="padding:0"></div><div class="ph" style="padding:0"></div></div>
+      <div class="ph w" style="font-size:15px">Main model photo · front<br>(tap to zoom)</div>
+    </div>
+    <div class="col" style="gap:16px">
+      <div class="row"><span class="bdg b-fe">Festive</span><span class="bdg b-mu">Listed by a boutique</span></div>
+      <h1 class="h1">Mehndi Gharara Set</h1>
+      <a href="ProviderPublic.dc.html" class="row sm" style="text-decoration:none;color:var(--ink);gap:8px"><span class="av">NB</span>Noor Boutique · <span class="stars">★★★★★</span> 4.9 (18) · 1.2 km</a>
+      <div class="box col" style="gap:10px">
+        <div class="row sp"><b>Rental price</b><span class="xs mut">Deposit PKR 6,000, refundable</span></div>
+        <div class="row" style="gap:8px"><span class="chip on">3 days · PKR 5,500</span><span class="chip">5 days · PKR 7,500</span><span class="chip">7 days · PKR 9,500</span></div>
+        <div class="row sp"><b>Size</b><a href="Product.dc.html" class="btn btn-l xs">Size chart</a></div>
+        <div class="row" style="gap:8px"><span class="chip no">S</span><span class="chip on">M</span><span class="chip no">L</span></div>
+        <p class="xs mut">Only size M is available. Fits bust 34–35 in, waist 28–29 in.</p>
+      </div>
+      <sc-if value="{{ s.unavailable }}" hint-placeholder-val="{{ false }}"><div class="alert a-wa"><b>!</b><span>Booked until 20 Dec. The next free dates are 21–31 Dec.</span></div></sc-if>
+      <div class="box">
+        <div class="row sp" style="margin-bottom:10px"><b>Availability · December</b><span class="xs mut"><span class="bdg b-go">Booked</span> <span class="bdg b-new">Your dates</span></span></div>
+        <div class="cal"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b>
+          <span class="x">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="bk">6</span><span class="bk">7</span><span class="bk">8</span><span>9</span><span>10</span><span>11</span><span class="{{ c12 }}">12</span><span class="{{ c13 }}">13</span><span class="{{ c14 }}">14</span><span class="{{ c15 }}">15</span><span class="{{ cb }}">16</span><span class="{{ cb }}">17</span><span class="{{ cb }}">18</span><span class="{{ cb }}">19</span><span class="{{ cb }}">20</span><span>21</span>
+        </div>
+      </div>
+      <div class="row xs mut" style="gap:16px"><span>✓ Pickup from Main Bazar</span><span>✓ Delivery in Wah Cantt (PKR 300)</span></div>
+      <sc-if value="{{ s.guest }}" hint-placeholder-val="{{ false }}"><div class="alert a-go"><span><a href="Login.dc.html">Log in</a> or <a href="Register.dc.html">sign up</a> to request this outfit.</span></div></sc-if>
+      <div class="row"><a href="BookingRequest.dc.html" class="btn {{ reqCls }} btn-wm" style="flex:1">{{ reqTxt }}</a><a href="TryOn.dc.html" class="btn btn-s btn-wm">Try it on me</a></div>
+      <a href="Undertone.dc.html" class="alert a-go" style="text-decoration:none"><span><b style="color:var(--ok)">Good colour match</b> · mustard and green suit your warm undertone.</span></a>
+    </div>
+  </section>
+
+  <div class="ajrak" style="margin-top:20px"></div>
+  <section class="wrap sec g3">
+    <div class="col" style="grid-column:span 2;gap:20px">
+      <div><h2 class="h3">About this outfit</h2><p class="mut" style="margin-top:8px">Mustard organza kurti with green gota-work gharara and dupatta. Worn twice, dry-cleaned after every rental. Comes with a matching potli bag.</p></div>
+      <div class="box"><div class="row sp"><b>Detected by AI</b><span class="xs mut">checked by the provider</span></div><div class="row" style="margin-top:10px;gap:8px"><span class="bdg b-go">Type: Gharara</span><span class="bdg b-go">Colour: Mustard</span><span class="bdg b-go">Style: Traditional</span><span class="bdg b-go">Pattern: Gota work</span></div></div>
+      <dl class="kv box"><dt>Category</dt><dd>Gharara</dd><dt>Occasion</dt><dd>Mehndi, Dholki</dd><dt>Fabric</dt><dd>Organza, raw silk</dd><dt>Pieces</dt><dd>Kurti, gharara, dupatta</dd><dt>Listing ID</dt><dd>SL-L-2287</dd></dl>
+      <div>
+        <div class="row sp"><h2 class="h3">Reviews</h2><span class="sm"><span class="stars">★★★★★</span> 4.9 from {{ revCount }}</span></div>
+        <sc-if value="{{ s.noreviews }}" hint-placeholder-val="{{ false }}"><div class="box ctr mut sm" style="margin-top:14px">No reviews yet. Reviews appear after completed rentals.</div></sc-if>
+        <sc-if value="{{ hasRev }}" hint-placeholder-val="{{ true }}">
+          <div class="col" style="gap:0;margin-top:8px">
+            <div style="padding:16px 0;border-bottom:1px solid var(--bd)"><div class="row sp"><b class="sm">Mahnoor S.</b><span class="xs mut">Rented 3 days · Nov 2026</span></div><span class="stars">★★★★★</span><p class="sm" style="margin-top:6px">Fitted perfectly, colour was exactly like the photos. Pickup was quick.</p><sc-if value="{{ s.reviews }}" hint-placeholder-val="{{ false }}"><div class="row" style="margin-top:10px;gap:8px"><div class="ph sq" style="width:80px;padding:0;outline-offset:-5px"></div><div class="ph sq" style="width:80px;padding:0;outline-offset:-5px"></div></div></sc-if></div>
+            <div style="padding:16px 0;border-bottom:1px solid var(--bd)"><div class="row sp"><b class="sm">Fatima Z.</b><span class="xs mut">Rented 5 days · Oct 2026</span></div><span class="stars">★★★★☆</span><p class="sm" style="margin-top:6px">Beautiful gota work. Dupatta was a bit heavy but overall great.</p></div>
+          </div>
+          <a href="Product.dc.html" class="btn btn-l" style="margin-top:12px">{{ revMore }}</a>
+        </sc-if>
+      </div>
+    </div>
+    <a href="ProviderPublic.dc.html" class="card col" style="text-decoration:none;color:var(--ink);align-self:start;gap:10px">
+      <div class="row"><span class="av av-l">NB</span><div><b>Noor Boutique</b><div class="xs mut">Boutique · Wah Cantt · joined 2026</div></div></div>
+      <div class="row sp sm"><span>Rating</span><b>4.9 ★</b></div><div class="row sp sm"><span>Completed rentals</span><b>41</b></div><div class="row sp sm"><span>Replies within</span><b>3 hours</b></div>
+      <span class="btn btn-s btn-sm">View storefront</span>
+    </a>
+  </section>
+
+  <section class="band"><div class="gota"></div><div class="wrap sec-s">
+    <h2 class="h3" style="margin-bottom:20px">Similar outfits</h2>
+    <div class="g4"><sc-for list="{{ sim }}" as="r" hint-placeholder-count="4"><a href="Product.dc.html" class="card pc" style="text-decoration:none"><div class="ph">Model photo 3:4</div><div class="inf"><div class="nm">{{ r.n }}</div><div class="price">PKR {{ r.p }} <small>/ 3 days</small></div></div></a></sc-for></div>
+  </div></section>
+  </sc-if>
+  <dc-import name="Foot" hint-size="100%,380px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["default","dates","unavailable","guest","reviews","noreviews","removed"],"default":"default"},"$preview":{"width":1280,"height":2800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'default';
+    const s = {}; ['default','dates','unavailable','guest','reviews','noreviews','removed'].forEach(k => s[k] = st === k);
+    const sel = s.dates;
+    return {
+      s, notRemoved: !s.removed, navRole: s.guest ? 'guest' : 'customer', hasRev: !s.noreviews,
+      c12: sel ? 's' : '', c13: sel ? 'r' : '', c14: sel ? 'r' : '', c15: sel ? 's' : '', cb: s.unavailable ? 'bk' : '',
+      reqCls: s.unavailable ? 'btn-x' : 'btn-p', reqTxt: s.unavailable ? 'Not available on these dates' : (s.guest ? 'Log in to request' : (sel ? 'Request 12–15 Dec · PKR 5,500' : 'Choose dates to request')),
+      revCount: s.noreviews ? '0 reviews' : '18 reviews', revMore: s.reviews ? 'Show fewer' : 'Show all 18 reviews',
+      sim: [['Yellow Organza Sharara','6,500'],['Gota Choli Set','4,500'],['Mirror-work Lehenga','8,000'],['Phulkari Dupatta Suit','3,500']].map(r => ({ n: r[0], p: r[1] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

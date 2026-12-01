@@ -1,0 +1,37 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Dependencies and builds
+node_modules/
+.next/
+out/
+dist/
+build/
+next-env.d.ts
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Test and tool output (never committed, see CLAUDE.md section 6)
+.pytest_cache/
+.ruff_cache/
+coverage/
+htmlcov/
+playwright-report/
+test-results/
+
+# Uploaded images and local data (never committed)
+backend/storage/
+uploads/
+*.db
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

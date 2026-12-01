@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Provider dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.act{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--bd)}</style>
+</helmet>
+<div class="scr" style="min-height:1400px">
+  <div class="stripe"></div>
+  <div class="dash">
+    <div class="hide-m" style="flex:0 0 260px"><dc-import name="Side" role="provider" active="dash" hint-size="260px,1400px"></dc-import></div>
+    <main class="main">
+      <div class="topb"><label class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search listings or bookings</label><div class="row"><a href="Notifications.dc.html" class="ib dot" aria-label="Notifications" style="border:0"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg></a><a href="AddListing.dc.html" class="btn btn-p btn-sm">+ Add listing</a></div></div>
+      <div class="pad col" style="gap:24px">
+        <div><span class="kick">Clothing provider</span><h1 class="h1" style="margin-top:6px">{{ greet }}</h1></div>
+        <sc-if value="{{ s.loading }}" hint-placeholder-val="{{ false }}"><div class="g4"><sc-for list="{{ four }}" as="x" hint-placeholder-count="4"><div class="stat col"><div class="sk" style="width:60%"></div><div class="sk" style="height:30px;width:40%"></div></div></sc-for></div><div class="box col"><div class="sk"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:60%"></div></div></sc-if>
+        <sc-if value="{{ s.new }}" hint-placeholder-val="{{ false }}">
+          <div class="card col" style="gap:16px;padding:28px"><span class="kick">Get started</span><h2 class="h2">Three steps to your first booking</h2>
+            <div class="g3"><a href="Profile.dc.html" class="box" style="text-decoration:none;color:var(--ink)"><span class="bdg b-ok">Done</span><b style="display:block;margin-top:8px">Create your account</b></a><a href="AddListing.dc.html" class="box" style="text-decoration:none;color:var(--ink);border-color:var(--red)"><span class="bdg b-new">Next</span><b style="display:block;margin-top:8px">List your first outfit</b><p class="xs mut">AI fills type, colour, style and pattern</p></a><a href="Profile.dc.html" class="box" style="text-decoration:none;color:var(--ink)"><span class="bdg b-mu">Later</span><b style="display:block;margin-top:8px">Set pickup address</b></a></div>
+            <a href="AddListing.dc.html" class="btn btn-p" style="align-self:flex-start">Add your first outfit</a></div>
+        </sc-if>
+        <sc-if value="{{ s.default }}" hint-placeholder-val="{{ true }}">
+          <div class="g4">
+            <div class="stat"><span class="xs mut caps">Active listings</span><div class="v">12</div><span class="xs mut">2 booked now</span></div>
+            <div class="stat" style="border-color:var(--red)"><span class="xs mut caps">Requests waiting</span><div class="v" style="color:var(--redi)">2</div><span class="xs mut">Oldest: 5 h ago</span></div>
+            <div class="stat"><span class="xs mut caps">Active rentals</span><div class="v">3</div><span class="xs mut">1 return due today</span></div>
+            <div class="stat"><span class="xs mut caps">Rating</span><div class="v">4.9 ★</div><span class="xs mut">18 reviews</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start">
+            <section class="box" style="grid-column:span 2"><div class="row sp"><h2 class="h3">Needs your action</h2><a href="ProvRequests.dc.html" class="btn btn-l xs">All requests</a></div>
+              <div class="act"><div class="ph" style="padding:0;outline-offset:-5px"></div><div><span class="bdg b-wa">Reply in 19 h</span><b class="sm" style="display:block;margin-top:4px">Ayesha K. · Mehndi Gharara Set · 12–15 Dec</b><span class="xs mut">Pickup · PKR 5,500</span></div><div class="row"><a href="Modals.dc.html" class="btn btn-s btn-sm">Reject</a><a href="ProvRequests.dc.html" class="btn btn-p btn-sm">Accept</a></div></div>
+              <div class="act"><div class="ph" style="padding:0;outline-offset:-5px"></div><div><span class="bdg b-fe">Handover today, 4 pm</span><b class="sm" style="display:block;margin-top:4px">Sana R. · Pearl Pishwas</b><span class="xs mut">Upload before photos at pickup</span></div><a href="ProvRequests.dc.html" class="btn btn-p btn-sm">Upload photos</a></div>
+              <div class="act" style="border:0"><div class="ph" style="padding:0;outline-offset:-5px"></div><div><span class="bdg b-go">Returned · check in 24 h</span><b class="sm" style="display:block;margin-top:4px">Hira M. · Blush Saree</b><span class="xs mut">Compare return photos, then release deposit</span></div><a href="ProvRequests.dc.html" class="btn btn-s btn-sm">Check return</a></div>
+            </section>
+            <section class="box col" style="gap:10px"><h2 class="h3">This week</h2>
+              <div class="cal"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b><span>8</span><span class="bk">9</span><span>10</span><span>11</span><span class="s">12</span><span class="r">13</span><span class="r">14</span></div>
+              <p class="xs mut"><span class="bdg b-go">Gold</span> return due · <span class="bdg b-new">Red</span> rentals out</p>
+              <div class="hr"></div><b class="sm">Latest review</b><span class="stars">★★★★★</span><p class="sm">"Fitted perfectly, colour exactly like the photos."</p><span class="xs mut">Mahnoor S. · Mehndi Gharara Set</span>
+            </section>
+          </div>
+          <div class="alert a-er"><b>!</b><span>"Red Velvet Lehenga" was reported and is hidden while an admin reviews it. <a href="ProvListings.dc.html">See listing</a></span></div>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["default","new","loading"],"default":"default"},"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'default';
+    const s = { default: st === 'default', new: st === 'new', loading: st === 'loading' };
+    return { s, four: [1,2,3,4], greet: s.new ? 'Welcome to StyleLease, Noor' : 'Good afternoon, Noor Boutique' };
+  }
+}
+</script>
+</body>
+</html>

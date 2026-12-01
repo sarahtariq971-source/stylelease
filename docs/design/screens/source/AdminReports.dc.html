@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reports</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.hb{display:grid;grid-template-columns:140px minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:14px;padding:6px 0}.hb i{display:block;height:14px;background:var(--pr)}</style>
+</helmet>
+<div class="scr" style="min-height:1400px">
+  <div class="stripe"></div>
+  <div class="dash">
+    <div class="hide-m" style="flex:0 0 260px"><dc-import name="Side" role="admin" active="rep" hint-size="260px,1400px"></dc-import></div>
+    <main class="main">
+      <div class="pad col" style="gap:20px">
+        <div class="row sp"><div><span class="kick">FR-062 · FR-065</span><h1 class="h1" style="margin-top:6px">Reports</h1></div><div class="row"><select class="in" style="width:auto;min-height:44px"><option>1 Nov – 30 Nov 2026</option></select><a href="AdminReports.dc.html" class="btn btn-p btn-sm">Download PDF</a><a href="AdminReports.dc.html" class="btn btn-s btn-sm">CSV</a></div></div>
+        <div class="tabs"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><span class="{{ t.cls }}">{{ t.label }}</span></sc-for></div>
+        <sc-if value="{{ s.generating }}" hint-placeholder-val="{{ false }}"><div class="box empty"><div class="spin"></div><h2 class="h3">Building your report…</h2><p class="mut">Counting 95 bookings and 742 listings.</p></div></sc-if>
+        <sc-if value="{{ s.nodata }}" hint-placeholder-val="{{ false }}"><div class="box empty"><div class="ei"><svg class="ic ic24" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg></div><h2 class="h3">No data for 1 – 7 Jan 2026</h2><p class="mut">The platform had no activity in this period. Pick a later date range.</p></div></sc-if>
+        <sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
+          <div class="g4"><sc-for list="{{ stats }}" as="x" hint-placeholder-count="4"><div class="stat"><span class="xs mut caps">{{ x.l }}</span><div class="v">{{ x.v }}</div><span class="xs mut">{{ x.m }}</span></div></sc-for></div>
+          <section class="box"><div class="row sp"><h2 class="h3">{{ chartT }}</h2><span class="xs mut">sample data</span></div><div style="margin-top:14px"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="5"><div class="hb"><span>{{ b.l }}</span><div style="background:var(--alt)"><i style="width:{{ b.w }};background:{{ b.c }}"></i></div><b class="n" style="text-align:right">{{ b.v }}</b></div></sc-for></div></section>
+          <div class="tw"><table class="tbl"><thead><tr><sc-for list="{{ head }}" as="h" hint-placeholder-count="5"><th>{{ h }}</th></sc-for></tr></thead><tbody><sc-for list="{{ rows }}" as="r" hint-placeholder-count="5"><tr><td>{{ r.a }}</td><td>{{ r.b }}</td><td>{{ r.c }}</td><td>{{ r.d }}</td><td class="n">{{ r.e }}</td></tr></sc-for></tbody></table></div>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["users","listings","bookings","activity","generating","nodata"],"default":"bookings"},"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'bookings';
+    const s = { generating: st === 'generating', nodata: st === 'nodata' };
+    const tab = ['generating','nodata'].includes(st) ? 'bookings' : st;
+    const T = [['users','Users'],['listings','Listings'],['bookings','Bookings'],['activity','Activity log']];
+    const P = {
+      users: [[['New users','214','+18% vs Oct'],['Customers','962','75%'],['Providers','318','25%'],['Suspended','3','']],'New users by city',[['Wah Cantt',96],['Islamabad',58],['Rawalpindi',41],['Taxila',19]],['Name','Role','City','Joined','Rentals'],[['Ayesha Khan','Customer','Wah Cantt','12 Nov','9'],['Hira A.','Customer','Wah Cantt','2 Dec','3'],['Rang Studio','Provider','Islamabad','18 Nov','14'],['Mahnoor S.','Customer','Islamabad','9 Sep','5']]],
+      listings: [[['Active','742','+38'],['Drafts','64',''],['Flagged','4','2 resolved'],['Removed','12','']],'Listings by category',[['Lehenga',212],['Gharara / Sharara',176],['Shalwar kameez',158],['Maxi',121],['Saree',75]],['Listing','Provider','Category','Status','Rentals'],[['Mehndi Gharara Set','Noor Boutique','Gharara','Booked','18'],['Valima Pearl Maxi','Zari House','Maxi','Active','11'],['Tilla Gharara','Zari House','Gharara','Active','15'],['Blush Saree','Noor Boutique','Saree','Active','7']]],
+      bookings: [[['Bookings','95','+21% vs Oct'],['Completed','52','55%'],['Rejected / cancelled','14','15%'],['Disputes','3','3%']],'Bookings by occasion',[['Mehndi',31],['Baraat',24],['Valima',18],['Eid',14],['Party',8]],['Booking','Outfit','Status','Dates','Rent (PKR)'],[['SL-B-1093','Mehndi Gharara Set','Confirmed','12–15 Dec','5,500'],['SL-B-1071','Velvet Shawl Suit','Active','6–9 Dec','4,000'],['SL-B-1052','Blush Saree','Disputed','28 Nov–1 Dec','5,000'],['SL-B-1040','Silk Shalwar Suit','Completed','20–23 Nov','2,800']]],
+      activity: [[['Logins','3,912',''],['Listings created','102',''],['Requests sent','131',''],['Admin actions','27','']],'Activity by type',[['Searches',2410],['Outfit views',1960],['AI style match',412],['Try-on previews',188],['Undertone checks',140]],['Time','User','Action','Target','IP'],[['30 Nov 10:42','Noor Boutique','Accepted request','SL-B-1093','·'],['30 Nov 10:05','Customer','Reported listing','SL-L-2210','·'],['30 Nov 09:12','Sara T. (admin)','Changed role','Hira A.','·'],['29 Nov 18:20','Zari House','Removed listing','SL-L-2190','·']]]
+    }[tab];
+    const max = Math.max(...P[2].map(b => b[1]));
+    return {
+      s, ready: !s.generating && !s.nodata, tabs: T.map(([k,l]) => ({ label: l, cls: k === tab ? 'on' : '' })),
+      stats: P[0].map(x => ({ l: x[0], v: x[1], m: x[2] })), chartT: P[1],
+      bars: P[2].map((b,i) => ({ l: b[0], v: b[1].toLocaleString('en'), w: Math.round(b[1] / max * 100) + '%', c: i === 0 ? 'var(--red)' : 'var(--pr)' })),
+      head: P[3], rows: P[4].map(r => ({ a: r[0], b: r[1], c: r[2], d: r[3], e: r[4] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

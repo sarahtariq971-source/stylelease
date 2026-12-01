@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style match</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.rk{display:grid;grid-template-columns:56px 120px minmax(0,1fr) 180px;gap:20px;align-items:center;padding:16px;background:var(--sf);border:1px solid var(--bd)}@container (max-width:760px){.rk{grid-template-columns:40px 80px minmax(0,1fr)}.rk .sc{grid-column:1/-1}}</style>
+</helmet>
+<div class="scr" style="min-height:1900px">
+  <dc-import name="Nav" role="customer" active="ai" ann="{{ false }}" hint-size="100%,96px"></dc-import>
+  <section style="background:var(--alt);position:relative"><div class="jaali" style="opacity:.25"></div>
+    <div class="wrap sec-s" style="position:relative"><span class="kick">AI Studio · Style match</span><h1 class="h1" style="margin-top:8px">Tell us about the event. We'll rank the outfits.</h1>
+      <nav class="seglk" style="margin-top:16px" aria-label="AI Studio"><a href="StyleMatch.dc.html" class="on" aria-current="page">Style match</a><a href="Undertone.dc.html" class="x">Undertone</a><a href="TryOn.dc.html" class="x">Virtual try-on</a></nav></div>
+  </section>
+  <div class="wrap sec-s" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;align-items:start">
+    <form class="card col" style="gap:16px;max-width:440px" onsubmit="return false">
+      <b class="caps">Your requirements</b>
+      <label class="fld">Occasion<div class="row" style="gap:6px"><span class="chip on">Mehndi</span><span class="chip">Baraat</span><span class="chip">Valima</span><span class="chip">Eid</span><span class="chip">Party</span></div></label>
+      <div class="g2" style="gap:14px"><label class="fld">Size<select class="in"><option>M</option></select></label><label class="fld">Height (cm)<input class="in" value="163"></label></div>
+      <label class="fld">Preferred colours<div class="row" style="gap:6px"><span class="sw" style="width:32px;height:32px;background:#e0b23a;outline:2px solid var(--ink);outline-offset:2px"></span><span class="sw" style="width:32px;height:32px;background:#2f6b4a;outline:2px solid var(--ink);outline-offset:2px"></span><span class="sw" style="width:32px;height:32px;background:#a8352b"></span><span class="sw" style="width:32px;height:32px;background:#e07b39"></span><span class="sw" style="width:32px;height:32px;background:#f3eadc"></span></div><span class="msg">Use my warm-undertone colours <a href="Undertone.dc.html">(from M6)</a></span></label>
+      <label class="fld">Style<div class="row" style="gap:6px"><span class="chip on">Traditional</span><span class="chip">Fusion</span><span class="chip">Minimal</span></div></label>
+      <label class="fld {{ budCls }}">Budget for 3 days<input class="in" value="{{ bud }}"><span class="msg">{{ budMsg }}</span></label>
+      <label class="fld">Location<input class="in" value="Lalarukh, Wah Cantt · within 5 km"></label>
+      <label class="chk"><input type="checkbox" checked>Suggest accessories too</label>
+      <a href="StyleMatch.dc.html" class="btn btn-p btn-w">Find my matches</a>
+    </form>
+    <section style="grid-column:span 2;min-width:0" class="col">
+      <sc-if value="{{ s.form }}" hint-placeholder-val="{{ true }}">
+        <div class="box empty" style="min-height:420px;align-content:center"><div class="ei"><svg class="ic ic24" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></div><h2 class="h3">Your ranked matches will appear here</h2><p class="mut" style="max-width:46ch">We compare your requirements with each available outfit's detected type, colour, style, size, price and distance, and give each a match score.</p></div>
+      </sc-if>
+      <sc-if value="{{ s.loading }}" hint-placeholder-val="{{ false }}">
+        <div class="box empty" style="min-height:420px;align-content:center"><div class="spin"></div><h2 class="h3">Matching 214 available outfits…</h2><div class="bar" style="width:280px"><i style="width:60%"></i></div><p class="sm mut">Usually under 10 seconds</p></div>
+      </sc-if>
+      <sc-if value="{{ s.results }}" hint-placeholder-val="{{ false }}">
+        <div class="row sp"><div><h2 class="h3">12 matches, best first</h2><p class="sm mut">Mehndi · size M · up to PKR 8,000 · warm colours · 5 km</p></div><a href="StyleMatch.dc.html" class="btn btn-l">Edit requirements</a></div>
+        <sc-for list="{{ ranks }}" as="r" hint-placeholder-count="5">
+          <a href="Product.dc.html" class="rk" style="text-decoration:none;color:var(--ink)">
+            <div style="font:600 32px var(--fd);color:var(--goldi)">{{ r.i }}</div>
+            <div class="ph" style="padding:0;outline-offset:-6px"></div>
+            <div><b>{{ r.name }}</b><div class="xs mut">{{ r.meta }}</div><div class="row" style="gap:6px;margin-top:8px"><sc-for list="{{ r.why }}" as="w" hint-placeholder-count="3"><span class="bdg b-ok">{{ w }}</span></sc-for><sc-if value="{{ r.miss }}" hint-placeholder-val="{{ false }}"><span class="bdg b-wa">{{ r.miss }}</span></sc-if></div></div>
+            <div class="sc col" style="gap:6px"><div class="row sp"><b style="color:{{ r.c }}">{{ r.score }}% match</b><span class="price" style="font-size:15px">PKR {{ r.price }}</span></div><div class="bar"><i style="width:{{ r.score }}%;background:{{ r.c }}"></i></div></div>
+          </a>
+        </sc-for>
+        <div class="box" style="margin-top:8px"><div class="row sp"><b>Accessories that go with #1</b><span class="xs mut">FR-036 · suggestions only</span></div><div class="g4" style="margin-top:12px;gap:12px"><div class="ph sq">Gold jhumkay</div><div class="ph sq">Gota potli bag</div><div class="ph sq">Kolhapuri khussa</div><div class="ph sq">Floral gajra</div></div></div>
+      </sc-if>
+      <sc-if value="{{ s.none }}" hint-placeholder-val="{{ false }}">
+        <div class="box empty" style="min-height:420px;align-content:center"><div class="ei"><svg class="ic ic24" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h2 class="h3">No matching recommendations</h2><p class="mut" style="max-width:48ch">No available outfit fits size M under PKR 2,000 for Mehndi within 5 km. A higher budget or wider area usually helps.</p><div class="row" style="justify-content:center"><a href="StyleMatch.dc.html" class="btn btn-s btn-sm">Budget PKR 5,000</a><a href="StyleMatch.dc.html" class="btn btn-s btn-sm">Search 10 km</a></div></div>
+      </sc-if>
+      <sc-if value="{{ s.error }}" hint-placeholder-val="{{ false }}">
+        <div class="box empty" style="min-height:420px;align-content:center"><div class="ei" style="background:var(--ers);color:var(--er)">!</div><h2 class="h3">The matching service is not responding</h2><p class="mut">Your requirements are saved. You can still browse with filters.</p><div class="row" style="justify-content:center"><a href="StyleMatch.dc.html" class="btn btn-p">Try again</a><a href="Browse.dc.html" class="btn btn-l">Browse instead</a></div></div>
+      </sc-if>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["form","loading","results","none","error"],"default":"results"},"$preview":{"width":1280,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'results';
+    const s = {}; ['form','loading','results','none','error'].forEach(k => s[k] = st === k);
+    const R = [['Mehndi Gharara Set','Noor Boutique · 1.2 km · size M','5,500',94,['Occasion','Size','Colour','Budget'],''],['Yellow Organza Sharara','Hira A. · 0.9 km · size M','6,500',88,['Occasion','Colour','Budget'],'Style: fusion'],['Gota Choli Set','Noor Boutique · 2.3 km · size M','4,500',83,['Occasion','Size','Budget'],'Colour: pink'],['Mirror-work Lehenga','Zari House · 2.8 km · size M','8,000',71,['Occasion','Size'],'At top of budget'],['Phulkari Dupatta Suit','Mehwish R. · 4.1 km · size L','3,500',64,['Occasion','Budget'],'Size L']];
+    const ranks = R.map((r,i) => ({ i: '#' + (i+1), name: r[0], meta: r[1], price: r[2], score: r[3], why: r[4], miss: r[5], c: r[3] >= 80 ? '#2f6b4a' : '#8a6a3a' }));
+    return { s, ranks, bud: s.none ? 'PKR 2,000' : 'PKR 8,000', budCls: '', budMsg: 'Rent for 3 days, deposit not included' };
+  }
+}
+</script>
+</body>
+</html>

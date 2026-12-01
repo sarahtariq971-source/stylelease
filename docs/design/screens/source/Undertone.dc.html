@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skin undertone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sl.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.drop{border:1.5px dashed var(--bds);background:var(--sf);display:grid;place-items:center;text-align:center;min-height:380px;padding:24px}.pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.pal div{aspect-ratio:1;display:flex;align-items:flex-end;padding:6px;font-size:11px}</style>
+</helmet>
+<div class="scr" style="min-height:1700px">
+  <dc-import name="Nav" role="customer" active="ai" ann="{{ false }}" hint-size="100%,96px"></dc-import>
+  <section style="background:var(--alt);position:relative"><div class="jaali" style="opacity:.25"></div>
+    <div class="wrap sec-s" style="position:relative"><span class="kick">AI Studio · Skin undertone</span><h1 class="h1" style="margin-top:8px">Find the colours that suit your skin</h1>
+      <nav class="seglk" style="margin-top:16px" aria-label="AI Studio"><a href="StyleMatch.dc.html" class="x">Style match</a><a href="Undertone.dc.html" class="on" aria-current="page">Undertone</a><a href="TryOn.dc.html" class="x">Virtual try-on</a></nav></div>
+  </section>
+  <div class="wrap sec-s" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;align-items:start">
+    <div class="col">
+      <sc-if value="{{ s.intro }}" hint-placeholder-val="{{ true }}">
+        <div class="drop"><div class="col" style="align-items:center"><svg class="ic" viewBox="0 0 24 24" style="width:40px;height:40px;color:var(--goldi)"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg><b>Upload a clear selfie</b><p class="sm mut">JPG or PNG, up to 8 MB</p><div class="row" style="justify-content:center"><a href="Undertone.dc.html" class="btn btn-p btn-sm">Choose photo</a><a href="Undertone.dc.html" class="btn btn-s btn-sm">Use camera</a></div></div></div>
+      </sc-if>
+      <sc-if value="{{ showPhoto }}" hint-placeholder-val="{{ false }}">
+        <div class="ph w" style="max-width:420px">{{ photoTxt }}</div>
+      </sc-if>
+      <sc-if value="{{ s.uploaded }}" hint-placeholder-val="{{ false }}">
+        <label class="chk sm"><input type="checkbox" checked>I agree that this photo is processed only to detect my undertone and is not shown to anyone.</label>
+        <div class="row"><a href="Undertone.dc.html" class="btn btn-p">Detect my undertone</a><a href="Undertone.dc.html" class="btn btn-l">Choose another photo</a></div>
+      </sc-if>
+      <sc-if value="{{ s.analyzing }}" hint-placeholder-val="{{ false }}">
+        <div class="box col" style="gap:10px"><div class="row"><div class="spin" style="width:24px;height:24px;border-width:2px"></div><b>Analysing skin tone…</b></div><div class="bar"><i style="width:70%"></i></div><p class="xs mut">Finding face · reading skin areas · classifying. Usually under 10 seconds.</p></div>
+      </sc-if>
+      <sc-if value="{{ s.unsuitable }}" hint-placeholder-val="{{ false }}">
+        <div class="alert a-er"><b>!</b><span><b>We couldn't read this photo.</b> The face is too dark and partly covered. Please upload another one.</span></div>
+        <a href="Undertone.dc.html" class="btn btn-p" style="align-self:flex-start">Upload another photo</a>
+      </sc-if>
+      <sc-if value="{{ s.error }}" hint-placeholder-val="{{ false }}">
+        <div class="alert a-er"><b>!</b><span>The analysis service failed. Your photo was not stored. Try again in a minute.</span></div>
+        <a href="Undertone.dc.html" class="btn btn-p" style="align-self:flex-start">Try again</a>
+      </sc-if>
+      <div class="box sm"><b>For the best result</b><ul class="mut" style="margin:8px 0 0;padding-left:18px"><li>Daylight, facing a window</li><li>No filters, heavy makeup or tinted glasses</li><li>Face and neck clearly visible</li></ul></div>
+    </div>
+    <div class="col" style="grid-column:span 2;min-width:0">
+      <sc-if value="{{ hasResult }}" hint-placeholder-val="{{ false }}">
+        <div class="card col" style="gap:16px;padding:28px">
+          <div class="row sp"><div><span class="kick">Your undertone</span><h2 class="h-hero" style="font-size:56px;margin-top:6px">{{ tone }}</h2></div><span class="bdg b-go">Saved to your profile</span></div>
+          <p class="mut">{{ toneTxt }}</p>
+          <div><b class="sm">Colours that suit you</b><div class="pal" style="margin-top:10px"><sc-for list="{{ good }}" as="c" hint-placeholder-count="6"><div style="background:{{ c.h }};color:{{ c.t }}">{{ c.n }}</div></sc-for></div></div>
+          <div><b class="sm">Wear carefully</b><div class="pal" style="margin-top:10px;opacity:.85"><sc-for list="{{ avoid }}" as="c" hint-placeholder-count="3"><div style="background:{{ c.h }};color:{{ c.t }}">{{ c.n }}</div></sc-for></div></div>
+          <p class="xs mut">A guide, not a rule. Lighting in your photo can affect the result.</p>
+          <div class="row"><a href="Browse.dc.html" class="btn btn-p">Show outfits in my colours</a><a href="StyleMatch.dc.html" class="btn btn-s">Use in Style match</a><a href="Undertone.dc.html" class="btn btn-l">Try another photo</a></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noResult }}" hint-placeholder-val="{{ true }}">
+        <div class="box col" style="gap:14px"><b>What you'll get</b><div class="g3" style="gap:12px"><div class="box ctr"><b>Warm</b><div class="row" style="justify-content:center;gap:4px;margin-top:8px"><span class="sw" style="width:24px;height:24px;background:#c9a873"></span><span class="sw" style="width:24px;height:24px;background:#a8352b"></span><span class="sw" style="width:24px;height:24px;background:#4f6b3a"></span></div></div><div class="box ctr"><b>Cool</b><div class="row" style="justify-content:center;gap:4px;margin-top:8px"><span class="sw" style="width:24px;height:24px;background:#1f3a5f"></span><span class="sw" style="width:24px;height:24px;background:#7a2e4a"></span><span class="sw" style="width:24px;height:24px;background:#c0c6cf"></span></div></div><div class="box ctr"><b>Neutral</b><div class="row" style="justify-content:center;gap:4px;margin-top:8px"><span class="sw" style="width:24px;height:24px;background:#2f6b6b"></span><span class="sw" style="width:24px;height:24px;background:#d8b4a0"></span><span class="sw" style="width:24px;height:24px;background:#f3eadc"></span></div></div></div><p class="sm mut">Your result is saved to your profile and used to rank outfits in Style match.</p></div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["intro","uploaded","analyzing","warm","cool","neutral","unsuitable","error"],"default":"warm"},"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'warm';
+    const s = {}; ['intro','uploaded','analyzing','warm','cool','neutral','unsuitable','error'].forEach(k => s[k] = st === k);
+    const res = s.warm || s.cool || s.neutral;
+    const P = {
+      warm: [['Warm','Golden or peachy tones show in your skin. Earthy, rich and golden shades bring out your glow.'],[['#a8352b','Rust','#fff'],['#c9a873','Gold','#3a2a1a'],['#e0b23a','Mustard','#3a2a1a'],['#4f6b3a','Olive','#fff'],['#e07b39','Saffron','#fff'],['#7a4a2a','Copper','#fff']],[['#1f3a5f','Navy','#fff'],['#c0c6cf','Silver','#3a2a1a'],['#e8a0c0','Icy pink','#3a2a1a']]],
+      cool: [['Cool','Pink or bluish tones show in your skin. Jewel tones and blue-based shades look best.'],[['#1f3a5f','Navy','#fff'],['#7a2e4a','Plum','#fff'],['#0f6b5a','Emerald','#fff'],['#c0c6cf','Silver','#3a2a1a'],['#a83a6a','Fuchsia','#fff'],['#f2f2f2','Pure white','#3a2a1a']],[['#e07b39','Orange','#fff'],['#c9a873','Gold','#3a2a1a'],['#e0b23a','Mustard','#3a2a1a']]],
+      neutral: [['Neutral','A balance of warm and cool. Most colours work; muted and mid-tones look most natural.'],[['#2f6b6b','Teal','#fff'],['#d8b4a0','Dusty rose','#3a2a1a'],['#f3eadc','Ivory','#3a2a1a'],['#6b5a7a','Mauve','#fff'],['#4f6b3a','Sage','#fff'],['#8a6a55','Mocha','#fff']],[['#ff3b30','Neon red','#fff'],['#ffd60a','Neon yellow','#3a2a1a'],['#000000','Jet black','#fff']]]
+    };
+    const k = s.cool ? 'cool' : s.neutral ? 'neutral' : 'warm';
+    const toC = a => a.map(c => ({ h: c[0], n: c[1], t: c[2] }));
+    return {
+      s, hasResult: res, noResult: !res, showPhoto: !s.intro,
+      photoTxt: s.unsuitable ? 'Your photo · too dark, face partly hidden' : 'Your selfie (private)',
+      tone: P[k][0][0], toneTxt: P[k][0][1], good: toC(P[k][1]), avoid: toC(P[k][2])
+    };
+  }
+}
+</script>
+</body>
+</html>
