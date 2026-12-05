@@ -63,7 +63,7 @@ frontend/
 - Styling (assumption A3): build screens with the classes from `stylelease.css` so they match the boards; use Tailwind utilities only for small layout glue; colours, fonts and spacing come from tokens, never hard-coded values. No other CSS framework, CSS-in-JS or UI component library.
 - Icons: `lucide-react`, outline, stroke width 1.5, 20 px in navigation and 24 px in feature rows, colour `primary` (design guidelines). A liked heart is filled `pop-red`.
 
-### Backend (FastAPI, Python 3.12)
+### Backend (FastAPI, Python 3.13)
 
 ```
 backend/
@@ -119,7 +119,7 @@ Claude Code checks everything itself after each task. The user does not test in 
 - **No test files go in the project folder:** no `tests/` or `e2e/` folders, `*.test.ts(x)` or `test_*.py` files, fixtures, test scripts in `package.json`, or test runner setup (including test dependencies). Nothing related to testing is ever committed.
 - Install Playwright, write temporary scripts and save screenshots in a temporary folder outside the repository. Delete the scripts after checking, and the screenshots after reporting.
 - When images are needed (listing photos, condition photos, review photos), generate them in that temporary folder (valid JPG and PNG, too large, corrupt, wrong type with a renamed extension). Delete them after checking and never commit them.
-- Supabase is shared by both team members. Use clearly named temporary records (for example emails ending in `@check.stylelease.test`), and afterwards delete only the records and files you created.
+- Each team member has their own local MySQL database (XAMPP). Still use clearly named temporary records (for example emails ending in `@check.stylelease.example`; the email check refuses the reserved `.test` domain), and afterwards delete only the records and files you created.
 - Use the payment gateway's sandbox only. Do not send real email during checks; use a temporary stand-in outside the repository and say what was not checked with the real service.
 - Report honestly: what was checked, what passed and what failed, with screenshots where useful.
 

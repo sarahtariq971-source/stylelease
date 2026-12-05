@@ -1,0 +1,63 @@
+/* Global styles: Tailwind, the design tokens and the boards' screen classes (assumption A3,
+   docs/design/implementation.md). tokens.css and stylelease.css are unedited copies from docs/design. */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./stylelease.css";
+
+/* Point both variable sets at the fonts loaded by next/font in app/layout.tsx. */
+:root {
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jost), "Helvetica Neue", Arial, sans-serif;
+  --fd: var(--font-display);
+  --fs: var(--font-sans);
+}
+
+/* Tokens in the Tailwind theme, so the few utilities used for layout glue stay on the system. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-pop-red-ink: var(--pop-red-ink);
+  --color-error: var(--error);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --radius: var(--radius-none);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Tailwind's base styles remove link underlines; the boards rely on the browser default for plain links. */
+.scr a:not([class]) {
+  text-decoration: underline;
+}
+
+/* Selects keep the same 46 px height as text inputs (.in), as on the boards. */
+select.in {
+  height: 46px;
+  padding-block: 0;
+}
+
+/* A field next to one with a help line must not stretch: label and input stay at the top. */
+.fld {
+  align-content: start;
+}

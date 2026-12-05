@@ -6,12 +6,28 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### Decisions for Module 1, 4 Dec 2026
+Decided by Khadija Rafique on 4 Dec 2026. These replace any earlier decision they conflict with.
+
+- **ACTIVE DATABASE DECISION: MySQL only, database `stylelease_fyp`.** This is the only active database decision in this file. Each team member runs a local XAMPP MySQL server on their own laptop (XAMPP ships MariaDB 10.4, which is MySQL-compatible); Sara configures her own local database separately, and data is not shared between the laptops. MySQL is used only as the database: login, passwords and roles are done in FastAPI (JWT and bcrypt), so the code matches the SRDS diagrams (`User.login()`, `register()`, role-based access). Tables are created only through Alembic migrations. Supabase and PostgreSQL are not used anywhere. The older database named `stylelease` on Khadija's laptop belongs to earlier work and must never be accessed, queried, inspected, changed or deleted. This supersedes the 1 Dec Supabase decision and the original A4 (both kept below as history).
+- **Assumptions A1, A2 and A3 confirmed.** A4 is replaced by the active database decision above.
+- **D20 ownership:** keep the proposal split (the plan's suggested owners). Module ownership does not change.
+- **D3 email (option A, with codes):** Gmail SMTP, configured only through `backend/.env`. Email verification uses a **six-digit code** (OTP) instead of the designed link: screen #24 is adapted to a six-digit input with countdown, resend and error messages, and success uses the #38 card style. Codes are stored hashed in a new `email_otp` table with expiry, attempt and resend limits. Accounts start as `PENDING_VERIFICATION` and become `ACTIVE` after verification. Real test emails only go to a recipient address the user has given and approved.
+- **Password reset:** the email link as designed (#33 to #38), single-use, valid for 30 minutes, stored hashed in the same `email_otp` table.
+- **D4 login extras:** build "Keep me logged in" and a 15-minute lock after five failed login attempts (#5). Device management and delete account are left out for now.
+- **D2 images (profile photo for now):** local backend storage in `backend/uploads/` (not in git), with type and size checks, served only through the API.
+- **D6 and D8 profile fields:** `User` gets `city`, `profile_photo`, `provider_type`, `boutique_name`, `about`, `pickup_address`, `handover_options`, `latitude`, `longitude`; `phone` becomes unique.
+- **D7 preferences:** stored as JSON inside `BodyMeasurement.preferredStyle`. The shoulder measurement (#52, #62) is left out.
+- **Python version:** 3.13 for the backend (decided by Khadija, 4 Dec 2026; Sara needs Python 3.13 on her laptop as well). Only the version changes; the stack stays FastAPI, SQLAlchemy 2, Alembic, Pydantic v2.
+- **Landing after login (temporary):** customers and providers go to their Profile page until the customer home (F9) and provider dashboard (F17) exist. Features that are not built yet are hidden.
+
 ### Team decisions, 1 Dec 2026
 Decided by the team (Sara Tariq and Khadija Rafique) on 1 Dec 2026. These replace any earlier decision they conflict with.
 
 - **Phase 1 scope (7th semester):** Modules 1, 2, 7, 8 and 9 of the proposal. That is: User Registration and Profile Management (FR-001 to FR-010), Clothing Listing and Management (FR-011 to FR-018), Rental Booking and Handover Management (FR-041 to FR-051), Reviews and Notifications (FR-052 to FR-058), and Admin Management and Reports (FR-059 to FR-065). Use cases UC-01, UC-02, UC-07, UC-08 and UC-09.
 - **Not in Phase 1:** Modules 3 (except what A2 below allows), 4, 5, 6 and 10: search filters and the nearby map, AI clothing attribute detection, style match, skin undertone, virtual try-on (FR-019 to FR-023, FR-025 to FR-040, FR-066 to FR-070; UC-03, UC-04, UC-05, UC-06, UC-10).
-- **Stack:** Next.js (React, App Router) with TypeScript and Tailwind CSS for the frontend, exactly as SRDS sections 2.5 and 3.3.3 and the deployment diagram (figure 5.2) say. Python with FastAPI for the backend. **Supabase** (hosted PostgreSQL) for the database. The SRDS says "MySQL or PostgreSQL", so Supabase needs no SRDS change. This replaces the earlier "MySQL only" decision.
+- **Stack:** Next.js (React, App Router) with TypeScript and Tailwind CSS for the frontend, exactly as SRDS sections 2.5 and 3.3.3 and the deployment diagram (figure 5.2) say. Python with FastAPI for the backend.
+- ~~**Database: Supabase** (hosted PostgreSQL). The SRDS says "MySQL or PostgreSQL", so Supabase needs no SRDS change. This replaces the earlier "MySQL only" decision.~~ **SUPERSEDED on 4 Dec 2026 (history only). Active: "ACTIVE DATABASE DECISION" above.**
 - **No Docker,** containers or Compose files anywhere in the project.
 - **Roles:** one role per account, using the SRDS names: Customer, Clothing Provider, Administrator. Users pick Customer or Clothing Provider at registration (FR-002). Administrator accounts are never created through sign-up; the setup creates the first one from `.env`.
 - **Payments:** sandbox (test) mode only. Rent and the refundable security deposit are paid together online; the platform holds the deposit until the return is checked ("deposit settled" in figure 5.6). Which gateway: D1.
@@ -19,30 +35,29 @@ Decided by the team (Sara Tariq and Khadija Rafique) on 1 Dec 2026. These replac
 - **Location:** OpenStreetMap (Leaflet map, Nominatim geocoding). In Phase 1 location is only entered and saved (FR-007); nearby search is 8th semester.
 - **Accessory recommendations (FR-036):** recommended to drop from the SRDS. Not in Phase 1 either way.
 
-### Assumptions made by Claude, 1 Dec 2026 (confirm at the first `/start`)
-The user did not answer these questions when the kit was made, so Claude chose the recommended option. Claude Code must read them to the user at the first session and ask for a yes or a change, then move them up to "Team decisions" with the date. Until confirmed they are followed as written.
+### Assumptions made by Claude, 1 Dec 2026 (confirmed by Khadija Rafique, 4 Dec 2026)
 
 - **A1 Testing:** Claude Code verifies everything itself and no test files are kept in the project (the same rule as the MCDSS starter kit this kit is modelled on). Details: `docs/CONVENTIONS.md` section 3. The user is never given test steps.
 - **A2 Browsing in Phase 1:** customers need a way to reach an outfit, and search is Module 3. Phase 1 therefore builds a simple browse page (all active outfits, newest first, with paging and a text search on the outfit name) and the outfit detail page, from the designed boards. The filter panel, sorting by distance, the map, match scores and every AI element stay out until the 8th semester. Exact parts: F9 in `docs/PHASE-1-PLAN.md`.
 - **A3 Styling:** Tailwind CSS is set up as the SRDS says. The design tokens are put into the Tailwind theme, and the designed screen classes (`docs/design/stylelease-screens.css`, the same file the boards use) are copied once into the frontend as a global stylesheet. Screens are built with those classes so they match the boards exactly; Tailwind utilities are used only for small layout glue. No other UI or component library.
-- **A4 Supabase use:** Supabase is used only as the hosted PostgreSQL database (and possibly for file storage, D2). Login, passwords and roles are done in FastAPI (JWT and bcrypt), not with Supabase Auth, so the code matches the SRDS diagrams (`User.login()`, `register()`, role-based access).
+- ~~**A4 Supabase use:** Supabase is used only as the hosted PostgreSQL database (and possibly for file storage, D2). Login, passwords and roles are done in FastAPI (JWT and bcrypt), not with Supabase Auth, so the code matches the SRDS diagrams (`User.login()`, `register()`, role-based access).~~ **SUPERSEDED on 4 Dec 2026 (history only). Active: "ACTIVE DATABASE DECISION" above.**
 
 ### How Claude Code plans to apply these decisions
 These details follow from the decisions above. The user has not confirmed them separately; say so when they first matter.
 
-- **Tables follow the ERD (figure 5.4)** in snake_case. `User` becomes the table `app_user`, because `user` is a reserved word in PostgreSQL. The ERD's `Password` attribute is stored as `password_hash` (FR-010).
+- **Tables follow the ERD (figure 5.4)** in snake_case. `User` becomes the table `app_user`, because `user` is a keyword in MySQL. The ERD's `Password` attribute is stored as `password_hash` (FR-010).
 - **Derived attributes are not stored:** `ClothingListing./avgRating` (average of the listing's review ratings) and `Booking./totalAmount` (rent plus deposit, plus any agreed extras) are calculated when read, because the class diagram marks them derived with `/`.
 - **Weak entities** use composite keys as drawn: `body_measurement (user_id, measurement_no)`, `listing_image (listing_id, image_no)`, `clothing_attribute (listing_id, attribute_no)`, `availability (listing_id, slot_no)`, `condition_photo (booking_id, photo_no)`, `skin_analysis (user_id, analysis_no)`.
 - **Status values** are stored in UPPER_SNAKE_CASE and come only from figure 5.6:
   - booking: `PENDING_APPROVAL`, `ACCEPTED`, `PAYMENT_PENDING`, `CONFIRMED`, `RENTAL_ACTIVE`, `RETURNED`, `DAMAGE_REPORTED`, `DISPUTE_UNDER_REVIEW`, `DISPUTE_RESOLVED`, `COMPLETED`, `REVIEW_SUBMITTED`, `REJECTED`, `CANCELLED`. "Rental Requested" in figure 5.6 is the moment the request is checked; if the outfit is unavailable nothing is saved and the customer sees "Item unavailable" (figure 5.5.8, UC-07 alternative flow). Figure 5.6 draws this as Rental Requested → Rejected; confirm with the user at F10 that not saving the refused request is acceptable.
   - listing (needs a column, D5): `DRAFT`, `ACTIVE`, `BOOKED`, `FLAGGED`, `REMOVED`.
-  - account: `ACTIVE`, `SUSPENDED` (plus anything D3 adds).
+  - account: `PENDING_VERIFICATION`, `ACTIVE`, `SUSPENDED`.
   - role: `CUSTOMER`, `CLOTHING_PROVIDER`, `ADMINISTRATOR`.
   - handover option: `PICKUP`, `DELIVERY`. Condition photo type: `BEFORE`, `AFTER`.
 - **Display codes** in the designs (`SL-L-2287` for a listing, `SL-B-1093` for a booking, `D-031` for a dispute) are formatted from the numeric IDs, not stored (D21 asks to confirm).
 - **Deletes:** a provider "removing" a listing sets its status to `REMOVED` (figure 5.6 has a Removed state, and #452 says past bookings and reviews are kept). Nothing that has bookings is hard-deleted.
 - **Auth:** short-lived access token plus a refresh token in an httpOnly cookie, both issued by FastAPI. Session expires after 30 minutes without activity, with the warning toast #384 two minutes before (designs #7, #384, #432). The backend checks role, ownership and account status on every protected route.
-- **Setup:** Python 3.12, SQLAlchemy 2 and Alembic against Supabase (session pooler connection string), Pydantic v2, PyJWT, bcrypt. Node.js 20 or later, Next.js App Router, TypeScript, Tailwind CSS, `lucide-react` icons, fonts Playfair Display and Jost through `next/font/google`.
+- **Setup:** Python 3.13, SQLAlchemy 2 and Alembic against local MySQL (PyMySQL driver), Pydantic v2, PyJWT, bcrypt. Node.js 20 or later, Next.js App Router, TypeScript, Tailwind CSS, `lucide-react` icons, fonts Playfair Display and Jost through `next/font/google`.
 
 ## Open decisions (ask before building anything that depends on them)
 
@@ -51,13 +66,7 @@ These details follow from the decisions above. The user has not confirmed them s
 | ID | Question | Options | Recommendation | SRDS impact | Needed by |
 | --- | --- | --- | --- | --- | --- |
 | D1 | Which sandbox payment gateway? The designs show card (#187) and mobile wallet (#188). | Safepay sandbox (Pakistani, card), JazzCash or Easypaisa sandbox (wallet), Stripe test mode (card only, account must be in a supported country) | Safepay sandbox behind one small adapter in `backend/app/payments/`, so it can be swapped. Keys in the server `.env` only. If wallet sandbox access is not available, show the mobile wallet option as disabled with "Coming soon", after asking. | None (FR-045 and the deployment diagram already name a payment gateway) | F11 |
-| D2 | Where are uploaded images stored (listing photos, condition photos, review photos, profile photo)? | Supabase Storage private bucket with signed URLs; the FastAPI server's disk | Supabase Storage: both team members see the same files, and figure 5.2 draws Image Storage next to the database. The API checks permission before giving a signed URL. | None | F6 (first upload) |
-| D3 | Email for account messages: verify email (#24) and forgot/reset password (#33 to #38). The SRDS lists email under communications interfaces (3.3.4) but no FR needs it; FR-009 only requires changing the password while logged in. | A: Gmail SMTP with an app password, stateless signed links (no new table), verification shown through `account_status`. B: no email in Phase 1: leave out #24 and #33 to #38, keep change password (#39, #40). | A, so the designed flows work. A new account value `PENDING_VERIFICATION` would be added to `accountStatus`. | A: one new value of `accountStatus` (text only). B: none | F2, F4 |
-| D4 | Login extras shown in the designs: lock after failed attempts (#5), "Keep me logged in" (#1), logged-in devices with "Log out others" (#63), delete account (#63, #435). | Build each as designed (needs storage the ERD does not have: failed-attempt count and lock time, refresh-token sessions), or leave it out of Phase 1 | Ask per item. Recommended: build "Keep me logged in" (longer refresh token, no storage); keep the lock as a time-limited in-memory counter on the server (no storage); leave out device list and delete account until the 8th semester. | Depends on the item | F3, F5 |
 | D5 | Listing fields the designs need but the ERD's `ClothingListing` lacks: outfit name, description, fabric, pieces included (#282); prices for 3, 5 and 7 days (the ERD has one `rentalPrice`) and delivery fee (#283); handover options per listing; rental rules (minimum days, gap between rentals, how far ahead, #299); and a listing status for the Draft, Active, Booked, Flagged and Removed states of figure 5.6. | A: add the smallest set of attributes to `ClothingListing`. B: keep only ERD fields and change the screens. | A for name, description, status and handover options (FR-024 already says customers see "descriptions", and figure 5.6 needs a status). Ask separately about 5- and 7-day prices, delivery fee, fabric, pieces and rental rules. | A: new `ClothingListing` attributes | F6 |
-| D6 | Provider and profile fields beyond the ERD's `User`: provider type (individual or boutique), boutique name, about, pickup address, handover options (#19, #64); city (#18); profile photo (#59). | Add to `User` (or a small provider profile), or leave out | Ask per field. Boutique name and provider type are shown on many screens, so they are the strongest case. | New attributes if added | F2, F5 |
-| D7 | Preferences and measurements beyond the ERD: `BodyMeasurement` has height, bust, waist, hips and `preferredStyle`; the designs also ask for occasions, outfit types, colours, budget range and usual size (#51) and shoulder (#52). | Store the extra preferences inside `preferredStyle` as structured text (JSON), or add attributes, or trim the screens | Store the preferences as JSON inside `preferredStyle` (no SRDS change); ask about shoulder and usual size. | None for the JSON option | F5 |
-| D8 | How is location stored? The ERD has one `location` text attribute; the designs use an OpenStreetMap pin and a search radius (#49, #60). Nearby search (8th semester) needs coordinates. | A: store the typed area as text now; add coordinates in the 8th semester. B: store text plus latitude and longitude now (new attributes). | Ask. B saves rework later but changes the ERD. | B: new attributes | F5 |
 | D9 | Timestamps the designs rely on but the ERD lacks: when a user registered ("New customer registered", #319), when a listing was created, when a booking was requested (24-hour reply limit, #307), when it was accepted (12-hour payment window, #191, #450), when it was returned (24-hour return check, #310). | Add a created time to each table that needs it, or derive from other records, or drop the time rules | Try deriving first (for example, payment time from `Payment.paymentDate`). Ask for each one that cannot be derived. | New attributes if added | F2, F10, F11, F13 |
 | D10 | Booking request extras: customer note (#307), reject reason shared with the customer (#451), cancel reason (#443), the 24-hour auto-expiry of unanswered requests and the 12-hour payment window. | Store them (new attributes), or leave them out | Ask. The reject reason is the most useful to the customer. | New attributes if added | F10, F11, F12 |
 | D11 | Payment details the ERD's `Payment` lacks: a payment status (succeeded or failed) and the gateway's transaction reference; deposit status values. | Add `paymentStatus` and a transaction reference, or keep only a `Payment` row for a successful payment (failure leaves the booking in `PAYMENT_PENDING`) | Keep a `Payment` row only for success and keep failures out (no SRDS change), unless the gateway needs its reference stored to process refunds; ask at F11 once the gateway is chosen. Deposit status values: `HELD`, `REFUNDED`, `PARTLY_REFUNDED`. | None, or new attributes | F11, F14 |
@@ -69,7 +78,6 @@ These details follow from the decisions above. The user has not confirmed them s
 | D17 | Figure 5.5.8 (sequence for rental booking) goes straight from `requestBooking` to `processPayment` with no provider decision, but UC-07 (step 5), FR-044, figure 5.6 (Pending Approval → Accepted) and figure 5.7 (Provider Accepts?) all include the provider accepting or rejecting first. | A: build the provider decision (UC-07, figures 5.6 and 5.7), and the team adds the accept/reject step to figure 5.5.8. B: follow figure 5.5.8 as drawn. | A: three documents agree on it and the designs (#307, #450, #451) are built for it. | A: figure 5.5.8 needs the accept/reject step | F10 |
 | D18 | Admin suspend (#328, #457): the designs ask for a reason ("logged, sent to user") and hide the suspended provider's listings. | Store the reason (new attribute) or send it only as a notification; hide listings by query or by status | Send the reason as a `Notification` to the user (no new attribute); hide a suspended provider's listings in every customer query. | None | F19 |
 | D19 | Public site contact form (#81 to #83). No FR or ERD entity covers it. | Leave it out of Phase 1, or send the message by email (needs D3) | Leave it out; keep the help, FAQ, terms and privacy pages (static text). | None | F1 |
-| D20 | Who builds what? The proposal split gives Sara Modules 2, 7 and 9 and Khadija Modules 1 and 8 in Phase 1, which is uneven. | Proposal split (plan's suggested owners), or move some features to Khadija | The plan follows the proposal and gives Khadija the browse and outfit pages (Module 3 is hers). Confirm or rebalance at the first `/start`. | None | Planning |
 | D21 | Display codes `SL-L-`, `SL-B-`, `D-` (designs) | Format from numeric IDs, or store separate codes | Format from IDs. | None | F6, F10, F14 |
 
 ## SRDS changes (kept to the minimum)
@@ -77,7 +85,7 @@ These details follow from the decisions above. The user has not confirmed them s
 The team wants to change the SRDS as little as possible. Claude Code keeps this list current and never adds to it without the team's approval (see `CLAUDE.md` section 2). Editing the SRDS itself is the team's job.
 
 ### Already covered by the SRDS (no change needed)
-- **Supabase as the database:** sections 2.5 and 3.3.3 allow "MySQL or PostgreSQL".
+- **The database choice:** sections 2.5 and 3.3.3 allow "MySQL or PostgreSQL", so the active MySQL decision needs no SRDS change.
 - **Next.js, TypeScript, Tailwind CSS, FastAPI:** sections 2.5, 3.3.3 and figure 5.2.
 - **Admin accounts not created through sign-up:** FR-002 only offers Customer or Clothing Provider.
 - **Provider removes a listing but its bookings and reviews stay:** figure 5.6 (Removed state).
@@ -85,7 +93,14 @@ The team wants to change the SRDS as little as possible. Claude Code keeps this 
 
 ### Changes the SRDS does need (only if the matching decision chooses them)
 1. **Figure 5.5.8:** add the provider accept/reject step (D17, option A).
-2. **New attributes or entities** chosen in D3, D5, D6, D8, D9, D10, D11, D12, D13 and D14. Each is added to this list, with the exact attribute names, when the team decides it.
+2. **New attributes or entities** chosen in D5, D9, D10, D11, D12, D13 and D14. Each is added to this list, with the exact attribute names, when the team decides it.
+
+### SRDS changes approved (add to figures 5.3 and 5.4)
+Approved by Khadija Rafique, 4 Dec 2026, for Module 1:
+- **New entity `EmailOtp`** (table `email_otp`): `otpId` (PK), `userId` (FK to User; a User has 0..* EmailOtp), `purpose` (`VERIFY_EMAIL` or `RESET_PASSWORD`), `codeHash`, `expiresAt`, `attempts`, `sendCount`, `lastSentAt`, `usedAt`. Holds email verification codes and password reset links, hashed, with expiry and attempt limits.
+- **`User.accountStatus`:** new value `PENDING_VERIFICATION` (D3).
+- **`User.phone`:** unique.
+- **New `User` attributes:** `city`, `profilePhoto`, `providerType` (`INDIVIDUAL` or `BOUTIQUE`), `boutiqueName`, `about`, `pickupAddress`, `handoverOptions`, `latitude`, `longitude` (D6, D8).
 
 ### Known SRDS issues to fix (not caused by Phase 1)
 - **Section 3.3.1 User Interfaces** still has the template "TO DO" text.

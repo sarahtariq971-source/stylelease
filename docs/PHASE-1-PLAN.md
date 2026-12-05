@@ -36,7 +36,8 @@ Use the ERD (figure 5.4) with snake_case names. Apart from the ERD's entities, t
 
 | Table | Columns (ERD attributes) | Relationships and notes |
 | --- | --- | --- |
-| `app_user` | user_id, name, email (unique), password_hash, role, phone, location, account_status | ERD `User`. `user` is reserved in PostgreSQL. Role and status values: `docs/DECISIONS.md`. Extra fields only through D6 and D8. |
+| `app_user` | user_id, name, email (unique), password_hash, role, phone (unique), location, account_status, plus city, profile_photo, provider_type, boutique_name, about, pickup_address, handover_options, latitude, longitude (approved 4 Dec 2026) | ERD `User`. `user` is a keyword in MySQL, so the table is `app_user`. Role and status values: `docs/DECISIONS.md`. |
+| `email_otp` | otp_id, user_id, purpose, code_hash, expires_at, attempts, send_count, last_sent_at, used_at | New entity approved 4 Dec 2026: email verification codes and password reset links, stored hashed. |
 | `body_measurement` | user_id, measurement_no, height, bust, waist, hips, preferred_style | Weak entity, key `(user_id, measurement_no)`. User provides 0..* (figure 5.3). Preferences stored in `preferred_style` (D7). |
 | `notification` | notification_id, user_id, type, message, sent_date, is_read | User receives 0..*. In-app only. |
 | `clothing_listing` | listing_id, provider_id, category, size, color, occasion, rental_price, security_deposit | Provider lists 0..*. `avg_rating` is derived. Name, description, status and other fields only through D5. |
@@ -100,16 +101,16 @@ Suggested owners follow the proposal split (D20): Khadija has Modules 1, 3 and 8
 ---
 
 ## F0 Project setup and tooling
-Needs: the Supabase connection string and the first administrator's details in `.env`; the user's confirmation of assumptions A1 to A4 (`docs/DECISIONS.md`).
+Needs: the MySQL connection settings and the first administrator's details in `.env`; the user's confirmation of assumptions A1 to A4 (`docs/DECISIONS.md`).
 - [ ] Repository layout from `docs/CONVENTIONS.md`; `README.md` with install and run commands for Windows (PowerShell) and macOS/Linux.
-- [ ] `backend/`: FastAPI app with `GET /api/health`, settings loaded from `.env`, CORS limited to the frontend origin, one error shape.
-- [ ] Supabase connected through SQLAlchemy; Alembic set up; the first migration creates the Phase 1 tables in "Data model" (only ERD columns plus any column already approved in `docs/DECISIONS.md`).
+- [x] `backend/`: FastAPI app with `GET /api/health`, settings loaded from `.env`, CORS limited to the frontend origin, one error shape.
+- [ ] MySQL connected through SQLAlchemy; Alembic set up; the first migration creates the Phase 1 tables in "Data model" (only ERD columns plus any column already approved in `docs/DECISIONS.md`).
 - [ ] `backend/app/scripts/seed_admin.py` creates the first administrator from `.env` (never through sign-up), and is safe to run twice.
 - [ ] `frontend/`: Next.js (App Router) with TypeScript and Tailwind CSS; tokens from `docs/design/tokens.css` in the Tailwind theme; `docs/design/stylelease-screens.css` copied to `frontend/src/styles/stylelease.css` and loaded globally; Playfair Display and Jost through `next/font/google`; `lucide-react` icons.
 - [ ] `.env.example` files for backend and frontend with every variable and no real secret.
 - [ ] No test files, test scripts, test dependencies or test runner setup; no Docker.
 
-**Claude Code verifies:** follows `README.md` in a clean copy outside the repository; calls `GET /api/health`; lists the tables in Supabase and checks their columns against figure 5.4; runs the seed twice and finds one administrator; opens the frontend with Playwright and checks that a page using the design classes shows the right colours and fonts.
+**Claude Code verifies:** follows `README.md` in a clean copy outside the repository; calls `GET /api/health`; lists the tables in MySQL and checks their columns against figure 5.4; runs the seed twice and finds one administrator; opens the frontend with Playwright and checks that a page using the design classes shows the right colours and fonts.
 
 ## F1 App shell, public pages and design base
 Screens: Nav, Foot, Side (component boards), #75 to #78 (landing), #79, #80, #84, #85 and #86, #87, #91, #92 (help, FAQ, terms, privacy), #93 to #96 (become a provider), #467 and #474 (app loading). Depends on: D19.
@@ -124,11 +125,11 @@ Screens: Nav, Foot, Side (component boards), #75 to #78 (landing), #79, #80, #84
 
 ## F2 Registration with role
 FR-001, FR-002, FR-010, UC-01 steps 1 to 5, figure 5.5.1. Screens: #17 to #32; toasts #379, #380. Depends on: D3 (verify email step), D6 (provider type, boutique name, city), D9.
-- [ ] Step 1 role choice (#17): Customer or Clothing provider; no administrator option.
-- [ ] Step 2 forms (#18 customer, #19 provider) with the designed validation (#20): full name, valid email, Pakistani mobile number (11 digits starting with 03), password with at least 8 characters and a number, matching confirmation, terms accepted.
-- [ ] Existing email shows #21; weak password #22; sending state #23.
-- [ ] Password stored with bcrypt only (FR-010); never logged or returned.
-- [ ] Step 3 verify email (#24) only if D3 chooses email; otherwise the account is `ACTIVE` at once and the user goes to onboarding (customer) or the provider dashboard (provider).
+- [x] Step 1 role choice (#17): Customer or Clothing provider; no administrator option.
+- [x] Step 2 forms (#18 customer, #19 provider) with the designed validation (#20): full name, valid email, Pakistani mobile number (11 digits starting with 03), password with at least 8 characters and a number, matching confirmation, terms accepted.
+- [x] Existing email shows #21; weak password #22; sending state #23.
+- [x] Password stored with bcrypt only (FR-010); never logged or returned.
+- [x] Step 3 verify email (#24, adapted to a six-digit code with countdown and resend; success in the #38 card style). The account is `PENDING_VERIFICATION` until the code is verified, then `ACTIVE`.
 
 **Claude Code verifies:**
 - **API:** valid customer and provider registration; every validation rule; duplicate email (409); a request that sends `role = ADMINISTRATOR` is refused; the stored password is a bcrypt hash.
@@ -136,13 +137,13 @@ FR-001, FR-002, FR-010, UC-01 steps 1 to 5, figure 5.5.1. Screens: #17 to #32; t
 
 ## F3 Log in, log out, sessions and role-based access
 FR-003, FR-004, UC-01 steps 6 and 7, figure 5.5.2, figure 5.6 (System Entry / Login & Role Detection), figure 5.7 (top), SRDS 4.2 items 1, 3, 11, 13. Screens: #1 to #16, #465 and #472 (access denied); dialogs #431, #432, #434; toasts #383, #384, #386. Depends on: D4.
-- [ ] One login for all roles (#1); loading state (#2); empty fields (#3); wrong email or password gives one neutral message (#4).
+- [x] One login for all roles (#1); loading state (#2); empty fields (#3); wrong email or password gives one neutral message (#4).
 - [ ] Role detection after login: Customer → customer home (F9), Clothing provider → provider dashboard (F17), Administrator → admin dashboard (F18).
-- [ ] Suspended account refused with #6. Lock after failed attempts (#5) and "Keep me logged in" only as D4 decides.
-- [ ] Log out asks first (#431), ends the session and shows #8.
-- [ ] After 30 minutes without activity the user is logged out (#7, #432), with toast #384 two minutes before.
-- [ ] Protected pages: a signed-out visitor goes to login and comes back afterwards; a signed-in user opening another role's page sees #465 and the API returns 403.
-- [ ] A suspended user's existing session stops working on the next request.
+- [x] Suspended account refused with #6. Lock after failed attempts (#5) and "Keep me logged in" only as D4 decides.
+- [x] Log out asks first (#431), ends the session and shows #8.
+- [x] After 30 minutes without activity the user is logged out (#7, #432), with toast #384 two minutes before.
+- [x] Protected pages: a signed-out visitor goes to login and comes back afterwards; a signed-in user opening another role's page sees #465 and the API returns 403.
+- [x] A suspended user's existing session stops working on the next request.
 - [ ] The login gate dialog (#434) appears when a guest tries a signed-in action (request rental).
 
 **Claude Code verifies:**
@@ -151,9 +152,9 @@ FR-003, FR-004, UC-01 steps 6 and 7, figure 5.5.2, figure 5.6 (System Entry / Lo
 
 ## F4 Password change and recovery
 FR-009. Screens: #39, #40, #47, #48 (change password while logged in); #33 to #38 and #41 to #46 (forgot and reset) only if D3 chooses email; toast #382.
-- [ ] Change password in Profile > Security: checks the current password (#40) and the password rules; success toast #382.
-- [ ] Forgot password always shows the neutral "link sent" message (#34) whether or not the email exists.
-- [ ] Reset link is single-use and expires; expired link shows #37; mismatch or weak password #36; success #38.
+- [x] Change password in Profile > Security: checks the current password (#40) and the password rules; success toast #382.
+- [x] Forgot password always shows the neutral "link sent" message (#34) whether or not the email exists.
+- [x] Reset link is single-use and expires; expired link shows #37; mismatch or weak password #36; success #38.
 
 **Claude Code verifies:**
 - **API:** wrong current password; weak new password; success then login with the new password; for D3 option A: unknown email gives the same response, expired and reused links are refused (the email sender is replaced by a temporary stand-in outside the repository).
@@ -161,11 +162,11 @@ FR-009. Screens: #39, #40, #47, #48 (change password while logged in); #33 to #3
 
 ## F5 Onboarding and profile
 FR-005 to FR-008. Screens: #49 to #58 (onboarding), #59 to #74 (profile and settings); dialogs #433, #436, #437; toasts #381, #385. Depends on: D2 (profile photo), D4 (devices, delete account), D6, D7, D8.
-- [ ] Customer onboarding after first login: location (#49) with "Use my current location" (browser permission dialog #433, blocked state #50) or a typed area found with Nominatim; preferences (#51); measurements, optional, with range checks (#52); all set (#53, without the match and colour buttons, which are 8th). "Skip for now" works on every step.
-- [ ] Leave out the search radius control and the "outfits near you" counts until the 8th semester.
-- [ ] Profile tabs: personal information (#59; email cannot be changed), location (#60), preferences (#61), measurements (#62, with delete measurements #436), security (#63, change password from F4), provider boutique details (#64, providers only). Saved (#65) and save error (#66).
-- [ ] Unsaved changes dialog (#437) when leaving a changed form.
-- [ ] A user can only read and change their own profile.
+- [x] Customer onboarding after first login: location (#49) with "Use my current location" (browser permission dialog #433, blocked state #50) or a typed area found with Nominatim; preferences (#51); measurements, optional, with range checks (#52); all set (#53, without the match and colour buttons, which are 8th). "Skip for now" works on every step.
+- [x] Leave out the search radius control and the "outfits near you" counts until the 8th semester.
+- [x] Profile tabs: personal information (#59; email cannot be changed), location (#60), preferences (#61), measurements (#62, with delete measurements #436), security (#63, change password from F4), provider boutique details (#64, providers only). Saved (#65) and save error (#66).
+- [x] Unsaved changes dialog (#437) when leaving a changed form.
+- [x] A user can only read and change their own profile.
 
 **Claude Code verifies:**
 - **API:** each field's validation; measurements out of range; a user cannot change their email or role; another user's data is never returned.

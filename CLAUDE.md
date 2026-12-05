@@ -86,7 +86,7 @@ The user does not test in the browser. Never give them test steps. After every t
 1. **Check the frontend.** Use Playwright to open every screen and flow you built, take screenshots at 1280 px and 390 px, and compare them with the PNGs in `docs/design/screens/png/` (layout, text, colours, spacing, states).
 2. **Check the backend.** Call the endpoints you built or changed. Cover success, invalid input, not signed in (401), access denied (403: wrong role or not the owner), not found (404) and conflicts (409).
 3. **Fix and check again.** If something does not match or fails, fix it and repeat the check before reporting. Never skip or weaken a check to get a pass.
-4. **Keep all testing outside the repository.** Put Playwright, temporary scripts, generated images and screenshots in a temporary folder outside the project. Delete the scripts and images after checking, and the screenshots after reporting. Nothing related to testing is ever committed. In the shared Supabase database, create clearly named temporary records and delete only what you created.
+4. **Keep all testing outside the repository.** Put Playwright, temporary scripts, generated images and screenshots in a temporary folder outside the project. Delete the scripts and images after checking, and the screenshots after reporting. Nothing related to testing is ever committed. In the local MySQL database, create clearly named temporary records and delete only what you created.
 5. **Report honestly:** what you checked, what passed and what failed, with screenshots where useful. If you could not check something (for example, real email), say so.
 6. **Check against the plan:** go through the feature's "Claude Code verifies" line in `docs/PHASE-1-PLAN.md`, tick the acceptance criteria you met, and say which are still open.
 7. **Update `PROGRESS.md`** (newest entry at the top, format inside the file). Do this at the end of **every** prompt that changed code or docs, not only at the end of the session, so the next person can pick up from it even if the session ends suddenly.
@@ -109,10 +109,10 @@ Not in Phase 1 (do not build, even partly): AI clothing attribute detection (Mod
 ## 9. Stack (from the SRDS and `docs/DECISIONS.md`)
 
 - Frontend: Next.js (React, App Router) with TypeScript and Tailwind CSS (SRDS 2.5, 3.3.3, figure 5.2).
-- Backend: Python 3.12, FastAPI, SQLAlchemy 2, Alembic migrations, Pydantic v2.
-- Database: Supabase (hosted PostgreSQL), used as a database only (A4). No local database server, no Docker or containers.
+- Backend: Python 3.13, FastAPI, SQLAlchemy 2, Alembic migrations, Pydantic v2.
+- Database: MySQL (XAMPP on each laptop; XAMPP ships MariaDB, which is MySQL-compatible), used as a database only (A4). Each team member runs their own local database; no Docker or containers.
 - Auth: JWT (access and refresh tokens) and bcrypt password hashing in FastAPI; role-based access control (Customer, Clothing Provider, Administrator).
-- Images: Pillow for checking uploads; storage location is D2.
+- Images: Pillow for checking uploads; stored on the backend's local disk in `backend/uploads/` (D2), never in git.
 - Maps and location: OpenStreetMap (Leaflet, Nominatim) for entering a location only.
 - Payments: sandbox gateway (D1), called from the backend only.
 - REST over HTTPS with JSON.
