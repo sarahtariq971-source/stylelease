@@ -4,15 +4,14 @@ import { useState, type FormEvent } from "react";
 import { ApiError } from "@/lib/api/client";
 import { usersApi } from "@/lib/api/users";
 import { useAuth } from "@/lib/auth/useAuth";
-import { CITIES } from "@/lib/options";
-import { cleanPhone, nameError, phoneError } from "@/lib/validation";
-import { Field, SelectField } from "@/components/ui/Field";
+import { cityError, cleanCity, cleanPhone, nameError, phoneError } from "@/lib/validation";
+import { Field } from "@/components/ui/Field";
 import { TabActions } from "./TabActions";
 import type { TabProps } from "./types";
 
 export function PersonalTab({ onDirty, onSaved, onFailed, onCancel }: TabProps) {
   const { user, setUser } = useAuth();
-  const [f, setF] = useState({ name: user?.name ?? "", phone: user?.phone ?? "", city: user?.city ?? CITIES[0] });
+  const [f, setF] = useState({ name: user?.name ?? "", phone: user?.phone ?? "", city: user?.city ?? "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   if (!user) return null;
@@ -25,13 +24,13 @@ export function PersonalTab({ onDirty, onSaved, onFailed, onCancel }: TabProps) 
   async function save(e: FormEvent) {
     e.preventDefault();
     const found = Object.fromEntries(
-      Object.entries({ name: nameError(f.name), phone: phoneError(f.phone) }).filter(([, v]) => v),
+      Object.entries({ name: nameError(f.name), phone: phoneError(f.phone), city: cityError(f.city) }).filter(([, v]) => v),
     );
     setErrors(found);
     if (Object.keys(found).length) return onFailed();
     setBusy(true);
     try {
-      setUser(await usersApi.update({ name: f.name.trim(), phone: cleanPhone(f.phone), city: f.city }));
+      setUser(await usersApi.update({ name: f.name.trim(), phone: cleanPhone(f.phone), city: cleanCity(f.city) }));
       onSaved();
     } catch (err) {
       if (!(err instanceof ApiError)) throw err;
@@ -57,7 +56,14 @@ export function PersonalTab({ onDirty, onSaved, onFailed, onCancel }: TabProps) 
           help="Used for booking updates"
           onChange={(e) => set("phone")(e.target.value)}
         />
-        <SelectField label="City" value={f.city} options={CITIES} onChange={set("city")} error={errors.city} />
+        <Field
+          label="City"
+          autoComplete="address-level2"
+          placeholder="e.g. Wah Cantt"
+          value={f.city}
+          error={errors.city}
+          onChange={(e) => set("city")(e.target.value)}
+        />
       </div>
       <TabActions busy={busy} onCancel={onCancel} />
     </form>

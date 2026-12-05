@@ -3,7 +3,14 @@ import re
 
 import bcrypt
 
-PASSWORD_RULE = "Use 8+ characters with a number"
+# Stronger rule asked for by Khadija on 5 Dec 2026 (DECISIONS): 8+ characters with all four kinds
+# of character below. The frontend shows the same checks (frontend/src/lib/validation.ts).
+_PARTS = (
+    (r"[A-Z]", "capital letter"),
+    (r"[a-z]", "small letter"),
+    (r"\d", "number"),
+    (r"[^A-Za-z0-9]", "symbol"),
+)
 
 
 def hash_password(password: str) -> str:
@@ -20,8 +27,11 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 def password_problem(password: str) -> str | None:
     """Returns the message to show, or None when the password is acceptable."""
-    if len(password) < 8 or not re.search(r"\d", password):
-        return PASSWORD_RULE
+    missing = [name for pattern, name in _PARTS if not re.search(pattern, password)]
+    if len(password) < 8:
+        missing.insert(0, "8+ characters")
+    if missing:
+        return "Needs: " + ", ".join(missing)
     if len(password.encode()) > 72:
         return "Use at most 72 characters"
     return None

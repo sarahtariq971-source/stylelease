@@ -11,7 +11,6 @@ from pydantic.alias_generators import to_camel
 from app.core.passwords import password_problem
 
 # The cities offered by the registration and profile designs (#18, #59).
-CITIES = ("Wah Cantt", "Islamabad", "Rawalpindi", "Lahore")
 
 
 class CamelModel(BaseModel):
@@ -46,9 +45,12 @@ def clean_phone(value: str) -> str:
 
 
 def clean_city(value: str) -> str:
-    if value not in CITIES:
-        raise ValueError("Choose a city from the list")
-    return value
+    # Any city may be typed (Khadija, 5 Dec 2026): letters with spaces, dots, hyphens or
+    # apostrophes, 2 to 60 characters (the column size).
+    city = " ".join(value.split())
+    if not re.fullmatch(r"[A-Za-z][A-Za-z .'-]{1,59}", city):
+        raise ValueError("Enter your city, like Wah Cantt")
+    return city
 
 
 def clean_password(value: str) -> str:

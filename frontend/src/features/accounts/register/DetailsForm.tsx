@@ -6,10 +6,9 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { authApi, type ProviderType } from "@/lib/api/auth";
 import { ApiError } from "@/lib/api/client";
-import { CITIES } from "@/lib/options";
-import { cleanPhone, confirmError, emailError, nameError, passwordError, phoneError } from "@/lib/validation";
+import { PASSWORD_RULE, cityError, cleanCity, cleanPhone, confirmError, emailError, nameError, passwordError, phoneError } from "@/lib/validation";
 import { Alert } from "@/components/ui/Alert";
-import { Field, SelectField } from "@/components/ui/Field";
+import { Field } from "@/components/ui/Field";
 import { PasswordField } from "@/components/ui/PasswordField";
 import { Segmented } from "@/components/ui/Segmented";
 import { SubmitButton } from "@/components/ui/SubmitButton";
@@ -19,7 +18,7 @@ type Errors = Record<string, string>;
 export function DetailsForm({ role, onChangeRole }: { role: "CUSTOMER" | "CLOTHING_PROVIDER"; onChangeRole: () => void }) {
   const router = useRouter();
   const provider = role === "CLOTHING_PROVIDER";
-  const [f, setF] = useState({ name: "", email: "", phone: "", city: CITIES[0], password: "", confirm: "", boutiqueName: "" });
+  const [f, setF] = useState({ name: "", email: "", phone: "", city: "", password: "", confirm: "", boutiqueName: "" });
   const [providerType, setProviderType] = useState<ProviderType>("INDIVIDUAL");
   const [terms, setTerms] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
@@ -32,6 +31,7 @@ export function DetailsForm({ role, onChangeRole }: { role: "CUSTOMER" | "CLOTHI
       name: nameError(f.name),
       email: emailError(f.email),
       phone: phoneError(f.phone),
+      city: cityError(f.city),
       password: passwordError(f.password),
       confirm: f.password && !passwordError(f.password) ? confirmError(f.password, f.confirm) : "",
       boutiqueName: provider && providerType === "BOUTIQUE" && !f.boutiqueName.trim() ? "Enter your boutique name" : "",
@@ -55,7 +55,7 @@ export function DetailsForm({ role, onChangeRole }: { role: "CUSTOMER" | "CLOTHI
         name: f.name.trim(),
         email,
         phone: cleanPhone(f.phone),
-        city: f.city,
+        city: cleanCity(f.city),
         password: f.password,
         acceptTerms: terms,
         ...(provider ? { providerType, boutiqueName: providerType === "BOUTIQUE" ? f.boutiqueName.trim() : undefined } : {}),
@@ -70,8 +70,8 @@ export function DetailsForm({ role, onChangeRole }: { role: "CUSTOMER" | "CLOTHI
   }
 
   return (
-    <form onSubmit={submit} noValidate>
-      <div className="row sp">
+    <form className="card card-pr" style={{ maxWidth: 640, margin: "0 auto", padding: "clamp(24px,4vw,40px)" }} onSubmit={submit} noValidate>
+      <div className="row sp" style={{ alignItems: "flex-end" }}>
         <div>
           <span className="kick">Step 2 of 3 · {provider ? "Clothing provider" : "Customer"}</span>
           <h1 className="h2" style={{ marginTop: 8 }}>
@@ -107,7 +107,14 @@ export function DetailsForm({ role, onChangeRole }: { role: "CUSTOMER" | "CLOTHI
           help="We send booking updates here"
           onChange={(e) => set("phone")(e.target.value)}
         />
-        <SelectField label="City" value={f.city} options={CITIES} onChange={set("city")} error={errors.city} />
+        <Field
+          label="City"
+          autoComplete="address-level2"
+          placeholder="e.g. Wah Cantt"
+          value={f.city}
+          error={errors.city}
+          onChange={(e) => set("city")(e.target.value)}
+        />
         {provider && (
           <>
             <div className={`fld${errors.providerType ? " err" : ""}`}>
@@ -141,7 +148,7 @@ export function DetailsForm({ role, onChangeRole }: { role: "CUSTOMER" | "CLOTHI
           value={f.password}
           onChange={set("password")}
           error={errors.password}
-          help="Use 8+ characters with a number"
+          help={PASSWORD_RULE}
           strength
         />
         <PasswordField label="Confirm password" autoComplete="new-password" value={f.confirm} onChange={set("confirm")} error={errors.confirm} />
@@ -158,9 +165,8 @@ export function DetailsForm({ role, onChangeRole }: { role: "CUSTOMER" | "CLOTHI
           )}
         </span>
       </label>
-      <div className="row sp" style={{ marginTop: 28 }}>
-        <span className="xs mut">Your password is stored with secure hashing. We never share your number.</span>
-        <SubmitButton busy={busy} busyLabel="Creating account…" className="btn btn-p btn-wm">
+      <div className="row" style={{ marginTop: 28, justifyContent: "center" }}>
+        <SubmitButton busy={busy} busyLabel="Creating account…" className="btn btn-p btn-wm" style={{ minWidth: 280 }}>
           Create account
         </SubmitButton>
       </div>

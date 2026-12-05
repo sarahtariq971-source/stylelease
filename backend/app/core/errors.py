@@ -5,6 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic.alias_generators import to_camel
+from sqlalchemy.exc import OperationalError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 
@@ -46,3 +47,10 @@ def install_error_handlers(app: FastAPI) -> None:
         count = len(fields)
         detail = f"Please fix the {count} highlighted field{'s' if count != 1 else ''}."
         return JSONResponse(_body(detail, "VALIDATION_ERROR", fields), status_code=422)
+
+    @app.exception_handler(OperationalError)
+    async def database_down(_: Request, __: OperationalError) -> JSONResponse:
+        # A stopped MySQL would otherwise be a bare 500 without CORS headers, which the browser
+        # reports as "couldn't reach StyleLease"; this names the real problem.
+        return JSONResponse(_body("The database is not running. Start MySQL in XAMPP and try again.",
+                                  "DATABASE_UNAVAILABLE"), status_code=503)

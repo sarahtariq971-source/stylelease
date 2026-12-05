@@ -74,10 +74,17 @@ export function LoginPage() {
   return (
     <div className="scr" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <div className="stripe" />
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(340px,1fr))", flex: 1 }}>
+      {/* The jaali pattern runs behind the photos and the form, full screen (Khadija, 5 Dec 2026). */}
+      <div style={{ position: "relative", background: "var(--alt)", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(340px,1fr))", flex: 1 }}>
+        <div className="jaali" />
         <LoginPhotos />
-        <div style={{ display: "grid", placeItems: "center", padding: "48px 24px" }}>
-          <form style={{ width: "100%", maxWidth: 420 }} className="col" onSubmit={submit} noValidate>
+        <div style={{ display: "grid", placeItems: "center", padding: "24px 24px 72px" }}>
+          <form
+            className="card card-pr col"
+            style={{ width: "100%", maxWidth: 560, gap: 22, padding: "clamp(32px,5vw,60px) clamp(22px,5vw,60px)" }}
+            onSubmit={submit}
+            noValidate
+          >
             <Link className="logo" href="/" style={{ alignSelf: "center", marginBottom: 6 }}>
               Style<i>Lease</i>
             </Link>

@@ -10,6 +10,7 @@ import { ApiError } from "@/lib/api/client";
 import { HOME_PATH, useAuth } from "@/lib/auth/useAuth";
 import { AuthHeader } from "@/components/layout/AuthHeader";
 import { Alert } from "@/components/ui/Alert";
+import { CodeBoxes } from "@/components/ui/CodeBoxes";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { useToast } from "@/components/ui/Toast";
 import { RegisterSteps } from "./RegisterSteps";
@@ -72,66 +73,74 @@ export function VerifyEmailPage() {
   const nextPath = done?.role === "CUSTOMER" ? "/onboarding" : HOME_PATH;
 
   return (
-    <div className="scr" style={{ minHeight: "100vh" }}>
+    <div className="scr" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <AuthHeader band="gota" right={<span className="sm mut">Have an account? <Link href="/login">Log in</Link></span>} />
-      <div className="wrap sec" style={{ maxWidth: 860 }}>
-        <RegisterSteps current={done ? 4 : 3} />
-        {done ? (
-          <div className="card col" style={{ maxWidth: 480, margin: "0 auto", padding: "36px 32px", gap: 16 }}>
-            <span className="kick">All set</span>
-            <h1 className="h2">Email confirmed</h1>
-            <Alert kind="ok">Welcome to StyleLease, {done.name.split(" ")[0]}. Your account is now active.</Alert>
-            <Link href={nextPath} className="btn btn-p btn-w">
-              Continue
-            </Link>
-          </div>
-        ) : (
-          <form className="card ctr" style={{ padding: "48px 28px" }} onSubmit={verify} noValidate>
-            <div className="empty" style={{ padding: 0 }}>
-              <div className="ei">
-                <Mail size={24} strokeWidth={1.5} />
+      {/* Same jaali background and box frame as the login and register pages (Khadija, 5 Dec 2026). */}
+      <div style={{ position: "relative", background: "var(--alt)", flex: 1 }}>
+        <div className="jaali" />
+        <div className="wrap sec" style={{ maxWidth: 860, position: "relative" }}>
+          <RegisterSteps current={done ? 4 : 3} />
+          {done ? (
+            <div className="card card-pr col" style={{ maxWidth: 480, margin: "0 auto", padding: "36px 32px", gap: 16 }}>
+              <span className="kick">All set</span>
+              <h1 className="h2">Email confirmed</h1>
+              <Alert kind="ok">Welcome to StyleLease, {done.name.split(" ")[0]}. Your account is now active.</Alert>
+              <Link href={nextPath} className="btn btn-p btn-w">
+                Continue
+              </Link>
+            </div>
+          ) : (
+            <form className="card card-pr ctr" style={{ maxWidth: 580, margin: "0 auto", padding: "48px 28px" }} onSubmit={verify} noValidate>
+              <div className="empty" style={{ padding: 0 }}>
+                <div className="ei">
+                  <Mail size={24} strokeWidth={1.5} />
+                </div>
               </div>
-            </div>
-            <span className="kick" style={{ display: "block", marginTop: 16 }}>
-              Step 3 of 3
-            </span>
-            <h1 className="h2" style={{ marginTop: 8 }}>
-              Check your email
-            </h1>
-            <p className="mut" style={{ margin: "10px auto 0", maxWidth: "46ch" }}>
-              We sent a 6-digit code to <b>{email || "your email"}</b>. Enter it within 10 minutes to activate your account.
-            </p>
-            <label className={`fld${message?.kind === "er" ? " err" : ""}`} style={{ maxWidth: 280, margin: "24px auto 0", textAlign: "left" }}>
-              Verification code
-              <input
-                className="in"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={6}
+              <span className="kick" style={{ display: "block", marginTop: 16 }}>
+                Step 3 of 3
+              </span>
+              <h1 className="h2" style={{ marginTop: 8 }}>
+                Check your email
+              </h1>
+              <p className="mut" style={{ margin: "10px auto 0", maxWidth: "46ch" }}>
+                We sent a 6-digit code to <b>{email || "your email"}</b>. Enter it within 10 minutes to activate your account.
+              </p>
+              <p className="sm" style={{ marginTop: 24, marginBottom: 10 }}>
+                Enter the code
+              </p>
+              <CodeBoxes
                 value={code}
-                onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                style={{ textAlign: "center", fontSize: 24, letterSpacing: "0.5em", paddingLeft: "calc(12px + 0.5em)" }}
-                aria-describedby="code-help"
+                onChange={(c) => {
+                  setCode(c);
+                  if (message?.kind === "er") setMessage(null);
+                }}
+                invalid={message?.kind === "er"}
               />
-            </label>
-            {message && (
-              <Alert kind={message.kind} style={{ maxWidth: 460, margin: "16px auto 0", textAlign: "left" }}>
-                {message.text}
-              </Alert>
-            )}
-            <div className="row" style={{ justifyContent: "center", marginTop: 24 }}>
-              <SubmitButton busy={busy} busyLabel="Verifying…">
-                Verify email
-              </SubmitButton>
-              <SubmitButton type="button" busy={sending} busyLabel="Sending…" className="btn btn-l" disabled={wait > 0 || !email} onClick={resend}>
-                {wait > 0 ? `Resend code (available in ${Math.floor(wait / 60)}:${String(wait % 60).padStart(2, "0")})` : "Resend code"}
-              </SubmitButton>
-            </div>
-            <p id="code-help" className="xs mut" style={{ marginTop: 16 }}>
-              Wrong email? <Link href="/register">Go back and change it</Link>
-            </p>
-          </form>
-        )}
+              {message && (
+                <Alert kind={message.kind} style={{ maxWidth: 460, margin: "16px auto 0", textAlign: "left" }}>
+                  {message.text}
+                </Alert>
+              )}
+              <div style={{ maxWidth: 352, margin: "24px auto 0" }}>
+                <SubmitButton busy={busy} busyLabel="Verifying…" className="btn btn-p btn-w">
+                  Verify email
+                </SubmitButton>
+              </div>
+              <p className="sm mut" style={{ marginTop: 18 }}>
+                Didn&apos;t get the code?{" "}
+                {wait > 0 ? (
+                  <span>
+                    Resend in {Math.floor(wait / 60)}:{String(wait % 60).padStart(2, "0")}
+                  </span>
+                ) : (
+                  <button type="button" className="lnk" disabled={sending || !email} onClick={resend}>
+                    {sending ? "Sending…" : "Resend code"}
+                  </button>
+                )}
+              </p>
+            </form>
+          )}
+        </div>
       </div>
     </div>
   );

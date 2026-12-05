@@ -1,19 +1,25 @@
 "use client";
 // #17 Choose role: Customer or Clothing provider only; administrators never sign up (FR-002).
+// Each card carries a decorative photo (DECISIONS 5 Dec 2026).
+import { LookPhoto, type Look } from "@/components/ui/LookPhoto";
+import { LOOKS } from "@/lib/looks";
+
 type RegisterRole = "CUSTOMER" | "CLOTHING_PROVIDER";
 
-const CARDS: { role: RegisterRole; badge: string; title: string; text: string }[] = [
+const CARDS: { role: RegisterRole; badge: string; title: string; text: string; look: Look }[] = [
   {
     role: "CUSTOMER",
     badge: "Customer",
     title: "I want to rent outfits",
     text: "Customer · browse outfits, book and pay online, with a refundable deposit.",
+    look: LOOKS.eid,
   },
   {
     role: "CLOTHING_PROVIDER",
     badge: "Clothing provider",
     title: "I want to lend my outfits",
     text: "For individual women and boutiques · list outfits, set prices and dates, manage rental requests.",
+    look: LOOKS.detail,
   },
 ];
 
@@ -47,6 +53,7 @@ export function RoleStep({ role, onChange, onContinue }: { role: RegisterRole; o
               onClick={() => onChange(c.role)}
               style={{ textAlign: "left", color: "var(--ink)", padding: 28, cursor: "pointer", ...(on ? SELECTED : {}) }}
             >
+              <LookPhoto look={c.look} shape="wide" sizes="(max-width: 760px) 100vw, 400px" position="center 25%" style={{ marginBottom: 20 }} />
               <span className={`bdg ${on ? "b-new" : "b-mu"}`}>{on ? "Selected" : c.badge}</span>
               <h2 className="h3" style={{ margin: "14px 0 8px" }}>
                 {c.title}

@@ -1,0 +1,18 @@
+/* Landing board (#75, #76) page styles, from the board's own <style> block
+   (docs/design/screens/html/Landing.html). The runway spans the full width with no occasion rail
+   (Khadija, 5 Dec 2026); photos at the edges are cut by the frame so the row reads as continuing. */
+.rw{display:flex;align-items:flex-end;justify-content:center;gap:18px;padding:8px 0 0;overflow:hidden}
+.rw button{all:unset;cursor:pointer;flex:none;transition:all .35s}
+.rw button.mid{cursor:default}
+.rw button:not(.mid):hover{opacity:1!important;filter:none!important}
+.rw button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
+@container (max-width:760px){
+ .trust{grid-template-columns:1fr}
+ .trust .ph{aspect-ratio:4/3}
+ .rw{gap:10px}
+ .rw .far{display:none}
+ .rw button.mid{width:46%!important}
+ .rw button.near{width:22%!important}
+}
+@media (prefers-reduced-motion:reduce){.rw button{transition:none}}

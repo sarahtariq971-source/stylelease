@@ -13,7 +13,7 @@ The team works one person at a time. This file is committed together with the co
 | # | Phase 1 feature (see docs/PHASE-1-PLAN.md) | Suggested owner | Status | Last touched |
 | --- | --- | --- | --- | --- |
 | F0 | Project setup and tooling | Both | In progress (Module 1 tables migrated; admin seed not run yet) | 2026-12-04 |
-| F1 | App shell, public pages and design base | Both | Not started | |
+| F1 | App shell, public pages and design base | Both | In progress (landing page, public nav, footer done; help pages and become-a-provider page not started) | 2026-12-05 |
 | F2 | Registration with role | Khadija | In progress (built and checked; see open questions) | 2026-12-04 |
 | F3 | Log in, log out, sessions and role-based access | Khadija | In progress (built and checked; see open questions) | 2026-12-04 |
 | F4 | Password change and recovery | Khadija | In progress (built and checked; see open questions) | 2026-12-04 |
@@ -45,13 +45,50 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 
 - Khadija: real Gmail test. Add the Gmail address and App Password to `backend/.env`, and give an email address you approve as the test recipient. Until then, sign-up and "Forgot password" were only checked against a local stand-in mail server (no real email was sent).
 - Khadija: fill in `ADMIN_*` in `backend/.env` so the admin seed can be run and checked twice (F0).
-- Khadija: confirm the choices Claude made where the documents give no values (all easy to change): cities (Wah Cantt, Islamabad, Rawalpindi, Lahore, as on #18); measurement ranges (height 120 to 200 cm; bust 26 to 56, waist 20 to 50, hips 28 to 60 in); sizes XS to XL; budgets (under 3,000 / 3,000 to 8,000 / 8,000 to 15,000 / over 15,000 PKR).
+- Khadija: confirm the choices Claude made where the documents give no values (all easy to change): measurement ranges (height 120 to 200 cm; bust 26 to 56, waist 20 to 50, hips 28 to 60 in); sizes XS to XL; budgets (under 3,000 / 3,000 to 8,000 / 8,000 to 15,000 / over 15,000 PKR).
 - Khadija: confirm the copy changes that remove 8th-semester wording (AI studio, try-on, distances, "16 outfits within 5 km", undertone note) and two small changes: the reset page says "8 characters, with a number" (the board says "and a capital letter", which the agreed rule does not require), and Security shows "Changing it logs you out of other devices" instead of "Last changed 3 months ago" (the ERD has no date for that).
 - Khadija: the OpenStreetMap map tiles show some place names in Urdu script (OSM's local names). CLAUDE.md says no Urdu text in the UI. Options: keep OSM tiles (they are map data, not our text), or switch to an English-label tile style (needs another tile provider; ask before choosing one).
-- Khadija: supply the fashion photo file(s) for the three login panel frames (bridal lehenga, gharara, Eid suit on the board). Approved on 5 Dec 2026, but no image was found on the laptop.
 - Khadija: F3 "Role detection" and the login gate #434 wait for F9/F17/F18 and F10. Until then every role lands on Profile (decision of 4 Dec 2026).
 
 ## Log
+
+### 2026-12-05 (PKT) · Khadija Rafique · Login box, light photos, email diagnosis
+
+**Asked:** put the login form in a proper box, taller so it does not look empty, and use light-coloured photos instead of the red ones; earlier: find why sign-up step 3 says "We couldn't send the email".
+**Done:**
+- `LoginPage.tsx`: the form sits in a `.card card-pr` box (max 560 px wide, centred, same brown filled frame as the Create account box); the jaali pattern on light beige now covers the whole login page, behind the photos and the box; the register page (steps 1 and 2) and the verify-email page have the same jaali background below the header, and the verify and "Email confirmed" boxes the same brown filled frame (`RegisterPage.tsx`, `VerifyEmailPage.tsx`); photo sizes kept as the original layout (Khadija asked to undo the smaller versions). `LoginPhotos.tsx`: white floral kurta, pale yellow suit and lilac lehenga instead of the red bridal photos; the "Why rent" card under the photos was removed; the unused `bridal.jpg` and `portrait.jpg` were removed.
+- Account pages: `AuthHeader.tsx` centres the logo with the link at the right end (logo left on mobile; styles in `polish.css`); register step 2 (`DetailsForm.tsx`) sits in a `.card` box, "Change role" aligned with the heading, "Create account" centred (280 px), the "stored with secure hashing" note removed, and the box 640 px wide, centred, framed like the button: the strip between its two lines filled with the button brown and a gold inner line, inside white (`.card-pr` in `polish.css`).
+- Verify email (step 3): six one-digit boxes (`components/ui/CodeBoxes.tsx`: typing moves on, Backspace goes back, paste and phone autofill fill all six; red on a wrong code, cleared when editing), then the full-width "Verify email" button, then "Didn't get the code? Resend code" (countdown while waiting), in a centred box 580 px wide; the "Wrong email?" line was removed. Browser checks 9/9 plus the error message seen in the screenshot (1280 and 390 px).
+- Stronger password rule (DECISIONS): 8+ characters with capital, small letter, number and symbol, in `backend/app/core/passwords.py` and `frontend/src/lib/validation.ts`; one short red line under the field ("Needs: …"), green "Strong password" when met, no strength bar (`PasswordField.tsx`). API checked: weak passwords refused with 422 on register and reset-password; browser: message and colours checked while typing. Note: `ADMIN_PASSWORD` in `.env` must also meet the new rule before the admin seed runs.
+- City is a free text box in sign-up and Profile > Personal information (DECISIONS); backend `clean_city` and frontend `cityError` accept any city name (letters, spaces, . - ', 2 to 60). Checked: API accepts "Multan", refuses "123"; browser shows the text box, empty-city message, no error after typing. The Profile tab was type-checked but not opened in the browser this time.
+- `backend/app/services/email_service.py`: the failure log now names the step (`connect`, `starttls`, `login`, `send`) and the error type only; no credentials or addresses are logged.
+**Email diagnosis so far:** from Claude Code's process, Gmail connection, STARTTLS (genuine Google certificate), login (AUTH PLAIN and AUTH LOGIN both 235), MAIL FROM and RCPT TO all succeed (stopped before DATA; nothing sent). A stale backend worker from Claude Code's earlier run (PID 9816) was holding port 8000 and was stopped. Khadija's own backend still logs `SMTPServerDisconnected`; the step-level log is in place, waiting for her next try to show which step fails.
+**Verified by Claude Code:** login page at 1280 and 390 px and the empty-fields state (screenshots checked); `tsc`, `eslint`: clean. Screenshots deleted.
+**Git:** committed locally ("Add landing page and polish account screens"), not pushed.
+
+### 2026-12-05 (PKT) · Khadija Rafique · Sign-up error fix and landing hero change
+
+**Asked:** "Create account" showed "We couldn't reach StyleLease"; landing hero should fill the side space with photos, drop the Mehndi/Baraat/Valima/Eid labels and show all kinds of dresses (casual, formal), not only bridal.
+**Found:** MySQL (XAMPP) was not running. Every database call crashed with a bare 500 that has no CORS headers, so the browser could not read it and the page showed "couldn't reach". Restarted MySQL.
+**Done:**
+- `backend/app/core/errors.py`: a database connection error now returns 503 `DATABASE_UNAVAILABLE` ("The database is not running. Start MySQL in XAMPP and try again.") in the normal error shape, with CORS headers.
+- 11 more Unsplash photos (kurtas, co-ords, lawn, formal suits, sharara) in `public/images/looks/`; `lib/looks.ts` has a mixed `RUNWAY` list.
+- `LookRunway.tsx` rewritten: no rail and no labels; 13 photo slots across the full screen width (smaller and softer at the edges), auto-advance every 4 s (pauses on hover/focus, off with reduced motion), previous/next buttons beside the two buttons. `landing.css` updated. Wording widened: hero "for every occasion", announcement bar, footer, lend banner.
+**Verified by Claude Code:** API: empty sign-up 422 with CORS; full sign-up with the database down → now 503 with CORS (was bare 500); with the database up → 503 `EMAIL_SEND_FAILED` shown on the page, no account row left behind. Browser: hero at 1920, 1280 and 390 px (screenshots checked), auto-advance, next button, no occasion labels, row reaches the screen edge (12/12). `tsc`, `eslint`, `next build`, `compileall`: clean. Test scripts and screenshots deleted.
+**Not checked / open:** Gmail sending. From Claude Code's tools the connection to smtp.gmail.com closes right after STARTTLS (ports 587 and 25), before login; this may be the tool sandbox's network, not the laptop. Needs a check with the backend started from a normal terminal.
+**Git:** committed locally ("Add landing page and polish account screens"), not pushed.
+
+### 2026-12-05 (PKT) · Khadija Rafique · Photos and landing page (F1 part, Module 1 screens)
+
+**Asked:** make the UI look modern with dummy pictures, and get Module 1 fully ready and running. Answers: decorative stock photos only (option A) and Module 1 screens plus the landing page (option B), recorded in `docs/DECISIONS.md`.
+**Done:**
+- 10 free Unsplash photos in `frontend/public/images/looks/`, listed in `src/lib/looks.ts`; `components/ui/LookPhoto.tsx` shows one inside the designed `.ph` frame with the gold inner line (`polish.css`).
+- Photos added to the login panel (`LoginPhotos.tsx`), the register role cards (`RoleStep.tsx`) and onboarding "all set" (`AllSetStep.tsx`).
+- Landing page at `/` (was a redirect to login): `features/landing/LandingPage.tsx`, `LookRunway.tsx` (occasion rail, runway with blurred neighbours, previous/next), `LandingSections.tsx` (five steps, "Every rental is protected", "For women and boutiques"); `components/layout/PublicNav.tsx`, `SiteFooter.tsx`; board styles in `styles/landing.css`. Signed-in users see the signed-in nav and links to their profile (#76).
+**Verified by Claude Code** (dev servers on 3000 and 8000, local MySQL; one temporary account `landing.temp@check.stylelease.example` created in the database and deleted afterwards; no email sent): screenshots of landing (guest and signed in), login, register and "all set" at 1280 and 390 px compared with the Landing, Login, Register and Onboarding boards; browser checks 25/25 plus one recheck: occasion rail and previous/next change the look, every landing link returns 200, "Lend your outfits" opens sign-up with the provider role chosen, signed-in landing shows "Open my profile" and hides sign-up, onboarding skips through to "all set", all 8 landing photos load (the first run failed only because the lower photos load lazily; passed after scrolling). `tsc`, `eslint`, `next build` (10 routes): clean. Test scripts and screenshots deleted. No backend, database or API change.
+**Plan check (F1):** landing #75/#76 without map and AI Studio done; public nav and footer done; help/FAQ/terms/privacy pages, become-a-provider page and the toast/dialog Escape checks are still open.
+**Git:** committed locally ("Add landing page and polish account screens"), not pushed.
+**Still open for Module 1:** admin seed (`ADMIN_EMAIL` in `backend/.env` still looks like a placeholder) and one real Gmail send to an approved address.
 
 ### 2026-12-05 (PKT) · Khadija Rafique · UI polish for Module 1 screens
 

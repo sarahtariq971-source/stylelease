@@ -23,7 +23,7 @@ export function RegisterPage() {
   }, [status, router]);
 
   return (
-    <div className="scr" style={{ minHeight: "100vh" }}>
+    <div className="scr" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <AuthHeader
         band="gota"
         right={
@@ -32,13 +32,17 @@ export function RegisterPage() {
           </span>
         }
       />
-      <div className="wrap sec" style={{ maxWidth: 860 }}>
-        <RegisterSteps current={step} />
-        {step === 1 ? (
-          <RoleStep role={role} onChange={setRole} onContinue={() => setStep(2)} />
-        ) : (
-          <DetailsForm role={role} onChangeRole={() => setStep(1)} />
-        )}
+      {/* Same jaali background as the login page, behind the steps and the box (Khadija, 5 Dec 2026). */}
+      <div style={{ position: "relative", background: "var(--alt)", flex: 1 }}>
+        <div className="jaali" />
+        <div className="wrap sec" style={{ maxWidth: 860, position: "relative" }}>
+          <RegisterSteps current={step} />
+          {step === 1 ? (
+            <RoleStep role={role} onChange={setRole} onContinue={() => setStep(2)} />
+          ) : (
+            <DetailsForm role={role} onChangeRole={() => setStep(1)} />
+          )}
+        </div>
       </div>
     </div>
   );

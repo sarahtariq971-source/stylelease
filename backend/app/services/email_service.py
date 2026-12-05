@@ -31,15 +31,19 @@ def _send(to: str, subject: str, text: str) -> None:
     msg["To"] = to
     msg["Subject"] = subject
     msg.set_content(text)
+    step = "connect"
     try:
         with smtplib.SMTP(s.smtp_host, s.smtp_port, timeout=20) as smtp:
             if s.smtp_starttls:
+                step = "starttls"
                 smtp.starttls(context=ssl.create_default_context())
+            step = "login"
             smtp.login(s.smtp_user, s.smtp_password)
+            step = "send"
             smtp.send_message(msg)
     except (smtplib.SMTPException, OSError) as exc:
-        # Log the failure type only; the message may contain the recipient or server reply.
-        log.error("Email send failed: %s", type(exc).__name__)
+        # Log the step and failure type only; the message may contain the recipient or server reply.
+        log.error("Email send failed at %s: %s", step, type(exc).__name__)
         raise ApiError(503, "EMAIL_SEND_FAILED", "We couldn't send the email. Please try again in a minute.") from exc
 
 

@@ -1,5 +1,6 @@
 "use client";
-// Password input with a show/hide button and, for new passwords, the strength bar (#19, #22, #35).
+// Password input with a show/hide button and, for new passwords (#19, #22, #35), one short line
+// under it naming what is still missing, red until the password is strong.
 import { Eye, EyeOff } from "lucide-react";
 import { useId, useState } from "react";
 import { passwordStrength } from "@/lib/validation";
@@ -47,13 +48,8 @@ export function PasswordField({ label, value, onChange, error, invalid, help, pl
           {shown ? <EyeOff size={20} strokeWidth={1.5} /> : <Eye size={20} strokeWidth={1.5} />}
         </button>
       </span>
-      {meter && (
-        <div className="bar">
-          <i style={{ width: meter.width, background: meter.colour }} />
-        </div>
-      )}
       {message && (
-        <span className="msg" id={`${id}-msg`}>
+        <span className="msg" id={`${id}-msg`} style={!error && meter ? { color: meter.colour } : undefined}>
           {message}
         </span>
       )}

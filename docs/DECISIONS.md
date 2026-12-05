@@ -6,6 +6,24 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### City typed freely, 5 Dec 2026
+Decided by Khadija Rafique on 5 Dec 2026. Replaces the fixed list (Wah Cantt, Islamabad, Rawalpindi, Lahore).
+
+- Sign-up and Profile > Personal information use a text box for the city instead of a dropdown. Any city is accepted: letters with spaces, dots, hyphens or apostrophes, 2 to 60 characters (`clean_city` in `backend/app/schemas/rules.py`, `cityError` in `frontend/src/lib/validation.ts`). Extra spaces are removed before saving. No schema change (`city` stays `VARCHAR(60)`).
+
+### Stronger password rule, 5 Dec 2026
+Decided by Khadija Rafique on 5 Dec 2026. Replaces the earlier rule "8+ characters with a number".
+
+- Every new password (sign-up, reset, change password, admin seed) needs 8+ characters with a capital letter, a small letter, a number and a symbol. Checked in `backend/app/core/passwords.py`; the frontend repeats the same checks in `frontend/src/lib/validation.ts`.
+- Under the password field the screen shows one short line, red until the password is strong, naming what is missing (for example "Needs: capital letter, symbol"), then green "Strong password". No strength bar. Logging in is not affected: older passwords still work.
+
+### Decorative photos and landing page, 5 Dec 2026 (later the same day)
+Decided by Khadija Rafique on 5 Dec 2026. Widens the photo exception below.
+
+- **Decorative stock photos allowed (option A):** free photos under the Unsplash License, stored in `frontend/public/images/looks/` and listed in `frontend/src/lib/looks.ts`. They may appear only in decorative frames: the login panel (#1), the register role cards (#17), onboarding "all set" (#53) and the landing page (#75, #76). They show occasions, never outfits for rent, so they carry no price, provider or distance. Profile photos, avatars and every outfit, condition and review photo still come only from users' uploads.
+- **Hero runway changed (Khadija, same day):** the occasion rail and the Mehndi/Baraat/Valima/Eid labels are removed; the photo row spans the full screen width and moves on by itself; the photos mix everyday, formal and festive wear, not only bridal. Wedding-only wording on the landing page, announcement bar and footer is widened to "every occasion".
+- **Landing page built now (option B):** `/` shows the landing page instead of redirecting to login. It follows #75 without the search bar, the hyperlocal map and AI Studio (8th semester). The AI Studio band holds a "Every rental is protected" section about Phase 1 features (deposit, condition photos, reviews). Links go only to pages that exist; the other links of the Nav and Foot boards are added with their features.
+
 ### UI refinement, 5 Dec 2026
 Decided by Khadija Rafique on 5 Dec 2026.
 

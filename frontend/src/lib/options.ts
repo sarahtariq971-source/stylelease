@@ -1,6 +1,4 @@
-// Choices shown on the account screens. They match the backend lists in app/schemas/rules.py and user.py.
-
-export const CITIES = ["Wah Cantt", "Islamabad", "Rawalpindi", "Lahore"];
+// Choices shown on the account screens. They match the backend lists in app/schemas/user.py.
 
 // #51, #61
 export const OCCASIONS = ["Mehndi", "Baraat", "Valima", "Eid", "Nikkah", "Party", "Formal dinner"];

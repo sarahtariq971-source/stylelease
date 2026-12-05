@@ -63,7 +63,7 @@ export function ResetPasswordPage() {
   }
 
   return (
-    <PasswordCard kick="Set new password" title="Choose a new password" text="Use at least 8 characters, with a number.">
+    <PasswordCard kick="Set new password" title="Choose a new password" text="Use 8+ characters with A-Z, a-z, 0-9 and a symbol.">
       <form className="col" style={{ gap: 16 }} onSubmit={save} noValidate>
         {failure && <Alert kind="er">{failure}</Alert>}
         <NewPasswordFields value={value} onChange={setValue} errors={errors} />

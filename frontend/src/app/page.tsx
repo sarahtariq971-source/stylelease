@@ -1,6 +1,11 @@
-// "/" until the landing page (F1) is built: send visitors to log in.
-import { redirect } from "next/navigation";
+// "/" Landing page (#75 guest, #76 signed in), F1.
+import { Suspense } from "react";
+import { LandingPage } from "@/features/landing/LandingPage";
 
 export default function Home() {
-  redirect("/login");
+  return (
+    <Suspense>
+      <LandingPage />
+    </Suspense>
+  );
 }
