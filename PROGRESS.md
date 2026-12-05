@@ -43,7 +43,6 @@ Status values: Not started, In progress, Blocked (say on what), Done (all accept
 
 List anything Claude Code asked that has not been answered yet. Remove it once the answer is in `docs/DECISIONS.md`.
 
-- Khadija: real Gmail test. Add the Gmail address and App Password to `backend/.env`, and give an email address you approve as the test recipient. Until then, sign-up and "Forgot password" were only checked against a local stand-in mail server (no real email was sent).
 - Khadija: fill in `ADMIN_*` in `backend/.env` so the admin seed can be run and checked twice (F0).
 - Khadija: confirm the choices Claude made where the documents give no values (all easy to change): measurement ranges (height 120 to 200 cm; bust 26 to 56, waist 20 to 50, hips 28 to 60 in); sizes XS to XL; budgets (under 3,000 / 3,000 to 8,000 / 8,000 to 15,000 / over 15,000 PKR).
 - Khadija: confirm the copy changes that remove 8th-semester wording (AI studio, try-on, distances, "16 outfits within 5 km", undertone note) and two small changes: the reset page says "8 characters, with a number" (the board says "and a capital letter", which the agreed rule does not require), and Security shows "Changing it logs you out of other devices" instead of "Last changed 3 months ago" (the ERD has no date for that).
@@ -51,6 +50,12 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - Khadija: F3 "Role detection" and the login gate #434 wait for F9/F17/F18 and F10. Until then every role lands on Profile (decision of 4 Dec 2026).
 
 ## Log
+
+### 2026-12-05 (PKT) · Khadija Rafique · Email confirmed working
+
+**Asked:** none; Khadija reported that sign-up emails now arrive.
+**Done:** removed the "real Gmail test" open question. Real Gmail sending of the verification code is confirmed by Khadija on her own laptop (not observed by Claude Code). Still open for Module 1: the admin seed (`ADMIN_*` in `backend/.env`, password must meet the new rule) and the role-based landing after login (waits for F9/F17/F18).
+**Git:** committed and pushed to main ("Note email confirmed in progress log").
 
 ### 2026-12-05 (PKT) · Khadija Rafique · Login box, light photos, email diagnosis
 
