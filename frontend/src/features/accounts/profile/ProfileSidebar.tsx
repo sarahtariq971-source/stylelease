@@ -34,7 +34,7 @@ export function ProfileSidebar({ tabs, current, onSelect }: Props) {
   }
 
   return (
-    <div className="card col" style={{ gap: 14, alignItems: "center", textAlign: "center", maxWidth: 340 }}>
+    <div className="card col md:max-w-[340px]" style={{ gap: 14, alignItems: "center", textAlign: "center" }}>
       <Avatar user={user} large />
       <div>
         <b>
@@ -64,16 +64,8 @@ export function ProfileSidebar({ tabs, current, onSelect }: Props) {
               key={t}
               type="button"
               aria-current={on ? "page" : undefined}
+              className="pnav-i"
               onClick={() => onSelect(t)}
-              style={{
-                padding: "10px 12px",
-                textAlign: "left",
-                color: "var(--ink)",
-                fontSize: 14,
-                cursor: "pointer",
-                background: on ? "var(--reds)" : "transparent",
-                boxShadow: on ? "inset 3px 0 0 var(--red)" : "none",
-              }}
             >
               {TAB_LABELS[t]}
             </button>

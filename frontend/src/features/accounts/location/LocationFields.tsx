@@ -16,8 +16,8 @@ export function LocationFields({ form, layout }: Props) {
   const locate = (
     <button
       type="button"
-      className={onboarding ? "btn btn-p btn-wm" : "btn btn-l"}
-      style={{ alignSelf: "flex-start" }}
+      className={onboarding ? "btn btn-p btn-w" : "btn btn-l"}
+      style={onboarding ? undefined : { alignSelf: "flex-start" }}
       disabled={form.busy}
       onClick={() => setAsking(true)}
     >

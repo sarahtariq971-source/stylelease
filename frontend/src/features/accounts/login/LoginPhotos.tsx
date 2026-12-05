@@ -19,7 +19,7 @@ export function LoginPhotos() {
       <div className="ph sq" aria-hidden />
       <div className="ph sq" aria-hidden />
       <div className="card" style={{ gridColumn: "span 2", display: "flex", gap: 16, alignItems: "center" }}>
-        <div className="kick" style={{ whiteSpace: "nowrap" }}>
+        <div className="kick" style={{ whiteSpace: "nowrap", flex: "none" }}>
           Why rent
         </div>
         <p className="sm">

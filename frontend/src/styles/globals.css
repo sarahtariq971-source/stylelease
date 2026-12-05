@@ -1,8 +1,10 @@
 /* Global styles: Tailwind, the design tokens and the boards' screen classes (assumption A3,
-   docs/design/implementation.md). tokens.css and stylelease.css are unedited copies from docs/design. */
+   docs/design/implementation.md). tokens.css and stylelease.css are unedited copies from docs/design;
+   polish.css adds the interaction states the static boards cannot show. */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./stylelease.css";
+@import "./polish.css";
 
 /* Point both variable sets at the fonts loaded by next/font in app/layout.tsx. */
 :root {

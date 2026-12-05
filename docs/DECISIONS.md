@@ -6,6 +6,13 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### UI refinement, 5 Dec 2026
+Decided by Khadija Rafique on 5 Dec 2026.
+
+- **Polish within the boards:** each screen keeps its board's layout and text. The refinement fixes places where the app differs from the PNGs and adds the interaction states the static boards cannot show (hover, focus, pressed, disabled, short transitions). These live in `frontend/src/styles/polish.css`; `stylelease.css` stays an unedited copy of the boards' styles.
+- **Fonts unchanged:** Playfair Display (headings) and Jost (text).
+- **Photos, one exception to CLAUDE.md section 4:** fashion photos may be shown in the decorative photo frames of the login panel (#1) only. Profile photos, avatars and every outfit photo still come only from users' uploads. The photo file itself is still to be supplied by the team.
+
 ### Decisions for Module 1, 4 Dec 2026
 Decided by Khadija Rafique on 4 Dec 2026. These replace any earlier decision they conflict with.
 
