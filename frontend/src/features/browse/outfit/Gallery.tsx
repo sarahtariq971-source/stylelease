@@ -1,5 +1,5 @@
 "use client";
-// Outfit photos (#125): thumbnails beside the main photo (below it on mobile); choosing the main
+// Outfit photos (#125): the main photo with the thumbnails in a row under it (DECISIONS 7 Dec 2026); choosing the main
 // photo opens the viewer (#449). Photos come only from the provider's uploads.
 import { useState } from "react";
 import { ListingPhoto } from "@/features/listings/ListingPhoto";

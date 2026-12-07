@@ -25,18 +25,22 @@ export function HomePage() {
   return (
     <div className="scr" style={{ minHeight: "100vh" }}>
       <TopNav />
-      <section className="wrap sec-s">
-        {/* The greeting heading was removed at Khadija's request (6 Dec 2026); the page title stays for screen readers. */}
-        <h1 className="sr-only">Home</h1>
-        <div className="row" style={{ justifyContent: "flex-end" }}>
+      {/* Title and search share the top row, left-aligned with the content below (Khadija, 7 Dec 2026;
+          the greeting was removed at her request on 6 Dec 2026). */}
+      <section className="wrap" style={{ paddingTop: 28, paddingBottom: 24 }}>
+        <div className="row sp" style={{ alignItems: "flex-end", gap: 16 }}>
+          <div>
+            <span className="kick">Rent for every occasion</span>
+            <h1 className="h2" style={{ marginTop: 6 }}>Find your outfit</h1>
+          </div>
           <SearchBox />
         </div>
       </section>
       <FinishProfile />
       {popular?.length !== 0 && (
-        <section className="sec">
-          <div className="wrap">
-            <div className="row sp" style={{ marginBottom: 24 }}>
+        <section className="wrap" style={{ paddingBottom: 56 }}>
+          <div>
+            <div className="row sp" style={{ marginBottom: 20, alignItems: "flex-end" }}>
               <div>
                 <span className="kick">Popular on StyleLease</span>
                 <h2 className="h2" style={{ marginTop: 6 }}>Most rented this month</h2>

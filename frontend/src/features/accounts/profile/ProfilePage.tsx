@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth/useAuth";
 import { ROLE_LABELS } from "@/lib/options";
+import { AdminShell } from "@/components/layout/AdminShell";
 import { ProviderShell } from "@/components/layout/ProviderShell";
 import { TopNav } from "@/components/layout/TopNav";
 import { Alert } from "@/components/ui/Alert";
@@ -68,9 +69,11 @@ export function ProfilePage() {
   if (!user) return null;
 
   const provider = user.role === "CLOTHING_PROVIDER";
+  // Providers and administrators see Profile inside their left sidebar (DECISIONS 6 and 7 Dec 2026).
+  const sidebar = provider || user.role === "ADMINISTRATOR";
   const page = (
     <>
-      <div className={provider ? "pad" : "wrap sec-s"}>
+      <div className={sidebar ? "pad" : "wrap sec-s"}>
         <div className="row sp">
           <div>
             <span className="kick">Account</span>
@@ -89,7 +92,7 @@ export function ProfilePage() {
         {/* Card column (340 px, the card's width) and the tab box filling the rest; auto-fit left an empty column on wide screens. */}
         <div className="grid grid-cols-1 md:grid-cols-[340px_1fr]" style={{ gap: 28, marginTop: 28, alignItems: "start" }}>
           <ProfileSidebar tabs={tabs} current={tab} onSelect={(t) => (t === tab ? null : dirty ? setPending(t) : open(t))} />
-          <div className="box col" style={{ gap: 18 }} key={`${tab}-${resetKey}`}>
+          <div className="card card-pr col" style={{ gap: 18 }} key={`${tab}-${resetKey}`}>
             {tab === "personal" && <PersonalTab {...tabProps} />}
             {tab === "boutique" && <BoutiqueTab {...tabProps} />}
             {tab === "location" && <LocationTab {...tabProps} />}
@@ -122,6 +125,7 @@ export function ProfilePage() {
         {page}
       </ProviderShell>
     );
+  if (sidebar) return <AdminShell active="profile">{page}</AdminShell>;
   return (
     <div className="scr" style={{ minHeight: "100vh" }}>
       <TopNav />

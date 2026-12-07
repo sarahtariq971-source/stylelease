@@ -1,7 +1,8 @@
 "use client";
 // Signed-in top navigation (Nav board) with the occasion links to Browse. Notifications wait for F15
 // and AI Studio is 8th semester (DECISIONS 4 Dec 2026); log out asks first (#431). As on the Nav board, a
-// provider's avatar leads to the provider area (My listings until the F17 dashboard exists).
+// provider's avatar leads to the provider area (My listings until the F17 dashboard exists). Customers
+// get a "My rentals" link and administrators a "Disputes" link (Module 7) until their dashboards exist.
 import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -24,6 +25,8 @@ export function TopNav() {
           Style<i>Lease</i>
         </Link>
         <div className="ic-r">
+          {user.role === "CUSTOMER" && <Link href="/rentals" className="sm">My rentals</Link>}
+          {user.role === "ADMINISTRATOR" && <Link href="/admin/disputes" className="sm">Disputes</Link>}
           <Link href={user.role === "CLOTHING_PROVIDER" ? "/provider/listings" : "/profile"} className="row" style={{ gap: 8, textDecoration: "none", color: "var(--ink)" }}>
             <Avatar user={user} />
             <span className="sm hide-m">{user.name.split(" ")[0]}</span>

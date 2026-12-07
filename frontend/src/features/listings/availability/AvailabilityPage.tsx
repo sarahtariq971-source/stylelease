@@ -119,10 +119,7 @@ function Calendar() {
       </div>
       <div className="pad col" style={{ gap: 20 }}>
         <div className="row sp">
-          <div>
-            <span className="kick">FR-015 · Availability management</span>
-            <h1 className="h1" style={{ marginTop: 6 }}>Availability</h1>
-          </div>
+          <h1 className="h1">Availability</h1>
           <div className="row">
             <button type="button" className="ib" aria-label="Previous month" disabled={atStart} onClick={() => move(-1)}>‹</button>
             <b>{monthLabel}</b>

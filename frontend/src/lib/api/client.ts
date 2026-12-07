@@ -61,3 +61,15 @@ export async function api<T>(path: string, { method = "GET", body, form, retry =
   }
   return data as T;
 }
+
+// Private files (condition photos, SRDS 4.2 items 8 and 15) need the access token, which an <img>
+// tag cannot send, so they are fetched here and shown from a local object URL.
+export async function apiFile(path: string, retry = true): Promise<string> {
+  const res = await fetch(`${API_URL}${path}`, {
+    headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+    credentials: "include",
+  }).catch(() => null);
+  if (res?.status === 401 && retry && refreshHandler && (await refreshHandler())) return apiFile(path, false);
+  if (!res?.ok) throw new ApiError(res?.status ?? 0, "PHOTO", "This photo couldn't be loaded.");
+  return URL.createObjectURL(await res.blob());
+}

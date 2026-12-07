@@ -1,0 +1,32 @@
+/* Board-local styles of the BookingRequest and M7 boards (their <style> blocks), kept word for word,
+   plus the day buttons that let a customer pick dates in the .cal grid. */
+.opt{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--bd);background:var(--sf)}.opt.on{border-color:var(--red);background:var(--reds)}
+.opt{cursor:pointer}.opt input{accent-color:var(--pr);margin-top:4px}
+
+/* #177: calendar days are buttons so a start date can be chosen with mouse or keyboard. */
+.cal.pick span{padding:0}
+.cal.pick button{all:unset;display:block;width:100%;padding:8px 0;cursor:pointer;text-align:center}
+.cal.pick button:disabled{cursor:not-allowed}
+.cal.pick button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.cal.pick span:has(button:not(:disabled)):hover{box-shadow:inset 0 0 0 1px var(--gold)}
+
+/* ProvRequests board (#307): request list items and the list + detail grid. */
+.li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px;border-bottom:1px solid var(--bd);text-decoration:none;color:var(--ink)}.li.on{background:var(--reds);box-shadow:inset 3px 0 0 var(--red)}.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+button.li{width:100%;border-width:0 0 1px;background:none;font:inherit;text-align:left;cursor:pointer}
+button.li:not(.on):hover{background:var(--alt)}
+.req-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
+.req-g .req-d{grid-column:span 2}
+@media (max-width:760px){.req-g .req-d{grid-column:auto}}
+
+/* RentalDetail, MyRentals and Checkout boards (M7States <style> blocks), kept word for word. */
+.lay{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:24px;align-items:start}@container (max-width:980px){.lay{grid-template-columns:1fr}}.phg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pm{display:flex;gap:12px;align-items:center;padding:16px;border:1px solid var(--bd);background:var(--sf)}.pm.on{border-color:var(--red);background:var(--reds)}
+.rr{display:grid;grid-template-columns:90px minmax(0,1fr) 200px auto;gap:20px;align-items:center;padding:16px;background:var(--sf);border:1px solid var(--bd)}@container (max-width:760px){.rr{grid-template-columns:72px minmax(0,1fr)}.rr .ac{grid-column:1/-1}}
+.pm{cursor:pointer}.pm input{accent-color:var(--pr)}
+.ph-add{border:1.5px dashed var(--bds);outline:0;cursor:pointer;background:var(--sf)}
+.ph-add:hover{border-color:var(--gold);background:var(--accent-soft)}
+.ph-add:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+
+/* AdminDisputes and DisputeDetail boards (#353, #359), kept word for word. */
+.dc{display:grid;grid-template-columns:72px minmax(0,1fr) 160px auto;gap:18px;align-items:center;padding:16px;background:var(--sf);border:1px solid var(--bd)}@container (max-width:760px){.dc{grid-template-columns:56px minmax(0,1fr)}.dc>*:nth-child(n+3){grid-column:1/-1}}
+@container (max-width:760px){.cmp{grid-template-columns:1fr}}

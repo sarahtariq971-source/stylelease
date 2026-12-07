@@ -1,6 +1,6 @@
 """Browse and outfit detail for customers and guests (F9, FR-024, UC-03, figure 5.5.4 without the
-location steps). Only Active listings of Active providers are ever shown (figure 5.6); drafts,
-flagged and removed listings and suspended providers' outfits stay hidden (D18)."""
+location steps). Only Active (or Booked, DECISIONS 7 Dec 2026) listings of Active providers are ever
+shown (figure 5.6); drafts, flagged and removed listings and suspended providers' outfits stay hidden (D18)."""
 from datetime import date
 
 from sqlalchemy import func, select
@@ -14,6 +14,8 @@ from app.schemas.outfit import OutfitCard, OutfitDetail, OutfitPage, ProviderCar
 from app.services.listing_service import UPCOMING, image_url
 
 PAGE_SIZE = 12
+# A Booked outfit can still be requested for other dates (DECISIONS 7 Dec 2026).
+SHOWN = (ListingStatus.ACTIVE, ListingStatus.BOOKED)
 DONE = (BookingStatus.COMPLETED, BookingStatus.REVIEW_SUBMITTED)
 # A rental counts as "rented" once it is paid for (figure 5.6, Confirmed onwards).
 RENTED = (BookingStatus.CONFIRMED, BookingStatus.RENTAL_ACTIVE, BookingStatus.RETURNED,
@@ -23,7 +25,7 @@ RENTED = (BookingStatus.CONFIRMED, BookingStatus.RENTAL_ACTIVE, BookingStatus.RE
 
 def _visible():
     return (select(ClothingListing).join(User, User.user_id == ClothingListing.provider_id)
-            .where(ClothingListing.listing_status == ListingStatus.ACTIVE,
+            .where(ClothingListing.listing_status.in_(SHOWN),
                    User.account_status == AccountStatus.ACTIVE))
 
 

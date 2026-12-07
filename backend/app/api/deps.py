@@ -29,3 +29,17 @@ def current_provider(user: User = Depends(current_user)) -> User:
     if user.role != Role.CLOTHING_PROVIDER:
         raise ApiError(403, "PROVIDERS_ONLY", "Only clothing providers can manage listings.")
     return user
+
+
+def current_customer(user: User = Depends(current_user)) -> User:
+    """UC-07, figure 3.1: only customers request and rent outfits."""
+    if user.role != Role.CUSTOMER:
+        raise ApiError(403, "CUSTOMERS_ONLY", "Only customers can rent outfits.")
+    return user
+
+
+def current_admin(user: User = Depends(current_user)) -> User:
+    """UC-09, figure 3.1: only administrators resolve disputes."""
+    if user.role != Role.ADMINISTRATOR:
+        raise ApiError(403, "ADMINS_ONLY", "Only administrators can do this.")
+    return user

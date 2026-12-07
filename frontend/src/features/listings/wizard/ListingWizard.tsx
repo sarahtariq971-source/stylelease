@@ -111,8 +111,8 @@ export function ListingWizard({ listingId }: { listingId: number | null }) {
       <WizardTopBar savedAt={d.savedAt} canSaveDraft={!live && shown !== "published"} busy={d.busy || d.uploading} onSaveDraft={saveDraft} />
       <div className="pad col" style={{ gap: 20, maxWidth: 980 }}>
         <div>
-          <span className="kick">{live ? `Editing ${listingCode(d.listing!.listingId)}` : "M2 · New listing"}</span>
-          <h1 className="h1" style={{ marginTop: 6 }}>{live ? `Edit ${listingTitle(d.listing!)}` : "List an outfit"}</h1>
+          {live && <span className="kick">Editing {listingCode(d.listing!.listingId)}</span>}
+          <h1 className="h1" style={{ marginTop: live ? 6 : 0 }}>{live ? `Edit ${listingTitle(d.listing!)}` : "List an outfit"}</h1>
         </div>
         <WizardSteps at={at} reached={live ? 3 : shown === "published" ? -1 : Math.max(reached, at)}
           onOpen={(s) => open(s === 1 || s === 2 ? (live ? "edit" : s) : (s as View))} />

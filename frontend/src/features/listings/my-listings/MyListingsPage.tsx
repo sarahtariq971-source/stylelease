@@ -94,12 +94,7 @@ export function MyListingsPage() {
       </div>
       <div className="pad col" style={{ gap: 20 }}>
         <div className="row sp">
-          <div>
-            <span className="kick">M2 · Listing management</span>
-            <h1 className="h1" style={{ marginTop: 6 }}>
-              My listings
-            </h1>
-          </div>
+          <h1 className="h1">My listings</h1>
           <span className="xs mut">You can only edit outfits you listed</span>
         </div>
         {removed && <RemovedAlert key={removed.listing.listingId} name={listingTitle(removed.listing)} onUndo={undo} onExpire={expire} />}

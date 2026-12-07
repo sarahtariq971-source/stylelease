@@ -221,12 +221,12 @@ FR-024 (Module 3, assumption A2), FR-055 (ratings shown). Screens: #97 to #102 (
 
 ## F10 Rental request, accept and reject
 FR-041 to FR-044, FR-047, UC-07 steps 1 to 5, figure 5.5.8 (first part), figure 5.6 (Rental Requested → Pending Approval → Accepted / Rejected / Cancelled), figure 5.7. Screens: #177, #179 to #181 and #182, #184 to #186 (request); #178 and #183 (delivery) without the map; #307, #312 and #313, #318 (provider requests); dialogs #442, #450, #451; toasts #404 to #407. Depends on: D9, D10, D17.
-- [ ] Customer picks rental and return dates and pickup or delivery (FR-042, FR-047); the server checks availability (#180) and refuses overlapping dates (#179, "Item unavailable").
-- [ ] Sending the request saves the booking as `PENDING_APPROVAL` (#181), notifies the provider (F15) and appears in the customer's requests.
-- [ ] The customer can cancel a pending request (#442) → `CANCELLED`.
-- [ ] Provider sees new requests (#307) with customer, outfit, dates, handover, rent and deposit; accept (#450) → `ACCEPTED`; reject (#451) → `REJECTED`; empty state #312.
-- [ ] Accepting re-checks availability in the same transaction; two accepted bookings can never overlap.
-- [ ] The customer is notified of acceptance or rejection (FR-056).
+- [x] Customer picks rental and return dates and pickup or delivery (FR-042, FR-047); the server checks availability (#180) and refuses overlapping dates (#179, "Item unavailable").
+- [x] Sending the request saves the booking as `PENDING_APPROVAL` (#181), notifies the provider (F15) and appears in the customer's requests. (Notification comes with F15; the provider sees a count on Requests.)
+- [x] The customer can cancel a pending request (#442) → `CANCELLED`.
+- [x] Provider sees new requests (#307) with customer, outfit, dates, handover, rent and deposit; accept (#450) → `ACCEPTED`; reject (#451) → `REJECTED`; empty state #312.
+- [x] Accepting re-checks availability in the same transaction; two accepted bookings can never overlap.
+- [ ] The customer is notified of acceptance or rejection (FR-056). (Waits for F15; the customer sees the outcome in My rentals.)
 
 **Claude Code verifies:**
 - **API:** request, overlap refused, cancel, accept, reject; accepting an overlapping request is refused; a customer cannot accept; a provider cannot act on another provider's booking; two parallel requests for the same dates leave at most one accepted.
@@ -234,11 +234,11 @@ FR-041 to FR-044, FR-047, UC-07 steps 1 to 5, figure 5.5.8 (first part), figure 
 
 ## F11 Payment and security deposit (sandbox)
 FR-045, FR-046, UC-07 steps 6 to 8, figure 5.5.8 (`processPayment(rent, deposit)`, Payment Failed / Payment Success, `confirmBooking()`), figure 5.6 (Accepted → Payment Pending → Confirmed), SRDS 4.2 items 7, 12. Screens: #187 to #198; dialog #444; toasts #408 to #410. Depends on: D1, D9, D10, D11.
-- [ ] "Pay now" from an accepted booking moves it to `PAYMENT_PENDING` and opens the sandbox payment for rent plus deposit (#187 card, #188 wallet as D1 decides); processing #189.
-- [ ] Success: a `payment` row with rental and deposit amounts, method and date; deposit status `HELD`; booking `CONFIRMED` (#192); listing `BOOKED` for those dates (figure 5.6); notifications to both sides.
-- [ ] Failure keeps `PAYMENT_PENDING` and shows #190 (UC-07 alternative flow); payment window expiry #191 as D10 decides.
-- [ ] Card details never touch our server or database (SRDS 4.2 item 7); the gateway's callback is verified before a booking is confirmed.
-- [ ] Leaving the payment page asks first (#444).
+- [x] "Pay now" from an accepted booking moves it to `PAYMENT_PENDING` and opens the sandbox payment for rent plus deposit (#187 card, #188 wallet as D1 decides); processing #189.
+- [x] Success: a `payment` row with rental and deposit amounts, method and date; deposit status `HELD`; booking `CONFIRMED` (#192); listing `BOOKED` for those dates (figure 5.6); notifications to both sides. (Notifications wait for F15.)
+- [x] Failure keeps `PAYMENT_PENDING` and shows #190 (UC-07 alternative flow); payment window expiry #191 as D10 decides. (D10: no payment window, so #191 is left out.)
+- [x] Card details never touch our server or database (SRDS 4.2 item 7); the gateway's callback is verified before a booking is confirmed.
+- [x] Leaving the payment page asks first (#444).
 
 **Claude Code verifies** (sandbox only; no real money):
 - **API:** successful and failed sandbox payments; a forged or unsigned callback is refused; paying someone else's booking is refused; amounts always come from the server, never from the browser.
@@ -246,10 +246,10 @@ FR-045, FR-046, UC-07 steps 6 to 8, figure 5.5.8 (`processPayment(rent, deposit)
 
 ## F12 My rentals, rental detail, cancel and history
 FR-048, FR-058, figure 5.6. Screens: #199 to #208 (my rentals), #209 to #228 (rental detail by status); dialog #443; toast #411.
-- [ ] Tabs active and upcoming (#199), requests (#200), history (#201), cancelled and rejected (#202), empty (#203).
-- [ ] Rental detail shows the right panel for each status: pending approval (#209), accepted pay now (#210), confirmed with handover photos (#211), active (#212), returned being checked (#213), completed with deposit back (#214), damage reported (#215), dispute resolved (#216), rejected (#217), cancelled (#218).
-- [ ] Cancel a confirmed booking before handover (#443) → `CANCELLED`, sandbox refund of rent and deposit, dates released (figure 5.6 "Cancel before handover").
-- [ ] A customer sees only their own bookings (SRDS 4.2 item 9).
+- [x] Tabs active and upcoming (#199), requests (#200), history (#201), cancelled and rejected (#202), empty (#203).
+- [x] Rental detail shows the right panel for each status: pending approval (#209), accepted pay now (#210), confirmed with handover photos (#211), active (#212), returned being checked (#213), completed with deposit back (#214), damage reported (#215), dispute resolved (#216), rejected (#217), cancelled (#218).
+- [x] Cancel a confirmed booking before handover (#443) → `CANCELLED`, sandbox refund of rent and deposit, dates released (figure 5.6 "Cancel before handover").
+- [x] A customer sees only their own bookings (SRDS 4.2 item 9).
 
 **Claude Code verifies:**
 - **API:** each tab's filter; cancel allowed only before handover; another customer gets 403 or 404.
@@ -257,11 +257,11 @@ FR-048, FR-058, figure 5.6. Screens: #199 to #208 (my rentals), #209 to #228 (re
 
 ## F13 Handover and return with condition photos
 FR-047, FR-049, figure 5.6 (Confirmed → Rental Active → Returned → Completed), figure 5.7 (Receive item, upload before photos; return item, upload after photos; compare photos). Screens: #308 to #310 and #314 to #316 (provider), #211 to #214 and #221 to #224 (customer); dialogs #445, #453, #454; toasts #412 to #414. Depends on: D2, D9.
-- [ ] Before photos (at least 3) uploaded at handover by the provider (#308) and/or the customer (#211, dialog #445); stored as `condition_photo` with type `BEFORE`.
-- [ ] "Mark as handed over" (#453) → `RENTAL_ACTIVE` (#309, #212).
-- [ ] Return: after photos (`AFTER`), booking `RETURNED` (#213); provider compares before and after side by side (#310).
-- [ ] "All good, release deposit" (#454) → deposit `REFUNDED` through the sandbox, booking `COMPLETED` (#214), listing back to `ACTIVE` (figure 5.6 "Item returned"); notifications sent.
-- [ ] Only the booking's customer and provider can upload or view its photos (SRDS 4.2 items 8 and 15).
+- [x] Before photos (at least 3) uploaded at handover by the provider (#308) and/or the customer (#211, dialog #445); stored as `condition_photo` with type `BEFORE`.
+- [x] "Mark as handed over" (#453) → `RENTAL_ACTIVE` (#309, #212).
+- [x] Return: after photos (`AFTER`), booking `RETURNED` (#213); provider compares before and after side by side (#310).
+- [x] "All good, release deposit" (#454) → deposit `REFUNDED` through the sandbox, booking `COMPLETED` (#214), listing back to `ACTIVE` (figure 5.6 "Item returned"); notifications sent. (Notifications wait for F15.)
+- [x] Only the booking's customer and provider can upload or view its photos (SRDS 4.2 items 8 and 15).
 
 **Claude Code verifies** (images generated outside the repository):
 - **API:** each step in order; steps out of order are refused (for example, returning before handover); fewer than 3 before photos refused; outsiders get 403.
@@ -269,10 +269,10 @@ FR-047, FR-049, figure 5.6 (Confirmed → Rental Active → Returned → Complet
 
 ## F14 Damage reports and disputes
 FR-050, FR-051, FR-064, UC-09, figure 5.5.10 (`viewReportedIssues()`, `fetchReports()`, No Reported Issues, `resolveDispute(report, action)`, `updateRecords()`), figure 5.6 (Damage Reported → Dispute Under Review → Dispute Resolved → Completed). Screens: #311 and #317 (provider report), #215, #216 and #225, #226 (customer), #353 to #366 (admin disputes and review); dialogs #446, #447, #459; toasts #415, #424. Depends on: D11, D12.
-- [ ] Provider reports damage at return check (#311) and either side can report a problem during the rental (#446) → `damage_report` `REPORTED`, booking `DAMAGE_REPORTED`, deposit stays `HELD`.
-- [ ] The other side can respond (#447) as D12 decides.
-- [ ] Admin dispute list: open (#353), resolved (#354), empty "No reported issues" (#355, figure 5.5.10).
-- [ ] Admin review (#359 to #362): sees before and after photos, report and response; decides how the deposit is split (#360, dialog #459) → `damage_report.resolution`, `resolved_by`, status resolved; booking `DISPUTE_RESOLVED` then `COMPLETED` once the deposit is settled; both sides notified.
+- [x] Provider reports damage at return check (#311) and either side can report a problem during the rental (#446) → `damage_report` `REPORTED`, booking `DAMAGE_REPORTED`, deposit stays `HELD`.
+- [x] The other side can respond (#447) as D12 decides.
+- [x] Admin dispute list: open (#353), resolved (#354), empty "No reported issues" (#355, figure 5.5.10).
+- [x] Admin review (#359 to #362): sees before and after photos, report and response; decides how the deposit is split (#360, dialog #459) → `damage_report.resolution`, `resolved_by`, status resolved; booking `DISPUTE_RESOLVED` then `COMPLETED` once the deposit is settled; both sides notified.
 
 **Claude Code verifies:**
 - **API:** report by provider and by customer; resolve by admin; a non-admin cannot resolve (403); a dispute cannot be resolved twice; deposit amounts add up to the deposit held.

@@ -20,6 +20,9 @@ LIVE = (ListingStatus.ACTIVE, ListingStatus.BOOKED, ListingStatus.FLAGGED)
 ACTIVE_BOOKING = (BookingStatus.ACCEPTED, BookingStatus.PAYMENT_PENDING, BookingStatus.CONFIRMED,
                   BookingStatus.RENTAL_ACTIVE)
 UPCOMING = (BookingStatus.PENDING_APPROVAL, *ACTIVE_BOOKING)
+# DECISIONS 7 Dec 2026 (price lock): money fields stay fixed while a request is open and unpaid.
+UNPAID = (BookingStatus.PENDING_APPROVAL, BookingStatus.ACCEPTED, BookingStatus.PAYMENT_PENDING)
+MONEY = ("rental_price", "security_deposit", "delivery_fee")
 
 
 def get_own(db: Session, provider: User, listing_id: int, lock: bool = False) -> ClothingListing:
@@ -101,6 +104,11 @@ def update(db: Session, listing: ClothingListing, data: ListingIn) -> ClothingLi
     """FR-016: a live listing must stay complete; changes apply to new requests only (#287)."""
     if listing.listing_status == ListingStatus.REMOVED:
         raise ApiError(409, "LISTING_REMOVED", "This listing was removed. Restore it before editing.")
+    changes = data.model_dump(exclude_unset=True)
+    money_changed = any(f in changes and changes[f] != getattr(listing, f) for f in MONEY)
+    if money_changed and _bookings(db, listing.listing_id, UNPAID):
+        raise ApiError(409, "PRICE_LOCKED", "This outfit has open requests. Answer them, or wait until they are paid, "
+                       "before changing the price, deposit or delivery fee.")
     _apply(listing, data)
     if listing.listing_status in LIVE:
         _refuse_if_incomplete(db, listing, "A live listing needs every detail. Fill in the highlighted fields.")

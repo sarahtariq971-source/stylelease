@@ -6,7 +6,7 @@ type Props = { start: string; end: string; blocked: boolean; busy: boolean; onAc
 
 export function SelectionCard({ start, end, blocked, busy, onAction, onClear }: Props) {
   return (
-    <div className="card col" style={{ gap: 12 }}>
+    <div className="card card-pr col" style={{ gap: 12 }}>
       <b>
         {daysLabel(start, end)} {blocked ? "blocked" : "selected"}
       </b>

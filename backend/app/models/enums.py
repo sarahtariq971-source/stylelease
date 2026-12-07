@@ -54,3 +54,28 @@ class BookingStatus(StrEnum):
     REVIEW_SUBMITTED = "REVIEW_SUBMITTED"
     REJECTED = "REJECTED"
     CANCELLED = "CANCELLED"
+
+
+class PaymentMethod(StrEnum):
+    # D1, 7 Dec 2026: card (#187) or mobile wallet (#188) through the test gateway.
+    CARD = "CARD"
+    WALLET = "WALLET"
+
+
+class DepositStatus(StrEnum):
+    # D11, 7 Dec 2026.
+    HELD = "HELD"
+    REFUNDED = "REFUNDED"
+    PARTLY_REFUNDED = "PARTLY_REFUNDED"
+
+
+class PhotoType(StrEnum):
+    # ConditionPhoto.photoType (figure 5.4): at handover and at return (figure 5.7).
+    BEFORE = "BEFORE"
+    AFTER = "AFTER"
+
+
+class DamageStatus(StrEnum):
+    # D12, 7 Dec 2026.
+    REPORTED = "REPORTED"
+    RESOLVED = "RESOLVED"

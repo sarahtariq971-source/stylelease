@@ -25,7 +25,7 @@ export function OutfitCardSkeleton() {
   return (
     <div className="card pc" aria-hidden>
       <div className="ph" />
-      <div className="inf col" style={{ alignItems: "center", gap: 8 }}>
+      <div className="inf col" style={{ gap: 8 }}>
         <div className="sk" style={{ width: "70%" }} />
         <div className="sk" style={{ width: "40%" }} />
       </div>

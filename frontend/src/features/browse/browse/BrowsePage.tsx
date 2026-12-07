@@ -51,8 +51,8 @@ export function BrowsePage() {
   return (
     <div className="scr" style={{ minHeight: "100vh" }}>
       <SiteHeader />
-      <div className="wrap sec-s">
-        <div className="row sp" style={{ alignItems: "flex-end" }}>
+      <div className="wrap" style={{ paddingTop: 28, paddingBottom: 56 }}>
+        <div className="row sp" style={{ alignItems: "flex-end", gap: 16 }}>
           <div>
             <span className="kick">Search</span>
             <h1 className="h2" style={{ marginTop: 6 }}>{title}</h1>

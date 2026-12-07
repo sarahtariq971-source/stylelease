@@ -5,7 +5,7 @@ import { listingCode } from "@/lib/format";
 
 export function PublishedCard({ listingId, onAddAnother }: { listingId: number; onAddAnother: () => void }) {
   return (
-    <section className="card ctr" style={{ padding: "48px 24px" }}>
+    <section className="card card-pr ctr" style={{ padding: "48px 24px" }}>
       <span className="kick">Listing is live · {listingCode(listingId)}</span>
       <h2 className="h1" style={{ marginTop: 8 }}>
         Your outfit is now in search

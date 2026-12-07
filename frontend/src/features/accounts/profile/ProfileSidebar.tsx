@@ -34,14 +34,17 @@ export function ProfileSidebar({ tabs, current, onSelect }: Props) {
   }
 
   return (
-    <div className="card col md:max-w-[340px]" style={{ gap: 14, alignItems: "center", textAlign: "center" }}>
-      <Avatar user={user} large />
-      <div>
-        <b>
-          {user.name}
-          {user.boutiqueName ? ` · ${user.boutiqueName}` : ""}
-        </b>
-        <div className="xs mut">{user.email}</div>
+    <div className="card card-pr col md:max-w-[340px]" style={{ gap: 14, padding: 20 }}>
+      {/* Left-aligned header: photo beside the name and email (Khadija, 7 Dec 2026). */}
+      <div className="row" style={{ flexWrap: "nowrap", gap: 14 }}>
+        <Avatar user={user} large />
+        <div style={{ minWidth: 0 }}>
+          <b>
+            {user.name}
+            {user.boutiqueName ? ` · ${user.boutiqueName}` : ""}
+          </b>
+          <div className="xs mut" style={{ overflowWrap: "anywhere" }}>{user.email}</div>
+        </div>
       </div>
       <input
         ref={file}
@@ -52,11 +55,11 @@ export function ProfileSidebar({ tabs, current, onSelect }: Props) {
         aria-hidden
         onChange={(e) => upload(e.target.files?.[0])}
       />
-      <SubmitButton type="button" busy={uploading} busyLabel="Uploading…" className="btn btn-s btn-sm" onClick={() => file.current?.click()}>
+      <SubmitButton type="button" busy={uploading} busyLabel="Uploading…" className="btn btn-s btn-sm" style={{ alignSelf: "flex-start" }} onClick={() => file.current?.click()}>
         Change photo
       </SubmitButton>
       <div className="hr" style={{ width: "100%" }} />
-      <nav className="col" style={{ gap: 0, width: "100%", textAlign: "left" }} aria-label="Profile sections">
+      <nav className="col" style={{ gap: 0, width: "100%" }} aria-label="Profile sections">
         {tabs.map((t) => {
           const on = t === current;
           return (

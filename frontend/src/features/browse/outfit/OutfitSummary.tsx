@@ -1,6 +1,6 @@
 // Right-hand column of the outfit page (#125, #127, #128): who listed it, name, provider, price and
-// size, availability, handover options, and for guests the note to log in. The request button
-// comes with F10 and "Try it on me" and the colour match are 8th semester.
+// size, availability, handover options, the request button (F10), and for guests the note to log
+// in. "Try it on me" and the colour match are 8th semester.
 import { Check } from "lucide-react";
 import Link from "next/link";
 import type { OutfitDetail } from "@/lib/api/outfits";
@@ -8,6 +8,7 @@ import { pkr } from "@/lib/format";
 import { AvailabilityBox } from "./AvailabilityBox";
 import { ProviderAvatar } from "./ProviderCard";
 import { RentalBox } from "./RentalBox";
+import { RequestButton } from "./RequestButton";
 
 export function OutfitSummary({ outfit, guest, back }: { outfit: OutfitDetail; guest: boolean; back: string }) {
   const { provider } = outfit;
@@ -35,6 +36,7 @@ export function OutfitSummary({ outfit, guest, back }: { outfit: OutfitDetail; g
           </span>
         )}
       </div>
+      <RequestButton listingId={outfit.listingId} />
       {guest && (
         <p className="alert a-go">
           <span>

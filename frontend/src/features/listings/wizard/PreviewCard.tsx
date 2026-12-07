@@ -9,7 +9,7 @@ export function PreviewCard({ listing }: { listing: Listing }) {
   const handover = listing.handoverOptions.map((h) => HANDOVER_LABELS[h]).join(", ");
   const tags = [listing.category, listing.color, ...listing.occasions].filter(Boolean) as string[];
   return (
-    <section className="card" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 24 }}>
+    <section className="card card-pr" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 24 }}>
       <ListingPhoto url={listing.images[0]?.url} shape="w">
         {!listing.images.length && "Cover photo"}
       </ListingPhoto>

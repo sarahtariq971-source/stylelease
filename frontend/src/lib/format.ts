@@ -26,3 +26,17 @@ export function daysLabel(start: string, end: string) {
   if (a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()) return `${a.getDate()}–${b.getDate()} ${month(b)}`;
   return `${a.getDate()} ${month(a)} – ${b.getDate()} ${month(b)}`;
 }
+
+export const bookingCode = (id: number) => `SL-B-${String(id).padStart(4, "0")}`;
+
+// DECISIONS 7 Dec 2026: rent for 3, 5 or 7 days is the 3-day price ÷ 3 × days, rounded (as the server).
+export const rentFor = (price: number, days: number) => Math.floor((price * days * 2 + 3) / 6);
+
+export function addDays(day: string, n: number) {
+  const d = parseDay(day);
+  d.setDate(d.getDate() + n);
+  return dayKey(d);
+}
+
+// "Fri 12 Dec" in the request date boxes (#177).
+export const longDay = (day: string) => parseDay(day).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });

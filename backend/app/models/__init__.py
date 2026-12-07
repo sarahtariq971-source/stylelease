@@ -4,7 +4,11 @@ from app.models.availability import Availability
 from app.models.body_measurement import BodyMeasurement
 from app.models.booking import Booking
 from app.models.clothing_listing import ClothingListing
+from app.models.condition_photo import ConditionPhoto
+from app.models.damage_report import DamageReport
 from app.models.email_otp import EmailOtp
 from app.models.listing_image import ListingImage
+from app.models.payment import Payment
 
-__all__ = ["User", "Availability", "BodyMeasurement", "Booking", "ClothingListing", "EmailOtp", "ListingImage"]
+__all__ = ["User", "Availability", "BodyMeasurement", "Booking", "ClothingListing", "ConditionPhoto", "DamageReport",
+           "EmailOtp", "ListingImage", "Payment"]

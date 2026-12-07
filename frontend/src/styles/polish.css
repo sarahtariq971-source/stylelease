@@ -94,10 +94,10 @@ button.card:focus-visible {
 
 /* Profile menu items (#59, #64): current item as drawn, a soft hover for the others. */
 .pnav-i {
-  padding: 10px 12px;
+  padding: 12px 14px;
   text-align: left;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
   background: transparent;
 }
@@ -158,3 +158,16 @@ button.card:focus-visible {
 /* A box framed like the primary button: the strip between the two lines is filled with the
    button colour, with the gold inner line (Create account box, Khadija, 5 Dec 2026). */
 .card.card-pr{border-color:var(--pr);box-shadow:inset 0 0 0 4px var(--pr),inset 0 0 0 5px var(--gold)}
+
+/* Larger sidebar menu text in the provider and admin dashboards (Khadija, 7 Dec 2026). */
+.side a{font-size:17px;padding:13px 24px}
+.side .gl{font-size:13px;padding:18px 24px 6px}
+.side .cnt{font-size:12px}
+.side > .xs{font-size:14px}
+/* Room inside the filled frame, so content does not touch the gold line. */
+.card.card-pr{padding:22px}
+
+/* Page content starts at the same left edge as the top navigation on every screen width, instead
+   of a centred 1240 px column that leaves a wide empty space on large screens (Khadija, 7 Dec 2026).
+   The side padding (32 px, 16 px on mobile) stays as on the boards. */
+.wrap{max-width:none}

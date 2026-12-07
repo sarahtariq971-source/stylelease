@@ -17,12 +17,13 @@ BOOKING_WORDS = {BookingStatus.PENDING_APPROVAL: "a booking request", BookingSta
                  BookingStatus.RENTAL_ACTIVE: "an active rental"}
 
 
-def _bookings(db: Session, listing_id: int) -> list[Booking]:
-    return list(db.scalars(select(Booking).where(
-        Booking.listing_id == listing_id, Booking.booking_status.in_(UPCOMING)).order_by(Booking.start_date)))
+def _bookings(db: Session, listing_id: int, lock: bool = False) -> list[Booking]:
+    # lock: a locking read sees a request saved a moment ago, which the transaction's snapshot may not.
+    query = select(Booking).where(Booking.listing_id == listing_id, Booking.booking_status.in_(UPCOMING))
+    return list(db.scalars((query.with_for_update() if lock else query).order_by(Booking.start_date)))
 
 
-def _short_name(name: str) -> str:
+def short_name(name: str) -> str:
     # "Ayesha K." as #299 shows: the provider sees who booked without the full surname.
     parts = name.split()
     return f"{parts[0]} {parts[-1][0]}." if len(parts) > 1 else parts[0]
@@ -41,7 +42,7 @@ def get(db: Session, listing: ClothingListing) -> AvailabilityOut:
     blocked = [BlockedSlot(slot_no=s.slot_no, start_date=s.start_date, end_date=s.end_date)
                for s in listing.slots if not s.is_available]
     bookings = [CalendarBooking(booking_id=b.booking_id, start_date=b.start_date, end_date=b.end_date,
-                                status=b.booking_status, customer_name=_short_name(b.customer.name))
+                                status=b.booking_status, customer_name=short_name(b.customer.name))
                 for b in _bookings(db, listing.listing_id)]
     return AvailabilityOut(blocked=blocked, bookings=bookings)
 
@@ -63,7 +64,7 @@ def save(db: Session, listing: ClothingListing, data: AvailabilityIn) -> Availab
     for (_, prev_end), (start, end) in zip(ranges, ranges[1:]):
         if start <= prev_end:
             raise ApiError(409, "ALREADY_BLOCKED", f"{days_label(start, end)} overlaps dates you already blocked.")
-    for booking in _bookings(db, listing.listing_id):
+    for booking in _bookings(db, listing.listing_id, lock=True):
         for start, end in ranges:
             if (start, end) not in existing and start <= booking.end_date and booking.start_date <= end:
                 # #301 booked-date conflict

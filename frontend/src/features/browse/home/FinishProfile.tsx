@@ -24,7 +24,7 @@ export function FinishProfile() {
 
   if (steps.length === 0) return null;
   return (
-    <div className="wrap" style={{ paddingBottom: 40 }}>
+    <div className="wrap" style={{ paddingBottom: 32 }}>
       <div className="card" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 20, alignItems: "center" }}>
         <div>
           <span className="kick">Finish your profile</span>

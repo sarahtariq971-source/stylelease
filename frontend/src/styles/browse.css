@@ -14,3 +14,21 @@
 .srch input{all:unset;flex:1;min-height:42px;color:var(--ink)}
 .srch input::placeholder{color:var(--mut)}
 .srch:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Outfit cards: name, provider and price start at the photo's left edge (Khadija, 7 Dec 2026). */
+.pc .inf{text-align:left;padding:14px 0 2px;display:grid;gap:3px}
+.pc .nm{font-size:16px;font-weight:500}
+.pc:hover .nm{color:var(--redi)}
+
+/* Left alignment (Khadija, 7 Dec 2026): the main outfit photo starts at the page's left edge with
+   the thumbnails in a row under it, and outfit cards drop their outer frame so the photo lines up
+   with the headings; the photo keeps its gold inner line. */
+.gal{grid-template-columns:minmax(0,1fr)}
+.gal .th{flex-direction:row!important;order:2;flex-wrap:wrap}
+.card.pc{padding:0;border:0;box-shadow:none;background:transparent}
+/* On wide screens the outfit photo stays a readable size and the details sit right beside it,
+   both starting from the left edge (one column on mobile, as before). */
+@media (min-width:761px){.split:has(> .gal){grid-template-columns:minmax(0,640px) minmax(340px,620px);justify-content:start}}
+/* Outfit card grids: as many cards of at least 210 px as fit, so photos stay a little smaller on
+   wide screens (Khadija, 7 Dec 2026); two per row on mobile as before. */
+@media (min-width:761px){.g4:has(> .pc){grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
