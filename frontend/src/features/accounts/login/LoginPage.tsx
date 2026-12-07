@@ -23,7 +23,7 @@ export type Problem =
 export function LoginPage() {
   const router = useRouter();
   const params = useSearchParams();
-  const { status, startSession } = useAuth();
+  const { status, user, startSession } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
@@ -32,11 +32,11 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false);
   const unlock = useCallback(() => setProblem(null), []);
   const reason = params.get("reason");
-  const next = safeNext(params.get("next"));
+  const nextParam = params.get("next");
 
   useEffect(() => {
-    if (status === "in" && !busy) router.replace(next);
-  }, [status, busy, next, router]);
+    if (status === "in" && !busy) router.replace(safeNext(nextParam, user?.role));
+  }, [status, busy, nextParam, user, router]);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -49,8 +49,9 @@ export function LoginPage() {
     setBusy(true);
     setProblem(null);
     try {
-      startSession(await authApi.login(email.trim(), password, remember));
-      router.replace(next);
+      const session = await authApi.login(email.trim(), password, remember);
+      startSession(session);
+      router.replace(safeNext(nextParam, session.user.role));
     } catch (err) {
       setBusy(false);
       if (!(err instanceof ApiError)) throw err;

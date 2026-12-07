@@ -1,9 +1,8 @@
 // #53 All set. The outfit count and the match and colour buttons are 8th-semester features, so the
-// card links to the profile, the temporary landing page (DECISIONS 4 Dec 2026).
+// card links to the profile, where the details just saved can be changed.
 // Three outfit photos sit above the heading (decorative, DECISIONS 5 Dec 2026).
 import Link from "next/link";
 import { LookPhoto } from "@/components/ui/LookPhoto";
-import { HOME_PATH } from "@/lib/auth/useAuth";
 import { LOOKS } from "@/lib/looks";
 
 const PHOTOS = [LOOKS.kurtaPink, LOOKS.formalRed, LOOKS.mehndi];
@@ -27,7 +26,7 @@ export function AllSetStep({ firstName }: { firstName: string }) {
         Your details are saved. You can change your location, preferences and measurements anytime in your profile.
       </p>
       <div className="row" style={{ justifyContent: "center", marginTop: 24 }}>
-        <Link href={HOME_PATH} className="btn btn-p">
+        <Link href="/profile" className="btn btn-p">
           Go to my profile
         </Link>
       </div>

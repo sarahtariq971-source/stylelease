@@ -6,6 +6,8 @@
 @import "./stylelease.css";
 @import "./polish.css";
 @import "./landing.css";
+@import "./listings.css";
+@import "./browse.css";
 
 /* Point both variable sets at the fonts loaded by next/font in app/layout.tsx. */
 :root {

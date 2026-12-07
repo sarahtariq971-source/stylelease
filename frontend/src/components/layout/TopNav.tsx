@@ -1,12 +1,14 @@
 "use client";
-// Signed-in top navigation (Nav board). Browse, notifications and AI Studio links are hidden until
-// those features exist (DECISIONS 4 Dec 2026); log out asks first (#431).
+// Signed-in top navigation (Nav board) with the occasion links to Browse. Notifications wait for F15
+// and AI Studio is 8th semester (DECISIONS 4 Dec 2026); log out asks first (#431). As on the Nav board, a
+// provider's avatar leads to the provider area (My listings until the F17 dashboard exists).
 import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { HOME_PATH, useAuth } from "@/lib/auth/useAuth";
+import { homePath, useAuth } from "@/lib/auth/useAuth";
 import { Avatar } from "@/components/ui/Avatar";
 import { Dialog } from "@/components/ui/Dialog";
+import { OccasionLinks } from "./OccasionLinks";
 
 export function TopNav() {
   const { user, logout } = useAuth();
@@ -17,12 +19,12 @@ export function TopNav() {
     <header style={{ fontFamily: "var(--fs)", color: "var(--ink)" }}>
       <div className="stripe" />
       <nav className="nav" aria-label="Main">
-        <div className="lk" />
-        <Link className="logo" href={HOME_PATH}>
+        <OccasionLinks />
+        <Link className="logo" href={homePath(user.role)}>
           Style<i>Lease</i>
         </Link>
         <div className="ic-r">
-          <Link href="/profile" className="row" style={{ gap: 8, textDecoration: "none", color: "var(--ink)" }}>
+          <Link href={user.role === "CLOTHING_PROVIDER" ? "/provider/listings" : "/profile"} className="row" style={{ gap: 8, textDecoration: "none", color: "var(--ink)" }}>
             <Avatar user={user} />
             <span className="sm hide-m">{user.name.split(" ")[0]}</span>
           </Link>

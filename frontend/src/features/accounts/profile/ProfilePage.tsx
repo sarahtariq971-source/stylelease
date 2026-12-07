@@ -1,10 +1,13 @@
 "use client";
 // #59 to #74 Profile and settings (FR-005 to FR-009): tabs per role, saved (#65), save error (#66),
-// unsaved changes dialog (#437), toast #381. Also the temporary landing page after login.
+// unsaved changes dialog (#437), toast #381. Also the temporary landing page after login. Providers
+// see it inside the provider sidebar (Side board, "Profile & settings"), so My listings, Add listing
+// and Availability are one click away (decision of 6 Dec 2026).
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth/useAuth";
 import { ROLE_LABELS } from "@/lib/options";
+import { ProviderShell } from "@/components/layout/ProviderShell";
 import { TopNav } from "@/components/layout/TopNav";
 import { Alert } from "@/components/ui/Alert";
 import { Dialog } from "@/components/ui/Dialog";
@@ -64,10 +67,10 @@ export function ProfilePage() {
 
   if (!user) return null;
 
-  return (
-    <div className="scr" style={{ minHeight: "100vh" }}>
-      <TopNav />
-      <div className="wrap sec-s">
+  const provider = user.role === "CLOTHING_PROVIDER";
+  const page = (
+    <>
+      <div className={provider ? "pad" : "wrap sec-s"}>
         <div className="row sp">
           <div>
             <span className="kick">Account</span>
@@ -83,9 +86,10 @@ export function ProfilePage() {
             We couldn&apos;t save your changes. Check the highlighted field and try again.
           </Alert>
         )}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 28, marginTop: 28, alignItems: "start" }}>
+        {/* Card column (340 px, the card's width) and the tab box filling the rest; auto-fit left an empty column on wide screens. */}
+        <div className="grid grid-cols-1 md:grid-cols-[340px_1fr]" style={{ gap: 28, marginTop: 28, alignItems: "start" }}>
           <ProfileSidebar tabs={tabs} current={tab} onSelect={(t) => (t === tab ? null : dirty ? setPending(t) : open(t))} />
-          <div className="box col col-span-2 max-md:col-span-1" style={{ gap: 18 }} key={`${tab}-${resetKey}`}>
+          <div className="box col" style={{ gap: 18 }} key={`${tab}-${resetKey}`}>
             {tab === "personal" && <PersonalTab {...tabProps} />}
             {tab === "boutique" && <BoutiqueTab {...tabProps} />}
             {tab === "location" && <LocationTab {...tabProps} />}
@@ -109,6 +113,19 @@ export function ProfilePage() {
           }}
         />
       )}
+    </>
+  );
+
+  if (provider)
+    return (
+      <ProviderShell active="prof" mobileNav={<TopNav />}>
+        {page}
+      </ProviderShell>
+    );
+  return (
+    <div className="scr" style={{ minHeight: "100vh" }}>
+      <TopNav />
+      {page}
     </div>
   );
 }

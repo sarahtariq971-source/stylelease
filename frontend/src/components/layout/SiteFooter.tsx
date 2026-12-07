@@ -1,9 +1,15 @@
 // Site footer (Foot board): ajrak band, logo, link columns, festive stripe. Only pages that exist in
-// Phase 1 are linked; browse, near me, AI Studio and the help pages are added with their features.
+// Phase 1 are linked; near me and AI Studio are 8th semester, the help pages come with F1.
 import Link from "next/link";
 
 const COLUMNS = [
-  { title: "Rent", links: [{ href: "/register", label: "Create an account" }] },
+  {
+    title: "Rent",
+    links: [
+      { href: "/browse", label: "Browse outfits" },
+      { href: "/register", label: "Create an account" },
+    ],
+  },
   { title: "Lend", links: [{ href: "/register?role=provider", label: "Become a provider" }] },
   {
     title: "Account",

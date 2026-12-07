@@ -6,6 +6,7 @@ from app.core.errors import ApiError
 from app.core.security import decode_token, password_fingerprint
 from app.db.session import get_db
 from app.models import User
+from app.models.enums import Role
 from app.services.account_service import ensure_can_sign_in
 
 
@@ -21,3 +22,10 @@ def current_user(request: Request, db: Session = Depends(get_db)) -> User:
     ensure_can_sign_in(user)
     return user
 
+
+
+def current_provider(user: User = Depends(current_user)) -> User:
+    """FR-018, UC-02: only clothing providers manage listings."""
+    if user.role != Role.CLOTHING_PROVIDER:
+        raise ApiError(403, "PROVIDERS_ONLY", "Only clothing providers can manage listings.")
+    return user

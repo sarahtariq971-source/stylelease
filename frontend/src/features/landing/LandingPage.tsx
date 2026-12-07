@@ -1,7 +1,7 @@
 "use client";
 // Landing page: #75 for guests, #76 for a signed-in user (signed-in navigation and a link to their
 // page). The search bar, nearby map and AI Studio sections are 8th semester and left out.
-import { HOME_PATH, useAuth } from "@/lib/auth/useAuth";
+import { useAuth } from "@/lib/auth/useAuth";
 import { PublicNav } from "@/components/layout/PublicNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { TopNav } from "@/components/layout/TopNav";
@@ -25,7 +25,7 @@ export function LandingPage() {
           </p>
         </div>
         <LookRunway
-          primary={signedIn ? { href: HOME_PATH, label: "Open my profile" } : { href: "/register", label: "Start renting" }}
+          primary={signedIn ? { href: "/profile", label: "Open my profile" } : { href: "/register", label: "Start renting" }}
           secondary={
             signedIn ? { href: "/profile?tab=security", label: "Account security" } : { href: "/register?role=provider", label: "Lend your outfits" }
           }
@@ -33,7 +33,7 @@ export function LandingPage() {
       </section>
       <HowRenting />
       <RentalPromise />
-      <LendBanner href={signedIn ? HOME_PATH : "/register?role=provider"} />
+      <LendBanner href={signedIn ? "/profile" : "/register?role=provider"} />
       <SiteFooter />
     </div>
   );

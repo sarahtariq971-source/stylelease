@@ -6,6 +6,31 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### Module 2 choices made while building, 7 Dec 2026
+Accepted by Khadija Rafique on 7 Dec 2026 ("accept all"): the edit page stays at `/provider/listings/edit?listing=<id>`; a description is required to publish; blocking dates has no private reason (the ERD has no column for it); "Save draft" is hidden when editing a live listing. The undo of a removed flagged listing is revisited at F20 (nothing sets `FLAGGED` before moderation exists).
+
+### F9 customer pages, 6 Dec 2026
+Decided by Khadija Rafique on 6 Dec 2026, before F9 is built:
+- **Outfit page address:** `/outfits/[id]`. AuthProvider no longer reads the path itself; a small `PathTracker` inside its own Suspense boundary reports it, so pages with a dynamic segment build (done and checked 6 Dec 2026).
+- **Similar outfits** on the outfit page: other active outfits of the same category, newest first, at most 4 (no AI ranking).
+- **"Choose dates to request"** stays hidden until F10; the outfit page shows the availability calendar only. The guest login gate (#434) comes with F10.
+- **Landing after login:** customers go to the new Home page once F9 is built; providers and administrators keep Profile. This replaces the 4 Dec 2026 "every role lands on Profile" rule for customers only.
+
+### Provider profile inside the provider sidebar, 6 Dec 2026
+Decided by Khadija Rafique on 6 Dec 2026 (option B of three; the others were "provider lands on My listings" and "build F17 first"). Providers still land on Profile after login, but for a clothing provider the Profile page now sits inside the provider sidebar (Side board, "Profile & settings" active), so My listings, Add listing and Availability are one click away. On mobile the sidebar is hidden as on the boards and the normal top nav shows instead. Customers and administrators keep the top-nav Profile page. Dummy or stock photos stay out of the frontend (CLAUDE.md section 4).
+
+### Module 2 listings (D5, D21, D2 extended), 6 Dec 2026
+Decided by Khadija Rafique on 6 Dec 2026 ("sab recommended"). Khadija builds F6 to F8 in this session, although D20 lists Sara as the suggested owner.
+
+- **D5, listing fields (option A, smallest set):** `ClothingListing` gets `name` (outfit name), `description`, `listingStatus` (`DRAFT`, `ACTIVE`, `BOOKED`, `FLAGGED`, `REMOVED`, figure 5.6), `handoverOptions` (`PICKUP`, `DELIVERY`) and `deliveryFee` (whole rupees, needed when delivery is offered). There is **one** `rentalPrice`, the price for 3 days (the 5- and 7-day prices of #283 are left out). Fabric and "Pieces included" are left out; providers write them in the description.
+- **Colour:** the Details step (#282) gets a Colour dropdown, since the AI step (#281) that filled it is 8th semester (FR-013).
+- **Occasions:** a listing can have several occasions, stored comma-separated in the ERD's single `occasion` column (no SRDS change).
+- **Choice lists:** category Lehenga, Gharara, Sharara, Saree, Maxi, Anarkali, Formal suit, Kurta set; size XS, S, M, L, XL; colour Red, Maroon, Pink, Peach, Mustard, Gold, Green, Blue, Purple, Black, White, Beige, Silver, Multi; occasion Mehndi, Dholki, Nikkah, Baraat, Valima, Eid, Party, Formal, Casual.
+- **Rental rules panel (#299) left out** (no minimum rental, gap or "days ahead" columns). The Availability page keeps the calendar and "Bookings this month".
+- **`booking` table created now** with exactly the ERD columns (`booking_id`, `customer_id`, `listing_id`, `start_date`, `end_date`, `handover_option`, `booking_status`), so the listing rules that depend on bookings (remove refused, booked days, edit notice) are real. Rows are created from F10 on.
+- **D2 extended:** listing photos are stored like profile photos in `backend/uploads/` (random names, checked by content), served only through the API.
+- **D21:** display codes (`SL-L-0012`) are formatted from the numeric IDs, not stored.
+
 ### City typed freely, 5 Dec 2026
 Decided by Khadija Rafique on 5 Dec 2026. Replaces the fixed list (Wah Cantt, Islamabad, Rawalpindi, Lahore).
 
@@ -75,11 +100,11 @@ These details follow from the decisions above. The user has not confirmed them s
 - **Weak entities** use composite keys as drawn: `body_measurement (user_id, measurement_no)`, `listing_image (listing_id, image_no)`, `clothing_attribute (listing_id, attribute_no)`, `availability (listing_id, slot_no)`, `condition_photo (booking_id, photo_no)`, `skin_analysis (user_id, analysis_no)`.
 - **Status values** are stored in UPPER_SNAKE_CASE and come only from figure 5.6:
   - booking: `PENDING_APPROVAL`, `ACCEPTED`, `PAYMENT_PENDING`, `CONFIRMED`, `RENTAL_ACTIVE`, `RETURNED`, `DAMAGE_REPORTED`, `DISPUTE_UNDER_REVIEW`, `DISPUTE_RESOLVED`, `COMPLETED`, `REVIEW_SUBMITTED`, `REJECTED`, `CANCELLED`. "Rental Requested" in figure 5.6 is the moment the request is checked; if the outfit is unavailable nothing is saved and the customer sees "Item unavailable" (figure 5.5.8, UC-07 alternative flow). Figure 5.6 draws this as Rental Requested → Rejected; confirm with the user at F10 that not saving the refused request is acceptable.
-  - listing (needs a column, D5): `DRAFT`, `ACTIVE`, `BOOKED`, `FLAGGED`, `REMOVED`.
+  - listing (`listing_status`, D5): `DRAFT`, `ACTIVE`, `BOOKED`, `FLAGGED`, `REMOVED`.
   - account: `PENDING_VERIFICATION`, `ACTIVE`, `SUSPENDED`.
   - role: `CUSTOMER`, `CLOTHING_PROVIDER`, `ADMINISTRATOR`.
   - handover option: `PICKUP`, `DELIVERY`. Condition photo type: `BEFORE`, `AFTER`.
-- **Display codes** in the designs (`SL-L-2287` for a listing, `SL-B-1093` for a booking, `D-031` for a dispute) are formatted from the numeric IDs, not stored (D21 asks to confirm).
+- **Display codes** in the designs (`SL-L-2287` for a listing, `SL-B-1093` for a booking, `D-031` for a dispute) are formatted from the numeric IDs, not stored (D21, confirmed 6 Dec 2026).
 - **Deletes:** a provider "removing" a listing sets its status to `REMOVED` (figure 5.6 has a Removed state, and #452 says past bookings and reviews are kept). Nothing that has bookings is hard-deleted.
 - **Auth:** short-lived access token plus a refresh token in an httpOnly cookie, both issued by FastAPI. Session expires after 30 minutes without activity, with the warning toast #384 two minutes before (designs #7, #384, #432). The backend checks role, ownership and account status on every protected route.
 - **Setup:** Python 3.13, SQLAlchemy 2 and Alembic against local MySQL (PyMySQL driver), Pydantic v2, PyJWT, bcrypt. Node.js 20 or later, Next.js App Router, TypeScript, Tailwind CSS, `lucide-react` icons, fonts Playfair Display and Jost through `next/font/google`.
@@ -91,7 +116,6 @@ These details follow from the decisions above. The user has not confirmed them s
 | ID | Question | Options | Recommendation | SRDS impact | Needed by |
 | --- | --- | --- | --- | --- | --- |
 | D1 | Which sandbox payment gateway? The designs show card (#187) and mobile wallet (#188). | Safepay sandbox (Pakistani, card), JazzCash or Easypaisa sandbox (wallet), Stripe test mode (card only, account must be in a supported country) | Safepay sandbox behind one small adapter in `backend/app/payments/`, so it can be swapped. Keys in the server `.env` only. If wallet sandbox access is not available, show the mobile wallet option as disabled with "Coming soon", after asking. | None (FR-045 and the deployment diagram already name a payment gateway) | F11 |
-| D5 | Listing fields the designs need but the ERD's `ClothingListing` lacks: outfit name, description, fabric, pieces included (#282); prices for 3, 5 and 7 days (the ERD has one `rentalPrice`) and delivery fee (#283); handover options per listing; rental rules (minimum days, gap between rentals, how far ahead, #299); and a listing status for the Draft, Active, Booked, Flagged and Removed states of figure 5.6. | A: add the smallest set of attributes to `ClothingListing`. B: keep only ERD fields and change the screens. | A for name, description, status and handover options (FR-024 already says customers see "descriptions", and figure 5.6 needs a status). Ask separately about 5- and 7-day prices, delivery fee, fabric, pieces and rental rules. | A: new `ClothingListing` attributes | F6 |
 | D9 | Timestamps the designs rely on but the ERD lacks: when a user registered ("New customer registered", #319), when a listing was created, when a booking was requested (24-hour reply limit, #307), when it was accepted (12-hour payment window, #191, #450), when it was returned (24-hour return check, #310). | Add a created time to each table that needs it, or derive from other records, or drop the time rules | Try deriving first (for example, payment time from `Payment.paymentDate`). Ask for each one that cannot be derived. | New attributes if added | F2, F10, F11, F13 |
 | D10 | Booking request extras: customer note (#307), reject reason shared with the customer (#451), cancel reason (#443), the 24-hour auto-expiry of unanswered requests and the 12-hour payment window. | Store them (new attributes), or leave them out | Ask. The reject reason is the most useful to the customer. | New attributes if added | F10, F11, F12 |
 | D11 | Payment details the ERD's `Payment` lacks: a payment status (succeeded or failed) and the gateway's transaction reference; deposit status values. | Add `paymentStatus` and a transaction reference, or keep only a `Payment` row for a successful payment (failure leaves the booking in `PAYMENT_PENDING`) | Keep a `Payment` row only for success and keep failures out (no SRDS change), unless the gateway needs its reference stored to process refunds; ask at F11 once the gateway is chosen. Deposit status values: `HELD`, `REFUNDED`, `PARTLY_REFUNDED`. | None, or new attributes | F11, F14 |
@@ -103,7 +127,6 @@ These details follow from the decisions above. The user has not confirmed them s
 | D17 | Figure 5.5.8 (sequence for rental booking) goes straight from `requestBooking` to `processPayment` with no provider decision, but UC-07 (step 5), FR-044, figure 5.6 (Pending Approval → Accepted) and figure 5.7 (Provider Accepts?) all include the provider accepting or rejecting first. | A: build the provider decision (UC-07, figures 5.6 and 5.7), and the team adds the accept/reject step to figure 5.5.8. B: follow figure 5.5.8 as drawn. | A: three documents agree on it and the designs (#307, #450, #451) are built for it. | A: figure 5.5.8 needs the accept/reject step | F10 |
 | D18 | Admin suspend (#328, #457): the designs ask for a reason ("logged, sent to user") and hide the suspended provider's listings. | Store the reason (new attribute) or send it only as a notification; hide listings by query or by status | Send the reason as a `Notification` to the user (no new attribute); hide a suspended provider's listings in every customer query. | None | F19 |
 | D19 | Public site contact form (#81 to #83). No FR or ERD entity covers it. | Leave it out of Phase 1, or send the message by email (needs D3) | Leave it out; keep the help, FAQ, terms and privacy pages (static text). | None | F1 |
-| D21 | Display codes `SL-L-`, `SL-B-`, `D-` (designs) | Format from numeric IDs, or store separate codes | Format from IDs. | None | F6, F10, F14 |
 
 ## SRDS changes (kept to the minimum)
 
@@ -126,6 +149,9 @@ Approved by Khadija Rafique, 4 Dec 2026, for Module 1:
 - **`User.accountStatus`:** new value `PENDING_VERIFICATION` (D3).
 - **`User.phone`:** unique.
 - **New `User` attributes:** `city`, `profilePhoto`, `providerType` (`INDIVIDUAL` or `BOUTIQUE`), `boutiqueName`, `about`, `pickupAddress`, `handoverOptions`, `latitude`, `longitude` (D6, D8).
+
+Approved by Khadija Rafique, 6 Dec 2026, for Module 2 (D5):
+- **New `ClothingListing` attributes:** `name`, `description`, `listingStatus` (`DRAFT`, `ACTIVE`, `BOOKED`, `FLAGGED`, `REMOVED`), `handoverOptions` (`PICKUP`, `DELIVERY`), `deliveryFee`. `rentalPrice` is the price for 3 days; `occasion` may hold several occasions.
 
 ### Known SRDS issues to fix (not caused by Phase 1)
 - **Section 3.3.1 User Interfaces** still has the template "TO DO" text.

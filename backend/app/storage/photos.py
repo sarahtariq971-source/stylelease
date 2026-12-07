@@ -4,6 +4,7 @@ Files get random names and are checked by real content, not by their extension (
 """
 import io
 import uuid
+from dataclasses import dataclass
 from pathlib import Path
 
 from PIL import Image, UnidentifiedImageError
@@ -13,6 +14,21 @@ from app.core.errors import ApiError
 
 MAX_BYTES = 5 * 1024 * 1024
 FORMATS = {"JPEG": "jpg", "PNG": "png", "WEBP": "webp"}
+
+
+@dataclass(frozen=True)
+class PhotoRule:
+    max_bytes: int
+    formats: tuple[str, ...]
+    too_large: str
+    wrong_type: str
+
+
+PROFILE_RULE = PhotoRule(MAX_BYTES, ("JPEG", "PNG", "WEBP"),
+                         "This photo is larger than 5 MB. Choose a smaller one.", "Use a JPG, PNG or WebP photo.")
+# F6 photos step (#277, toast #393): JPG or PNG, 8 MB each.
+LISTING_RULE = PhotoRule(8 * 1024 * 1024, ("JPEG", "PNG"),
+                         "Use JPG or PNG under 8 MB.", "Use JPG or PNG under 8 MB.")
 MEDIA_TYPES = {"jpg": "image/jpeg", "png": "image/png", "webp": "image/webp"}
 
 
@@ -22,18 +38,21 @@ def _folder(kind: str) -> Path:
     return folder
 
 
-def save_photo(kind: str, data: bytes) -> str:
+def save_photo(kind: str, data: bytes, rule: PhotoRule = PROFILE_RULE) -> str:
     """Returns the stored file name. Raises 413 or 415 with a message for the screen."""
-    if len(data) > MAX_BYTES:
-        raise ApiError(413, "PHOTO_TOO_LARGE", "This photo is larger than 5 MB. Choose a smaller one.")
+    if len(data) > rule.max_bytes:
+        raise ApiError(413, "PHOTO_TOO_LARGE", rule.too_large)
     try:
         with Image.open(io.BytesIO(data)) as img:
             fmt = img.format
             img.verify()
-    except (UnidentifiedImageError, OSError, SyntaxError):
+        # verify() misses cut-off files; decoding the pixels proves the photo really opens.
+        with Image.open(io.BytesIO(data)) as img:
+            img.load()
+    except (UnidentifiedImageError, OSError, SyntaxError, Image.DecompressionBombError):
         fmt = None
-    if fmt not in FORMATS:
-        raise ApiError(415, "PHOTO_TYPE", "Use a JPG, PNG or WebP photo.")
+    if fmt not in rule.formats:
+        raise ApiError(415, "PHOTO_TYPE", rule.wrong_type)
     name = f"{uuid.uuid4().hex}.{FORMATS[fmt]}"
     (_folder(kind) / name).write_bytes(data)
     return name

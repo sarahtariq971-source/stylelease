@@ -12,16 +12,16 @@ The team works one person at a time. This file is committed together with the co
 
 | # | Phase 1 feature (see docs/PHASE-1-PLAN.md) | Suggested owner | Status | Last touched |
 | --- | --- | --- | --- | --- |
-| F0 | Project setup and tooling | Both | In progress (Module 1 tables migrated; admin seed not run yet) | 2026-12-04 |
+| F0 | Project setup and tooling | Both | In progress (Module 1 and 2 tables migrated; administrator account exists in Khadija's database) | 2026-12-06 |
 | F1 | App shell, public pages and design base | Both | In progress (landing page, public nav, footer done; help pages and become-a-provider page not started) | 2026-12-05 |
 | F2 | Registration with role | Khadija | In progress (built and checked; see open questions) | 2026-12-04 |
 | F3 | Log in, log out, sessions and role-based access | Khadija | In progress (built and checked; see open questions) | 2026-12-04 |
 | F4 | Password change and recovery | Khadija | In progress (built and checked; see open questions) | 2026-12-04 |
 | F5 | Onboarding and profile | Khadija | In progress (built and checked; see open questions) | 2026-12-04 |
-| F6 | Add and edit a listing | Sara | Not started | |
-| F7 | My listings, remove and ownership | Sara | Not started | |
-| F8 | Availability calendar | Sara | Not started | |
-| F9 | Customer home, browse and outfit detail | Khadija | Not started | |
+| F6 | Add and edit a listing | Sara (built by Khadija) | Done (re-checked 7 Dec 2026 after F9; committed, not pushed) | 2026-12-07 |
+| F7 | My listings, remove and ownership | Sara (built by Khadija) | Done (re-checked 7 Dec 2026 after F9; committed, not pushed) | 2026-12-07 |
+| F8 | Availability calendar | Sara (built by Khadija) | Done (re-checked 7 Dec 2026 after F9; committed, not pushed) | 2026-12-07 |
+| F9 | Customer home, browse and outfit detail | Khadija | Done (verified 6 Dec 2026; request button and #97 rental cards move to F10/F12; committed, not pushed) | 2026-12-06 |
 | F10 | Rental request, accept and reject | Sara | Not started | |
 | F11 | Payment and security deposit (sandbox) | Sara | Not started | |
 | F12 | My rentals, rental detail, cancel and history | Sara | Not started | |
@@ -43,13 +43,92 @@ Status values: Not started, In progress, Blocked (say on what), Done (all accept
 
 List anything Claude Code asked that has not been answered yet. Remove it once the answer is in `docs/DECISIONS.md`.
 
-- Khadija: fill in `ADMIN_*` in `backend/.env` so the admin seed can be run and checked twice (F0).
 - Khadija: confirm the choices Claude made where the documents give no values (all easy to change): measurement ranges (height 120 to 200 cm; bust 26 to 56, waist 20 to 50, hips 28 to 60 in); sizes XS to XL; budgets (under 3,000 / 3,000 to 8,000 / 8,000 to 15,000 / over 15,000 PKR).
 - Khadija: confirm the copy changes that remove 8th-semester wording (AI studio, try-on, distances, "16 outfits within 5 km", undertone note) and two small changes: the reset page says "8 characters, with a number" (the board says "and a capital letter", which the agreed rule does not require), and Security shows "Changing it logs you out of other devices" instead of "Last changed 3 months ago" (the ERD has no date for that).
 - Khadija: the OpenStreetMap map tiles show some place names in Urdu script (OSM's local names). CLAUDE.md says no Urdu text in the UI. Options: keep OSM tiles (they are map data, not our text), or switch to an English-label tile style (needs another tile provider; ask before choosing one).
-- Khadija: F3 "Role detection" and the login gate #434 wait for F9/F17/F18 and F10. Until then every role lands on Profile (decision of 4 Dec 2026).
+- Khadija: F3 "Role detection": customers now land on Home (F9); providers and administrators still land on Profile until F17/F18. The login gate #434 waits for F10.
+- Khadija: confirm the F9 copy changes: Home "Finish your profile" heading reads "Two minutes to a better fit" (the board's "Get better matches" promises 8th-semester matches); the measurements card says "Height, bust, waist and hips" (board: "Needed for try-on"); "Most rented this month" has the kicker "Popular on StyleLease" (board: "Popular in Wah Cantt", a location feature); Browse titles are "All outfits", "<Occasion> outfits" or "Results for …" (board: "… near Wah Cantt"); the search box takes the place of the sort menu.
+- F10: the plan lists only `ACTIVE` listings in Browse; when F10 sets a listing to `BOOKED` (figure 5.6) it would disappear from Browse. Decide at F10 whether Browse shows `BOOKED` listings too.
 
 ## Log
+
+### 2026-12-07 (PKT) · Khadija Rafique · Module 2 re-check: F6, F7, F8 (not committed)
+
+**Asked:** finish Module 2 of the proposal (photos and details; category, size, colour; occasion and price; availability and dates; add, update, remove) without breaking Module 1, with a consistent UI. Module 2 was already built on 6 Dec; code changed after its checks (F9, AuthProvider, provider sidebar), so it was re-checked end to end.
+**Done:** `features/listings/my-listings/ListingTable.tsx` + `styles/listings.css`: the My listings column headings stay on one line, as on the ProvListings board (they wrapped with a real outfit name). No other code change was needed.
+**Verified by Claude Code** (running servers on 3000 and 8000, `stylelease_fyp`, temporary `*.tmp@check.stylelease.example` accounts, listings, bookings and generated photos, all deleted; Khadija's listing 22 and its photo untouched; Playwright and scripts outside the repo, deleted): API 68/68 (401, 403 customer and other provider on every listing route, 404, 409 publish twice / booked / removed / too few photos / overlapping or booked dates, 413, 415 WebP / renamed / cut-off JPG, 422 for bad prices, unknown choices, short name, past and reversed dates, missing information; rollback keeps a live listing complete; photo key; drafts and removed listings hidden from customers). Browser 31/31: empty state, wizard Photos → Details → Price → missing deposit #284 → publish #286, tabs and counts, edit #287 with toast, block, booked-date conflict #301, unblock, remove refused while booked #394, save draft, remove #452 and undo #271, published outfit on /outfits and /browse for a customer, customer gets access denied on My listings, Module 1 smoke (landing, register, guard with `next`, provider login, customer login, profile, logout). Screenshots at 1280 and 390 px compared with ProvListings, AddListing, Availability and mobile #272, #288, #303: match (AI step, rental rules, dashboard/requests links left out as decided). No sideways scroll at 390 px. `tsc` and `eslint` clean.
+**Decisions:** the Module 2 choices of 6 Dec accepted (recorded in `docs/DECISIONS.md`, 7 Dec 2026).
+**Plan check:** F6, F7, F8 acceptance criteria all met.
+**Note:** on mobile the My listings tabs sit tight and the last one is cut, exactly as on board #272; not changed (design is final).
+**Git:** committed locally ("Add Module 2 listings and customer browse pages", together with F9 and the 6 Dec fixes), not pushed.
+**Next:** Khadija commits Modules 2 and F9; then F10 (rental request, accept and reject), Module 7.
+
+
+### 2026-12-06 (PKT) · Khadija Rafique · Home: greeting removed (not committed)
+
+**Asked:** remove "Assalam o Alaikum, <name>" from the customer Home; it looks odd.
+**Done:** `features/browse/home/HomePage.tsx`: the greeting heading and the city kicker above it are removed (a hidden "Home" heading stays for screen readers); the search box sits alone at the right. `FinishProfile.tsx`: 40 px space under the card so it no longer touches the "Shop by occasion" band when there are no outfits. Differs from the Home board (#97, #98), at Khadija's request.
+**Verified by Claude Code** (temporary customer, deleted; Playwright outside the repo, deleted): at 1280 and 390 px the customer lands on /home, no greeting, search visible, Finish profile and Shop by occasion as before. `tsc` and `eslint` clean.
+**Git:** not committed.
+
+
+### 2026-12-06 (PKT) · Khadija Rafique · F9 customer home, browse and outfit detail (not committed)
+
+**Asked:** build F9 with the plan agreed in this session (decisions recorded in `docs/DECISIONS.md`, 6 Dec 2026). Figures followed: UC-03, 5.5.4 (browse part only), 5.3/5.4 (ClothingListing, ListingImage, Availability, Booking), 5.6 (only Active listings shown).
+**Backend:** `routes/outfits.py` (no login needed): `GET /outfits?search=&occasion=&page=` (Active listings of Active providers, newest first, 12 a page, name search, one occasion), `GET /outfits/popular` (#98, rentals starting this month then newest, 4), `GET /outfits/{id}` (public facts only; `unavailable` merges upcoming bookings and provider blocks without saying which; 404 `NOT_LISTED` for drafts, flagged, removed, suspended providers or unknown ids, #131), `GET /outfits/{id}/similar` (same category, 4). `services/browse_service.py`, `schemas/outfit.py`; `listing_service.image_url` shared.
+**Frontend:** `/home` (customers only: greeting, search, Finish your profile #98 shown only while preferences or measurements are empty, Most rented this month, Shop by occasion), `/browse` (results, count, chips with clear, pager, loading, no results, failed with Try again, guest note #108), `/outfits/[id]` (gallery with thumbnails and viewer #449, price and deposit, size, month calendar with booked days and month arrows, handover, guest note #128, about and details, reviews empty state #130, provider card, similar outfits, #131). Nav: occasion links Mehndi, Baraat, Valima, Eid for guests and signed-in users; footer "Browse outfits". Login: customers land on `/home` (`homePath`), providers and admins on `/profile`. Files under `features/browse/`, `components/layout/{OccasionLinks,SiteHeader}.tsx`, `lib/api/outfits.ts`, `styles/browse.css` (Product board styles).
+**Left out (8th semester or later features):** filters, sort, distance, map, AI Studio, match %, colours, try-on, "Detected by AI", 5- and 7-day prices (D5), size chart, "joined" and "replies within" (D9), rating and storefront (F16), request button and #434 (F10), rental cards on Home (F10/F12), "Wedding season" banner.
+**Verified by Claude Code** (temporary `*.tmp@check.stylelease.example` accounts, 18 listings with generated test photos, 1 blocked range and 2 bookings in `stylelease_fyp`; all rows and the 53 test photo files deleted afterwards, Khadija's draft listing 22 and its photo untouched; Playwright outside the repo, deleted): API 32/32 (only Active of Active providers; draft, removed, flagged, suspended never listed and 404 `NOT_LISTED`; paging 12 + 2; search case-insensitive and `%` literal; occasion matches one of several values; 422 for unknown occasion, page 0, long search, non-number id; detail has no email, phone, address or customer names; unavailable dates include the booking and the block; photos load for guests; similar and popular order). Browser 37/37 at 1280 px plus 390 px screenshots of Browse, Outfit, Home: guest browse, pager, nav occasion links, search, no results, outfit page from a card, guest note, no request button, booked and blocked days in the calendar, viewer (open, next, Escape), similar, reviews empty, #131 for removed and suspended, guest /home sent to login, customer lands on /home, Finish profile, Most rented order, occasion tiles, breadcrumb and logo to /home, provider still lands on Profile and gets 403 on /home, provider My listings photos still load, login `next` back to an outfit. No page errors (only the expected 401 session check for guests and 404 for the removed outfit). `tsc`, `eslint`, `next build` (copy outside the repo, 18 routes, `/outfits/[id]` partial prerender), `compileall`: clean.
+**Note for Khadija:** your listing 22 ("Eid") is still a Draft with 1 photo, so customers do not see it. It needs 3 photos and Publish.
+**Git:** not committed.
+
+
+### 2026-12-06 (PKT) · Khadija Rafique · AuthProvider fix for dynamic routes; F9 decisions (not committed)
+
+**Asked:** fix AuthProvider minimally so `/outfits/:id` works, without breaking Module 1 login; test login, logout and protected routes; then show the F9 plan. F9 itself not started.
+**Cause:** `AuthProvider` (root layout) called `usePathname()` outside a Suspense boundary; with `cacheComponents` on, `next build` refuses to prerender any route with a dynamic segment (reproduced with a test `/outfits/[id]` page: "blocking-prerender-client-hook").
+**Done:** new `frontend/src/lib/auth/PathTracker.tsx` reads the path inside `<Suspense>` and reports it to `AuthProvider.tsx`, which keeps the same logout and idle-timeout logic using that path. F9 decisions recorded in `docs/DECISIONS.md` (6 Dec 2026).
+**Verified by Claude Code** (a copy of the frontend outside the repo with a test `/outfits/[id]` page, deleted afterwards): `next build` passes with the dynamic route (16 routes; `/outfits/[id]` partial prerender); before the fix the same build failed. Browser on Khadija's dev server with temporary customer and provider accounts (deleted): guest on /profile and /provider/listings sent to login with `next`; login returns to the `next` page; session survives reload; customer on a provider page sees "You don't have access"; logout (top nav and provider sidebar) goes to `/login?reason=logged-out` without bouncing to `?next=`; Back to /profile after logout sends to login; provider login lands on Profile, opens My listings, and returns to Availability through `next`; no page errors. `tsc` and `eslint` clean. Not checked: the 30-minute idle logout (same code, only the path source changed).
+**Git:** not committed.
+
+
+### 2026-12-06 (PKT) · Khadija Rafique · Profile: tab box no longer pushed to one side (not committed)
+
+**Asked:** on Profile and settings, the Personal information box sits off to one side; centre it.
+**Cause:** the grid used `repeat(auto-fit,minmax(260px,1fr))` (as in the Profile board HTML). On content wider than about 1150 px it made four columns: card in one, box in two, the fourth empty, so the box ended short of the right edge. It hit customers at 1280 px and providers (wider area since the sidebar change) at laptop widths.
+**Done:** `features/accounts/profile/ProfilePage.tsx`: fixed grid, a 340 px card column (the card's own width) and the tab box filling the rest; one column on mobile.
+**Verified by Claude Code** (temporary provider and customer in `stylelease_fyp`, deleted; Playwright outside the repo, deleted): at 1280 and 1536 px the box now ends exactly at the right edge of the page heading row for both roles, with a 28 px gap after the card; at 390 px card and box are full width, one under the other. `tsc` and `eslint` clean.
+**Git:** not committed.
+
+
+### 2026-12-06 (PKT) · Khadija Rafique · My listings: price and deposit under their headings (not committed)
+
+**Asked:** on My listings, show the deposit amount right under "Deposit", and align the price the same way.
+**Done:** `features/listings/my-listings/ListingRow.tsx`: the price and deposit cells are left-aligned like their headings (they were right-aligned with the `n` class, as on the ProvListings board); amounts still do not wrap.
+**Verified by Claude Code** (temporary provider and draft listing in `stylelease_fyp`, deleted afterwards; Playwright outside the repo, deleted): at 1280 px the text of "PKR 5,500" and "PKR 12,000" starts at the same x as the "Price / 3 days" and "Deposit" headings (681 and 778 px). `tsc` and `eslint` clean.
+**Git:** not committed.
+
+
+### 2026-12-06 (PKT) · Khadija Rafique · Provider profile in the sidebar; availability check (not committed)
+
+**Asked:** dashboards look too simple, add dummy photos; rental availability is not showing; as a provider, Add listing cannot be found from Profile.
+**Found:** availability works, but Khadija's database has no listings yet (`clothing_listing` and `availability` empty), so the calendar shows "No outfits listed yet"; customers see availability only once F9 (outfit page) is built. The dashboards (F9 Home, F17 ProvDash) are not built yet, which is why every role lands on Profile. Dummy photos were not added (CLAUDE.md section 4 forbids stock or sample photos); Khadija has not chosen yet whether F9 or F17 comes next.
+**Done:** decision recorded in `docs/DECISIONS.md` (6 Dec 2026, option B): for a clothing provider, `/profile` is shown inside the provider sidebar (`ProviderShell` with `active="prof"`; new optional `mobileNav` prop keeps the top nav on mobile, where the sidebar is hidden). Files: `components/layout/ProviderShell.tsx`, `ProviderSidebar.tsx`, `features/accounts/profile/ProfilePage.tsx`.
+**Verified by Claude Code** (temporary `prov.tmp@check.stylelease.example` provider in `stylelease_fyp`, deleted afterwards; Playwright outside the repo, files deleted): login lands on Profile with "Profile & settings" active in the sidebar; sidebar links to Add listing, Availability, My listings and back to Profile all open; 390 px shows the top nav, no sidebar, one stripe. `tsc` and `eslint` clean. Customer and admin Profile not re-opened in the browser (their code path is unchanged).
+**Git:** not committed.
+
+
+### 2026-12-06 (PKT) · Khadija Rafique · Module 2 built: F6, F7, F8 (not committed)
+
+**Asked:** build Module 2 (listings: photos, details, category/size/colour, occasion and price, availability, add/edit/remove, provider-only ownership) without breaking Module 1; test everything; no commit. Decisions taken ("sab recommended"), recorded in `docs/DECISIONS.md` (6 Dec 2026): D5 smallest set (name, description, listing_status, handover_options, delivery_fee; one 3-day price), colour on Details, several occasions in `occasion`, choice lists, no rental rules panel, `booking` table now, D2 extended to listing photos, D21 codes from IDs.
+**Database:** migration `0002_module2_listings` adds `clothing_listing`, `listing_image`, `availability`, `booking` to `stylelease_fyp` (Module 1 tables untouched; `alembic check` clean). Old `stylelease` database not accessed. The administrator account already exists (seeded by Khadija).
+**Backend:** models `clothing_listing.py`, `listing_image.py`, `availability.py`, `booking.py`; `schemas/listing.py`; services `listing_service.py` (create, edit, publish with figure 5.5.3 missing-information check, remove refused with an active booking, undo), `listing_image_service.py` (3 to 8 photos, JPG/PNG, 8 MB, checked by content and full decode), `availability_service.py` (blocked ranges, booked-date conflict, row lock); `routes/listings.py` (`POST /listings`, `GET /provider/listings?status=&search=`, `GET/PATCH /listings/{id}`, `POST /listings/{id}/publish`, `DELETE /listings/{id}`, `POST /listings/{id}/restore` (new, for #271 undo), `POST /listings/{id}/images`, `DELETE /listings/{id}/images/{no}`, `GET /listings/{id}/images/{no}?k=` (photo file, the random file name is the key), `GET/PUT /listings/{id}/availability`); `deps.current_provider`; `storage/photos.py` takes a per-kind rule (profile photos keep their 5 MB JPG/PNG/WebP rule).
+**Frontend:** provider shell and sidebar (Side board; unbuilt links hidden), `/provider/listings` (#267 to #276), `/provider/listings/new` and `/provider/listings/edit?listing=` (#277 to #298 without the AI step), `/provider/availability?listing=` (#299 to #306); `lib/api/listings.ts`, `lib/format.ts`, listing choices in `lib/options.ts`, board-local styles in `styles/listings.css`. TopNav: a provider's avatar now links to My listings (Nav board); customers unchanged.
+**Choices made while building (tell Khadija, easy to change):** the edit page uses `?listing=` instead of `[id]` because the root layout's AuthProvider reads the path outside Suspense, which makes `next build` fail for any dynamic segment (F9 `outfits/[id]` will hit the same; fixing AuthProvider then is the real cure). "View listing" on #286 and the toast is replaced by "My listings" until the outfit page (F9) exists. Description is required to publish. The private "reason" select of #300 is left out (no column). "Save draft" is hidden when editing a live listing. Undo trusts the status the screen sends (Draft, Active only when complete, Flagged), so a removed flagged listing could be restored as Active within the 30 s; revisit at F20. Wizard and calendar reset on each fresh visit (Next.js keeps visited pages alive; keyed on `bfcacheId`).
+**Verified by Claude Code** (test copies on ports 8011 and 3011 outside the repo, real MySQL, temporary `@check.stylelease.example` accounts and listings, all deleted; tables back to 0 rows, no files left in `uploads/listing`): Module 2 API 52/52 (401, 403 customer and other provider on every route, 404, 409 publish twice / booked / removed / too many or too few photos / overlapping or booked dates, 413, 415 renamed file / WebP / cut-off JPG, 422 negative, zero, fractional prices, unknown choices, past and reversed dates, missing information); browser 45/45 at 1280 px plus 390 px screenshots compared with ProvListings, AddListing, Availability and the mobile boards (#270, #277, #278, #282 to #287, #299 to #302, #452, #455, toasts #387 to #395 without the AI ones); Module 1 API 26/26 with a stand-in mail server (register, verify code, login, profile, location, preferences, measurements, photo, change password, forgot/reset, refresh, logout, provider boutique) and Module 1 browser 15/15 (guest pages, login error, guard, profile tabs, measurements save, admin login and 403 on provider pages, mobile). `tsc`, `eslint`, `next build` (14 routes), `compileall`, `alembic check`: clean. Screenshots deleted.
+**Not checked:** real Gmail sending (stand-in server used). Khadija's running backend on port 8000 must be restarted to load the new routes.
+**Git:** not committed (Khadija will test first).
+
 
 ### 2026-12-05 (PKT) · Khadija Rafique · Email confirmed working
 

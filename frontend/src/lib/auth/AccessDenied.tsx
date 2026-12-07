@@ -1,15 +1,16 @@
 "use client";
 // #465 403 access denied: a signed-in user opened a page for another role.
 import Link from "next/link";
-import { HOME_PATH, useAuth } from "./useAuth";
+import { homePath, useAuth } from "./useAuth";
 
 export function AccessDenied() {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
+  const home = homePath(user?.role);
   return (
     <div className="scr" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <div className="stripe" />
       <div className="wrap row sp" style={{ paddingBlock: 18, width: "100%" }}>
-        <Link className="logo" href={HOME_PATH}>
+        <Link className="logo" href={home}>
           Style<i>Lease</i>
         </Link>
       </div>
@@ -22,7 +23,7 @@ export function AccessDenied() {
           <h1 className="h1">You don’t have access to this page</h1>
           <p className="mut">This area is for another kind of account. If you think this is a mistake, contact the StyleLease team.</p>
           <div className="row" style={{ justifyContent: "center", marginTop: 8 }}>
-            <Link href={HOME_PATH} className="btn btn-p">
+            <Link href={home} className="btn btn-p">
               Go to my dashboard
             </Link>
             <button type="button" className="btn btn-l" onClick={logout}>

@@ -1,0 +1,16 @@
+/* Board-local styles of the Product board (its <style> block), kept word for word, plus the
+   thumbnail and photo buttons that make the gallery work and the text field inside .srch. */
+.gal{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px}
+@container (max-width:760px){.gal{grid-template-columns:1fr}.gal .th{flex-direction:row!important;order:2}}
+
+.gal button{all:unset;cursor:zoom-in;display:block}
+.gal .th button{cursor:pointer;width:72px}
+.gal button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.gal .th .ph{outline-offset:-4px}
+.gal .th .on .ph{outline-color:var(--red)}
+.gal .th .on .ph.pic::after{border-color:var(--red)}
+.gal .th .ph.pic::after{inset:4px}
+
+.srch input{all:unset;flex:1;min-height:42px;color:var(--ink)}
+.srch input::placeholder{color:var(--mut)}
+.srch:focus-within{outline:2px solid var(--focus);outline-offset:2px}

@@ -2,12 +2,13 @@
 // Session state for the whole app (FR-003, D4): restores the session from the refresh cookie,
 // renews the 15-minute access token while the user is active, and ends the session after
 // 30 idle minutes unless "Keep me logged in" was ticked (#7, #384, #432).
-import { usePathname, useRouter } from "next/navigation";
-import { createContext, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { createContext, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { authApi, type Session, type User } from "@/lib/api/auth";
 import { onRefreshNeeded, setAccessToken } from "@/lib/api/client";
 import { Dialog } from "@/components/ui/Dialog";
 import { useToast } from "@/components/ui/Toast";
+import { PathTracker } from "./PathTracker";
 
 const IDLE_LIMIT = 30 * 60_000;
 const WARN_AT = 28 * 60_000;
@@ -32,7 +33,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<Status>("loading");
   const [user, setUser] = useState<User | null>(null);
   const [expired, setExpired] = useState(false);
-  const path = usePathname();
+  // The current path comes from PathTracker (see there why it is not read here).
+  const [path, setPath] = useState("");
   const [leavingFrom, setLeavingFrom] = useState<string | null>(null);
   // Only the page the user left from is affected; once on another page the guard works as usual.
   if (leavingFrom !== null && leavingFrom !== path) setLeavingFrom(null);
@@ -126,6 +128,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider value={value}>
+      <Suspense fallback={null}>
+        <PathTracker onChange={setPath} />
+      </Suspense>
       {children}
       {expired && (
         <Dialog

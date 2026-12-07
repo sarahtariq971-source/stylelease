@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { HOME_PATH, useAuth } from "@/lib/auth/useAuth";
+import { homePath, useAuth } from "@/lib/auth/useAuth";
 import { AuthHeader } from "@/components/layout/AuthHeader";
 import { DetailsForm } from "./DetailsForm";
 import { RegisterSteps } from "./RegisterSteps";
@@ -12,15 +12,15 @@ import { RoleStep } from "./RoleStep";
 export function RegisterPage() {
   const params = useSearchParams();
   const router = useRouter();
-  const { status } = useAuth();
+  const { status, user } = useAuth();
   const [role, setRole] = useState<"CUSTOMER" | "CLOTHING_PROVIDER">(
     params.get("role") === "provider" ? "CLOTHING_PROVIDER" : "CUSTOMER",
   );
   const [step, setStep] = useState<1 | 2>(1);
 
   useEffect(() => {
-    if (status === "in") router.replace(HOME_PATH);
-  }, [status, router]);
+    if (status === "in") router.replace(homePath(user?.role));
+  }, [status, user, router]);
 
   return (
     <div className="scr" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>

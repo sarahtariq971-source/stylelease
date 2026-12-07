@@ -1,0 +1,33 @@
+/* Board-local styles of the AddListing and Availability boards (their <style> blocks), kept
+   word for word, plus the photo tile and calendar day button that make those boards work. */
+.upl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@container (max-width:760px){.upl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bigcal span{padding:18px 0 22px;font-size:15px;border:1px solid var(--bd)}.bigcal b{padding:8px 0}
+
+/* Uploaded photo inside a .ph frame: the gold inner line stays above the picture. */
+.ph.pic{padding:0;overflow:hidden;outline:0}
+.ph.pic img{width:100%;height:100%;object-fit:cover}
+.ph.pic::after{content:"";position:absolute;inset:10px;border:1px solid var(--gold);pointer-events:none}
+.ph.pic.sm::after{inset:4px}
+.ph-x{position:absolute;top:16px;right:16px;z-index:1}
+.ph-drop{border:1.5px dashed var(--bds);outline:0;cursor:pointer;background:var(--sf)}
+.ph-drop:hover,.ph-drop.over{border-color:var(--gold);background:var(--accent-soft)}
+.ph-drop:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Calendar days are buttons so dates can be chosen with mouse or keyboard (#300). */
+.bigcal button{all:unset;display:block;cursor:pointer;text-align:center;width:100%;margin:-18px 0 -22px;padding:18px 0 22px}
+.bigcal button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.bigcal span:has(button:not(:disabled)):hover{border-color:var(--gold)}
+.bigcal button:disabled{cursor:default}
+
+/* Step labels and tabs that can be clicked keep the boards' look. */
+.steps button,.tabs button{all:unset;cursor:pointer}
+.steps button:focus-visible,.tabs button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Availability page grid (board: auto-fit columns, the calendar two columns wide). */
+.avl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
+.avl-cal{grid-column:span 2}
+@container (max-width:760px){.avl-cal{grid-column:auto}}
+
+/* #267: the column headings stay on one line as on the ProvListings board. */
+.tbl.lst th{white-space:nowrap}

@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { authApi, type User } from "@/lib/api/auth";
 import { ApiError } from "@/lib/api/client";
-import { HOME_PATH, useAuth } from "@/lib/auth/useAuth";
+import { homePath, useAuth } from "@/lib/auth/useAuth";
 import { AuthHeader } from "@/components/layout/AuthHeader";
 import { Alert } from "@/components/ui/Alert";
 import { CodeBoxes } from "@/components/ui/CodeBoxes";
@@ -70,7 +70,7 @@ export function VerifyEmailPage() {
     }
   }
 
-  const nextPath = done?.role === "CUSTOMER" ? "/onboarding" : HOME_PATH;
+  const nextPath = done?.role === "CUSTOMER" ? "/onboarding" : homePath(done?.role);
 
   return (
     <div className="scr" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>

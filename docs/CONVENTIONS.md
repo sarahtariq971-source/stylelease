@@ -31,7 +31,7 @@ frontend/
     │   ├── (public)/         landing, how-it-works, become-a-provider, terms, privacy, browse, outfits/[id], providers/[id]
     │   ├── (auth)/           login, register, forgot-password, reset-password
     │   ├── (customer)/       home, onboarding, rentals, rentals/[id], notifications, profile
-    │   ├── (provider)/       provider/dashboard, provider/listings, provider/listings/new, provider/listings/[id]/edit, provider/availability, provider/requests
+    │   ├── (provider)/       provider/dashboard, provider/listings, provider/listings/new, provider/listings/edit (?listing=, see PROGRESS 6 Dec 2026), provider/availability, provider/requests
     │   ├── (admin)/          admin, admin/users, admin/listings, admin/bookings, admin/disputes, admin/reports
     │   └── not-found.tsx, error.tsx, global-error.tsx
     ├── lib/

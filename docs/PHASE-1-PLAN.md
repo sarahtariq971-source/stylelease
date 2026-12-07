@@ -174,13 +174,13 @@ FR-005 to FR-008. Screens: #49 to #58 (onboarding), #59 to #74 (profile and sett
 
 ## F6 Add and edit a listing
 FR-011 to FR-014, FR-016, UC-02, figure 5.5.3, figure 5.6 (Listing Draft → Active Listing). Screens: #277, #278, #282 to #287 and mobile #288, #289, #293 to #298; toasts #387 to #389, #393. Not built: the AI attributes step #279 to #281 and #290 to #292 (Module 4, 8th): the wizard goes Photos → Details → Price & dates → Review. Depends on: D2, D5, D21.
-- [ ] Photos step: 3 to 8 photos, JPG or PNG, 8 MB each; the server checks the real file type, size and that the image opens; error toast #393.
-- [ ] Details step (#282): category, size, occasion(s), plus the fields approved in D5. FR-013 also needs **colour**, but #282 has no colour field because in the design the AI step (#281) fills it. Before building, ask: add a colour field to the Details step (recommended), or build #281 as a manual attributes step without AI.
-- [ ] Price, deposit and handover step (#283): rental price and security deposit as positive whole rupees; handover options as approved in D5.
-- [ ] Missing fields (#284) list exactly what blocks publishing (UC-02 alternative flow, figure 5.5.3 "Missing Information").
-- [ ] Save draft at any step (`DRAFT`); preview (#285); publish makes it `ACTIVE` (#286, toast #387).
-- [ ] Edit existing (#287): changes apply to new requests only; a notice shows when the outfit has a confirmed booking.
-- [ ] Only clothing providers can create listings, and only for themselves (FR-018).
+- [x] Photos step: 3 to 8 photos, JPG or PNG, 8 MB each; the server checks the real file type, size and that the image opens; error toast #393.
+- [x] Details step (#282): category, size, occasion(s), plus the fields approved in D5. FR-013 also needs **colour**, but #282 has no colour field because in the design the AI step (#281) fills it. Decided 6 Dec 2026: a Colour dropdown on the Details step.
+- [x] Price, deposit and handover step (#283): rental price and security deposit as positive whole rupees; handover options as approved in D5.
+- [x] Missing fields (#284) list exactly what blocks publishing (UC-02 alternative flow, figure 5.5.3 "Missing Information").
+- [x] Save draft at any step (`DRAFT`); preview (#285); publish makes it `ACTIVE` (#286, toast #387).
+- [x] Edit existing (#287): changes apply to new requests only; a notice shows when the outfit has a confirmed booking.
+- [x] Only clothing providers can create listings, and only for themselves (FR-018).
 
 **Claude Code verifies** (images generated in a temporary folder outside the repository, deleted afterwards):
 - **API:** create, save draft, publish, edit; missing fields; each image rule; a customer gets 403; a provider editing another provider's listing gets 403.
@@ -188,10 +188,10 @@ FR-011 to FR-014, FR-016, UC-02, figure 5.5.3, figure 5.6 (Listing Draft → Act
 
 ## F7 My listings, remove and ownership
 FR-016 to FR-018, SRDS 4.2 item 10, figure 5.6 (Provider removes → Removed). Screens: #267 to #276; dialog #452; toasts #390, #394.
-- [ ] Tabs All, Active, Drafts, Flagged, Removed with counts (#267 to #269, #271); empty state #270.
-- [ ] Each row: outfit, status, size, price, deposit, next booking, rating (calculated); actions Edit, Dates, Remove.
-- [ ] Remove asks first (#452) and sets `REMOVED`; it is refused while the outfit has a booking in `ACCEPTED`, `PAYMENT_PENDING`, `CONFIRMED` or `RENTAL_ACTIVE` (toast #394); undo restores the previous status (#271).
-- [ ] A provider only ever sees and changes their own listings.
+- [x] Tabs All, Active, Drafts, Flagged, Removed with counts (#267 to #269, #271); empty state #270.
+- [x] Each row: outfit, status, size, price, deposit, next booking, rating (calculated); actions Edit, Dates, Remove.
+- [x] Remove asks first (#452) and sets `REMOVED`; it is refused while the outfit has a booking in `ACCEPTED`, `PAYMENT_PENDING`, `CONFIRMED` or `RENTAL_ACTIVE` (toast #394); undo restores the previous status (#271).
+- [x] A provider only ever sees and changes their own listings.
 
 **Claude Code verifies:**
 - **API:** list by status; remove and undo; remove refused with an active booking (409); another provider gets 403 or 404 for every listing route.
@@ -199,10 +199,10 @@ FR-016 to FR-018, SRDS 4.2 item 10, figure 5.6 (Provider removes → Removed). S
 
 ## F8 Availability calendar
 FR-015. Screens: #299 to #306; dialog #455; toast #395. Depends on: D5 (rental rules).
-- [ ] Month view (#299) shows available, booked (from bookings) and blocked (from `availability` slots with `is_available = false`) days.
-- [ ] Block a date range (#300, dialog #455) creates a blocked slot; unblocking removes it.
-- [ ] Blocking dates that overlap a booking is refused (#301); saved state #302.
-- [ ] Rental rules panel only as approved in D5.
+- [x] Month view (#299) shows available, booked (from bookings) and blocked (from `availability` slots with `is_available = false`) days.
+- [x] Block a date range (#300, dialog #455) creates a blocked slot; unblocking removes it.
+- [x] Blocking dates that overlap a booking is refused (#301); saved state #302.
+- [x] Rental rules panel only as approved in D5 (left out, decision 6 Dec 2026).
 
 **Claude Code verifies:**
 - **API:** block and unblock; overlap with a booking refused (409); another provider gets 403.
@@ -210,10 +210,10 @@ FR-015. Screens: #299 to #306; dialog #455; toast #395. Depends on: D5 (rental r
 
 ## F9 Customer home, browse and outfit detail
 FR-024 (Module 3, assumption A2), FR-055 (ratings shown). Screens: #97 to #102 (home), #103 to #106, #108 and #109 to #112, #114 (browse), #125 to #138 (outfit detail); dialog #449 (photo viewer).
-- [ ] Customer home (#97 with rentals, #98 new user, #99 loading): greeting, upcoming and pending rentals, shop by occasion (links to browse). Leave out "Your colours", "For you" match cards and "Near you this week" (8th).
-- [ ] Browse: active outfits of active providers only, newest first, 12 per page, text search on outfit name; results (#103), loading (#104), no results (#105), failed (#106), guest browsing (#108). Leave out the filter panel and chips (#107), the sort menu and every distance.
-- [ ] Outfit detail: photos with viewer (#449), name, provider and rating, prices and deposit, size, availability calendar with booked dates (#127), chosen dates (#126), handover options, description, reviews (#129, #130), provider card, guest state (#128), removed listing (#131). Leave out "Try it on me", the colour match note, "Detected by AI" and "Similar outfits" ranking by AI (show other active outfits of the same category instead, or leave the section out; ask).
-- [ ] "Choose dates to request" opens the request flow (F10); guests get the login gate (#434).
+- [x] Customer home (#97 with rentals, #98 new user, #99 loading): greeting, upcoming and pending rentals, shop by occasion (links to browse). Leave out "Your colours", "For you" match cards and "Near you this week" (8th). (Built 6 Dec 2026: #98 and #99; the rental cards of #97 wait for bookings, F10/F12.)
+- [x] Browse: active outfits of active providers only, newest first, 12 per page, text search on outfit name; results (#103), loading (#104), no results (#105), failed (#106), guest browsing (#108). Leave out the filter panel and chips (#107), the sort menu and every distance.
+- [x] Outfit detail: photos with viewer (#449), name, provider and rating, prices and deposit, size, availability calendar with booked dates (#127), chosen dates (#126), handover options, description, reviews (#129, #130), provider card, guest state (#128), removed listing (#131). Leave out "Try it on me", the colour match note, "Detected by AI" and "Similar outfits" ranking by AI (show other active outfits of the same category instead, or leave the section out; ask). (Built 6 Dec 2026: same category, DECISIONS 6 Dec 2026; reviews show #130 until F16.)
+- [ ] "Choose dates to request" opens the request flow (F10); guests get the login gate (#434). (Moved to F10, DECISIONS 6 Dec 2026.)
 
 **Claude Code verifies:**
 - **API:** only `ACTIVE` listings of `ACTIVE` providers are listed; drafts, removed and flagged ones never appear; paging and search; booked dates appear in the calendar data.
