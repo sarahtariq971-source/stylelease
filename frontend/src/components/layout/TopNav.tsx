@@ -1,14 +1,15 @@
 "use client";
-// Signed-in top navigation (Nav board) with the occasion links to Browse. Notifications wait for F15
-// and AI Studio is 8th semester (DECISIONS 4 Dec 2026); log out asks first (#431). As on the Nav board, a
+// Signed-in top navigation (Nav board) with the occasion links to Browse and the notification bell
+// (#234, F15). AI Studio is 8th semester (DECISIONS 4 Dec 2026); log out asks first (#431). As on the Nav board, a
 // provider's avatar leads to the provider area (My listings until the F17 dashboard exists). Customers
-// get a "My rentals" link and administrators a "Disputes" link (Module 7) until their dashboards exist.
+// get a "My rentals" link; administrators get their links from the admin area (AdminShell).
 import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { homePath, useAuth } from "@/lib/auth/useAuth";
 import { Avatar } from "@/components/ui/Avatar";
 import { Dialog } from "@/components/ui/Dialog";
+import { Bell } from "@/features/notifications/Bell";
 import { OccasionLinks } from "./OccasionLinks";
 
 export function TopNav() {
@@ -26,7 +27,7 @@ export function TopNav() {
         </Link>
         <div className="ic-r">
           {user.role === "CUSTOMER" && <Link href="/rentals" className="sm">My rentals</Link>}
-          {user.role === "ADMINISTRATOR" && <Link href="/admin/disputes" className="sm">Disputes</Link>}
+          <Bell />
           <Link href={user.role === "CLOTHING_PROVIDER" ? "/provider/listings" : "/profile"} className="row" style={{ gap: 8, textDecoration: "none", color: "var(--ink)" }}>
             <Avatar user={user} />
             <span className="sm hide-m">{user.name.split(" ")[0]}</span>

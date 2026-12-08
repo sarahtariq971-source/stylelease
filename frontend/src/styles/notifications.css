@@ -1,0 +1,14 @@
+/* Notifications board (#229 to #234): rows with a tinted icon tile, unread rows with the red edge,
+   and the bell dropdown under the top navigation. */
+.nt{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:start;padding:18px 16px;background:var(--sf);border-bottom:1px solid var(--bd)}
+.nt.un{box-shadow:inset 3px 0 0 var(--red)}
+.nt.sm{padding:12px 14px;align-items:center}
+.nt p{margin:4px 0}
+.nt-i{width:40px;height:40px;display:grid;place-items:center}
+.t-ok{background:var(--oks);color:var(--ok)}.t-wa{background:var(--was);color:var(--wa)}.t-er{background:var(--ers);color:var(--er)}
+.t-star{background:var(--reds);color:var(--redi)}.t-in{background:var(--infos);color:var(--info)}
+.nt-day{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:18px 0 6px}
+.bell{position:relative}
+.bell-menu{position:absolute;right:0;top:calc(100% + 8px);width:340px;z-index:50;background:var(--sf);border:1px solid var(--bd);box-shadow:0 0 0 4px var(--sf),0 0 0 5px var(--bd)}
+@media (max-width:760px){.bell-menu{right:-60px;width:300px}.nt{grid-template-columns:36px minmax(0,1fr)}.nt .btn{grid-column:2;justify-self:start}}
+

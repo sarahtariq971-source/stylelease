@@ -3,7 +3,10 @@ import type { HandoverOption } from "./auth";
 import { api } from "./client";
 import type { DateRange } from "./listings";
 
-export type OutfitCard = { listingId: number; name: string; rentalPrice: number; providerName: string; coverUrl: string | null };
+// FR-055: average of the reviews; null while there are none ("New").
+export type Rating = { average: number | null; count: number };
+export type Review = { reviewId: number; rating: number; comment: string; date: string; reviewer: string; days: number; outfit: string | null; listingId: number; photoUrl: string | null };
+export type OutfitCard = { listingId: number; name: string; rentalPrice: number; providerName: string; coverUrl: string | null; rating: Rating };
 export type OutfitPage = { items: OutfitCard[]; total: number; page: number; pages: number };
 
 export type OutfitDetail = {
@@ -26,8 +29,20 @@ export type OutfitDetail = {
     city: string | null;
     photoUrl: string | null;
     completedRentals: number;
+    rating: Rating;
   };
   unavailable: DateRange[];
+  rating: Rating;
+  // #448: only an Active outfit can be reported (figure 5.6).
+  reportable: boolean;
+};
+
+export type ProviderProfile = {
+  provider: OutfitDetail["provider"];
+  about: string | null;
+  handoverOptions: HandoverOption[];
+  outfits: OutfitCard[];
+  reviews: Review[];
 };
 
 export type BrowseQuery = { search?: string; occasion?: string; page?: number };
@@ -43,4 +58,6 @@ export const outfitsApi = {
   popular: () => api<OutfitCard[]>("/outfits/popular"),
   get: (id: number) => api<OutfitDetail>(`/outfits/${id}`),
   similar: (id: number) => api<OutfitCard[]>(`/outfits/${id}/similar`),
+  reviews: (id: number) => api<Review[]>(`/outfits/${id}/reviews`),
+  provider: (id: number) => api<ProviderProfile>(`/providers/${id}`),
 };

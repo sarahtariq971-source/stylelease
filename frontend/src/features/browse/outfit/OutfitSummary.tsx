@@ -5,6 +5,7 @@ import { Check } from "lucide-react";
 import Link from "next/link";
 import type { OutfitDetail } from "@/lib/api/outfits";
 import { pkr } from "@/lib/format";
+import { RatingText } from "@/components/ui/Stars";
 import { AvailabilityBox } from "./AvailabilityBox";
 import { ProviderAvatar } from "./ProviderCard";
 import { RentalBox } from "./RentalBox";
@@ -21,7 +22,7 @@ export function OutfitSummary({ outfit, guest, back }: { outfit: OutfitDetail; g
       <h1 className="h1">{outfit.name}</h1>
       <div className="row sm" style={{ gap: 8 }}>
         <ProviderAvatar provider={provider} />
-        {provider.name} · <span className="mut">No reviews yet</span>
+        {provider.name} · <RatingText rating={outfit.rating} />
       </div>
       <RentalBox price={outfit.rentalPrice} deposit={outfit.securityDeposit} size={outfit.size} />
       <AvailabilityBox unavailable={outfit.unavailable} />

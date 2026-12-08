@@ -2,6 +2,7 @@
 import type { HandoverOption } from "./auth";
 import { api, apiFile } from "./client";
 import type { BookingStatus } from "./listings";
+import type { Review } from "./outfits";
 
 export type Booking = {
   bookingId: number;
@@ -22,6 +23,7 @@ export type Booking = {
   payment: Payment | null;
   photos: { photoNo: number; type: PhotoType; uploadDate: string }[];
   damage: Damage | null;
+  review: Review | null;
 };
 
 export type PhotoType = "BEFORE" | "AFTER";
@@ -70,4 +72,11 @@ export const bookingsApi = {
   releaseDeposit: (id: number) => post(`/bookings/${id}/release-deposit`),
   reportDamage: (id: number, description: string, claimAmount: number) => post(`/bookings/${id}/damage`, { description, claimAmount }),
   respond: (id: number, response: string) => post(`/bookings/${id}/damage/response`, { response }),
+  review: (id: number, rating: number, comment: string, photo: File | null) => {
+    const form = new FormData();
+    form.append("rating", String(rating));
+    form.append("comment", comment);
+    if (photo) form.append("photo", photo);
+    return api<Booking>(`/bookings/${id}/review`, { method: "POST", form });
+  },
 };

@@ -280,10 +280,10 @@ FR-050, FR-051, FR-064, UC-09, figure 5.5.10 (`viewReportedIssues()`, `fetchRepo
 
 ## F15 Notifications and reminders
 FR-056, FR-057, UC-08 steps 1 and 2, figure 5.5.9 (`sendNotification(booking)`, Booking Update). Screens: #229 to #240; toasts #418, #419. Depends on: D16.
-- [ ] Notifications are created for: new request (provider), accepted, rejected, payment success, booking confirmed, cancelled, handover, return reminders, return checked, deposit refunded, damage reported, dispute resolved, listing flagged or removed, account suspended.
-- [ ] Notification centre with All (#229), Unread (#230), Reminders (#231), provider view (#232), all caught up (#233); bell dropdown with unread count (#234); mark one or all as read (#419).
-- [ ] Rental reminder the day before handover and return reminder the day before the end date (FR-057), sent once each.
-- [ ] Users only see their own notifications.
+- [ ] Notifications are created for: new request (provider), accepted, rejected, payment success, booking confirmed, cancelled, handover, return reminders, return checked, deposit refunded, damage reported, dispute resolved, listing flagged or removed, account suspended. (All booking, payment, rental and damage events done 7 Dec 2026; "listing flagged or removed" and "account suspended" come with F20 and F19.)
+- [x] Notification centre with All (#229), Unread (#230), Reminders (#231), provider view (#232), all caught up (#233); bell dropdown with unread count (#234); mark one or all as read (#419).
+- [x] Rental reminder the day before handover and return reminder the day before the end date (FR-057), sent once each.
+- [x] Users only see their own notifications.
 
 **Claude Code verifies:**
 - **API:** each event creates exactly one notification for the right user; read and read-all; reminders are created once (the scheduled job is run with a temporary stand-in clock outside the repository); another user's notification gives 404.
@@ -291,10 +291,10 @@ FR-056, FR-057, UC-08 steps 1 and 2, figure 5.5.9 (`sendNotification(booking)`, 
 
 ## F16 Reviews, ratings and provider profile
 FR-052 to FR-055, UC-08 steps 3 to 6, figure 5.5.9 (`submitReview(rating, comment)`, `checkRentalStatus()`, Rental Not Completed, `saveReview()`), figure 5.6 (Completed → Review Submitted). Screens: #241 to #252 (review), #253 to #260 (provider profile), #129, #130 (outfit reviews); toasts #416, #417. Depends on: D2, D15.
-- [ ] Review form after a completed rental (#241): 1 to 5 stars, written review, optional photo; validation (#242); photo upload and size error (#243, #244); posted (#245) → booking `REVIEW_SUBMITTED`.
-- [ ] Not completed yet (#246) and the API refuses reviews before `COMPLETED`; one review per booking.
-- [ ] Listing rating = average of its reviews; provider rating = average across their listings (FR-055); shown on browse cards, outfit detail and provider profile.
-- [ ] Provider profile tabs: outfits (#253), ratings and reviews (#254), provider details (#255), new provider (#256).
+- [x] Review form after a completed rental (#241): 1 to 5 stars (one rating, DECISIONS 7 Dec 2026), written review, optional photo (one, D15); validation (#242); photo upload and size error (#243, #244); posted (#245) → booking `REVIEW_SUBMITTED`.
+- [x] Not completed yet (#246) and the API refuses reviews before `COMPLETED`; one review per booking.
+- [x] Listing rating = average of its reviews; provider rating = average across their listings (FR-055); shown on browse cards, outfit detail and provider profile. (Also on My listings.)
+- [x] Provider profile tabs: outfits (#253), ratings and reviews (#254), provider details (#255), new provider (#256).
 
 **Claude Code verifies:**
 - **API:** review before completion refused; second review refused; only the booking's customer can review; averages correct.
@@ -320,9 +320,9 @@ FR-061, FR-062, UC-09 steps 1 and 2, figure 5.6 (Administrator Dashboard). Scree
 FR-059, FR-060, figure 5.6 (Managing Users & Roles). Screens: #325 to #334; dialogs #456, #457; toasts #420, #421. Depends on: D18.
 - [ ] User list with search and filters by role and status (#325); no results (#329).
 - [ ] User detail (#326): profile, role, status, listings or rentals, reports.
-- [ ] Change role between Customer and Clothing provider (#327, #456); administrator role is never given through the UI.
+- ~~Change role between Customer and Clothing provider (#327, #456)~~ left out by the team (DECISIONS 8 Dec 2026). Roles are shown and filtered only.
 - [ ] Suspend with a reason (#328, #457): the user cannot log in, their sessions stop, their listings are hidden from customers, active rentals continue; reactivate restores access.
-- [ ] An administrator cannot suspend themselves or change their own role.
+- [ ] An administrator cannot suspend themselves or another administrator.
 
 **Claude Code verifies:**
 - **API:** search and filters; role change; suspend and reactivate (a suspended user's token is refused); non-admins get 403.

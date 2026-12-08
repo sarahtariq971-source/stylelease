@@ -13,6 +13,7 @@ from app.core.errors import ApiError
 from app.models import Availability, Booking, ClothingListing, User
 from app.models.enums import AccountStatus, BookingStatus, HandoverOption, ListingStatus
 from app.schemas.booking import BookingRequestIn
+from app.services import notification_service
 from app.services.browse_service import SHOWN
 from app.services.listing_service import ACTIVE_BOOKING, UPCOMING
 
@@ -72,6 +73,8 @@ def request(db: Session, customer: User, data: BookingRequestIn) -> Booking:
                       end_date=end, handover_option=data.handover_option, customer_note=data.customer_note,
                       booking_status=BookingStatus.PENDING_APPROVAL)
     db.add(booking)
+    db.flush()
+    notification_service.booking_event(db, booking, "REQUEST_NEW")
     db.commit()
     return booking
 
@@ -102,6 +105,7 @@ def cancel_request(db: Session, customer: User, booking: Booking, reason: str | 
         raise ApiError(403, "NOT_YOUR_BOOKING", "Only the customer can cancel this request.")
     _must_be(booking, BookingStatus.PENDING_APPROVAL)
     booking.booking_status, booking.cancel_reason = BookingStatus.CANCELLED, reason
+    notification_service.booking_event(db, booking, "REQUEST_CANCELLED")
     db.commit()
     return booking
 
@@ -124,6 +128,7 @@ def accept(db: Session, provider: User, booking: Booking) -> Booking:
         db.rollback()
         raise ApiError(409, "DATES_UNAVAILABLE", f"{taken} is already taken by another booking or blocked by you.")
     booking.booking_status = BookingStatus.ACCEPTED
+    notification_service.booking_event(db, booking, "BOOKING_ACCEPTED")
     db.commit()
     return booking
 
@@ -133,6 +138,7 @@ def reject(db: Session, provider: User, booking: Booking, reason: str | None) ->
     _provider_only(provider, booking)
     _must_be(booking, BookingStatus.PENDING_APPROVAL)
     booking.booking_status, booking.reject_reason = BookingStatus.REJECTED, reason
+    notification_service.booking_event(db, booking, "BOOKING_REJECTED")
     db.commit()
     return booking
 

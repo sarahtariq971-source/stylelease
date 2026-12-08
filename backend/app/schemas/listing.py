@@ -5,12 +5,12 @@ from typing import Literal
 from pydantic import field_validator
 
 from app.models.enums import BookingStatus, HandoverOption, ListingStatus
+from app.schemas.review import Rating
 from app.schemas.rules import CamelModel, clean_text
 
-CATEGORIES = ("Lehenga", "Gharara", "Sharara", "Saree", "Maxi", "Anarkali", "Formal suit", "Kurta set")
+CATEGORIES = ("Lehenga", "Gharara", "Sharara", "Saree", "Maxi", "Anarkali", "Formal suit", "Kurta set",
+              "Casual dress", "Other")
 SIZES = ("XS", "S", "M", "L", "XL")
-COLOURS = ("Red", "Maroon", "Pink", "Peach", "Mustard", "Gold", "Green", "Blue", "Purple", "Black",
-           "White", "Beige", "Silver", "Multi")
 OCCASIONS = ("Mehndi", "Dholki", "Nikkah", "Baraat", "Valima", "Eid", "Party", "Formal", "Casual")
 
 MAX_PRICE = 1_000_000
@@ -29,12 +29,21 @@ class ListingIn(CamelModel):
     description: str | None = None
     category: Literal[CATEGORIES] | None = None
     size: Literal[SIZES] | None = None
-    color: Literal[COLOURS] | None = None
+    color: str | None = None
     occasions: list[Literal[OCCASIONS]] | None = None
     rental_price: int | None = None
     security_deposit: int | None = None
     handover_options: list[HandoverOption] | None = None
     delivery_fee: int | None = None
+
+    @field_validator("color")
+    @classmethod
+    def _color(cls, value: str | None) -> str | None:
+        # Colour is typed freely by the provider (DECISIONS 8 Dec 2026); column is VARCHAR(30).
+        value = clean_text(" ".join(value.split()) if value else value, 30)
+        if value is not None and len(value) < 2:
+            raise ValueError("Use at least 2 characters")
+        return value
 
     @field_validator("name")
     @classmethod
@@ -63,6 +72,14 @@ class ListingIn(CamelModel):
     @classmethod
     def _unique(cls, value: list | None) -> list | None:
         return None if value is None else list(dict.fromkeys(value))
+
+    @field_validator("handover_options")
+    @classmethod
+    def _one_handover(cls, value: list | None) -> list | None:
+        # A listing offers pickup or delivery, not both (DECISIONS 8 Dec 2026).
+        if value is not None and len(value) > 1:
+            raise ValueError("Choose either pickup or delivery")
+        return value
 
 
 class RestoreIn(CamelModel):
@@ -99,6 +116,8 @@ class ListingOut(CamelModel):
     next_booking: DateRange | None
     # #287: true while a booking is accepted, paid for or in progress.
     has_active_booking: bool
+    # #267 Rating column: the average of this outfit's reviews (FR-055).
+    rating: Rating
 
 
 class ListingCounts(CamelModel):

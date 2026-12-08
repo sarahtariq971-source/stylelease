@@ -1,8 +1,9 @@
 "use client";
 // #282 Details (FR-013): outfit name, category, size, colour, occasions and description. Colour
-// sits here because the AI step that filled it is 8th semester (DECISIONS 6 Dec 2026).
+// sits here because the AI step that filled it is 8th semester (DECISIONS 6 Dec 2026); it is typed
+// freely, not chosen from a list (DECISIONS 8 Dec 2026).
 import { useId } from "react";
-import { LISTING_CATEGORIES, LISTING_COLOURS, LISTING_OCCASIONS, SIZES } from "@/lib/options";
+import { LISTING_CATEGORIES, LISTING_OCCASIONS, SIZES } from "@/lib/options";
 import { asOptions, ChipGroup } from "@/components/ui/ChipGroup";
 import { Field, SelectField } from "@/components/ui/Field";
 import type { Errors, ListingForm } from "./listingForm";
@@ -11,7 +12,6 @@ type Props = { form: ListingForm; errors: Errors; onChange: (changes: Partial<Li
 
 export function DetailsBox({ form, errors, onChange }: Props) {
   const id = useId();
-  const swatch = LISTING_COLOURS[form.color];
   return (
     <section className="box col" style={{ gap: 16 }}>
       <b>Details</b>
@@ -22,19 +22,8 @@ export function DetailsBox({ form, errors, onChange }: Props) {
           error={errors.category} onChange={(category) => onChange({ category })} />
         <SelectField label="Size" placeholder="Choose size" options={SIZES} value={form.size} error={errors.size}
           onChange={(size) => onChange({ size })} />
-        <div className={`fld${errors.color ? " err" : ""}`}>
-          <label htmlFor={`${id}-c`}>Colour</label>
-          <div className="row" style={{ flexWrap: "nowrap", gap: 10 }}>
-            {swatch && <span className="sw" style={{ width: 46, height: 46, flex: "none", background: swatch }} aria-hidden />}
-            <select id={`${id}-c`} className="in" value={form.color} onChange={(e) => onChange({ color: e.target.value })}>
-              <option value="">Choose colour</option>
-              {Object.keys(LISTING_COLOURS).map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </select>
-          </div>
-          {errors.color && <span className="msg">{errors.color}</span>}
-        </div>
+        <Field label="Colour" placeholder="e.g. Mustard with green" maxLength={30} value={form.color}
+          error={errors.color} onChange={(e) => onChange({ color: e.target.value })} />
         <div className={`fld${errors.occasions ? " err" : ""}`} style={{ gridColumn: "1/-1" }}>
           <span>Occasions</span>
           <ChipGroup label="Occasions" options={asOptions(LISTING_OCCASIONS)} selected={form.occasions}

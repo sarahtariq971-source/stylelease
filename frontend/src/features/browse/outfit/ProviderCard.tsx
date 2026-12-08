@@ -1,6 +1,7 @@
 // Provider card beside "About this outfit" (#125): photo or initials, name, type and city, and the
-// completed rentals. Rating and the storefront link come with F16; "joined" and "replies within" need
-// times the ERD does not store (D9).
+// rating over all their outfits (FR-055), completed rentals and the link to their profile (#253).
+// "joined" and "replies within" need times the ERD does not store (D9).
+import Link from "next/link";
 import { API_ORIGIN } from "@/lib/api/client";
 import type { OutfitDetail } from "@/lib/api/outfits";
 import { initials } from "@/components/ui/Avatar";
@@ -26,8 +27,9 @@ export function ProviderCard({ provider }: { provider: OutfitDetail["provider"] 
           <div className="xs mut">{[type, provider.city].filter(Boolean).join(" · ")}</div>
         </div>
       </div>
-      <div className="row sp sm"><span>Rating</span><b>New</b></div>
+      <div className="row sp sm"><span>Rating</span><b>{provider.rating.average ? `${provider.rating.average.toFixed(1)} ★ (${provider.rating.count})` : "New"}</b></div>
       <div className="row sp sm"><span>Completed rentals</span><b>{provider.completedRentals}</b></div>
+      <Link href={`/providers/${provider.userId}`} className="btn btn-s btn-sm" style={{ textAlign: "center" }}>View storefront</Link>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 // /api/listings calls for a provider's own listings, photos and calendar (FR-011 to FR-018).
 import type { HandoverOption } from "./auth";
 import { api } from "./client";
+import type { Rating } from "./outfits";
 
 export type ListingStatus = "DRAFT" | "ACTIVE" | "BOOKED" | "FLAGGED" | "REMOVED";
 export type BookingStatus =
@@ -37,6 +38,7 @@ export type Listing = {
   missing: string[];
   nextBooking: DateRange | null;
   hasActiveBooking: boolean;
+  rating: Rating;
 };
 
 export type ListingInput = Partial<{

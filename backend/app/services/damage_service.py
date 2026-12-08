@@ -9,6 +9,7 @@ from app.models.enums import BookingStatus as S
 from app.models.enums import DamageStatus, DepositStatus
 from app.payments import gateway
 from app.schemas.booking import DamageIn
+from app.services import notification_service
 from app.services.rental_service import sync_listing
 
 OPEN = (S.DAMAGE_REPORTED, S.DISPUTE_UNDER_REVIEW)
@@ -34,6 +35,7 @@ def report(db: Session, user: User, booking: Booking, data: DamageIn) -> DamageR
                           status=DamageStatus.REPORTED)
     booking.damage_reports.append(damage)
     booking.booking_status = S.DAMAGE_REPORTED
+    notification_service.damage_event(db, booking, "DAMAGE_REPORTED", by_provider=provider)
     db.commit()
     return damage
 
@@ -47,6 +49,8 @@ def respond(db: Session, user: User, booking: Booking, response: str) -> DamageR
         raise ApiError(403, "OWN_REPORT", "The other side responds to your report.")
     damage.response = response.strip()
     booking.booking_status = S.DISPUTE_UNDER_REVIEW
+    notification_service.damage_event(db, booking, "DAMAGE_RESPONSE",
+                                      by_provider=damage.reported_by == booking.listing.provider_id)
     db.commit()
     return damage
 
@@ -85,5 +89,8 @@ def resolve(db: Session, admin: User, damage: DamageReport, provider_amount: int
     # (figure 5.6 "Admin resolves" → "Deposit settled"; D12).
     booking.booking_status = S.COMPLETED
     sync_listing(db, booking.listing)
+    notification_service.damage_event(db, booking, "DISPUTE_RESOLVED", by_provider=False,
+                                      to_provider=provider_amount, refund=refund)
+    notification_service.booking_event(db, booking, "REVIEW_ASK")
     db.commit()
     return damage

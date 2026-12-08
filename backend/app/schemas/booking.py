@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import Field, field_validator
 
 from app.models.enums import BookingStatus, DamageStatus, DepositStatus, HandoverOption, PaymentMethod, PhotoType
+from app.schemas.review import ReviewOut
 from app.schemas.rules import CamelModel, clean_text
 
 RENTAL_DAYS = (3, 5, 7)
@@ -108,6 +109,8 @@ class BookingOut(CamelModel):
     payment: PaymentOut | None
     photos: list[PhotoOut]
     damage: DamageOut | None
+    # F16: the customer's review once posted (#245).
+    review: ReviewOut | None
 
 
 class BookingListOut(CamelModel):

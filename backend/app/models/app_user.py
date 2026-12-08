@@ -1,7 +1,9 @@
-"""ERD `User` (figure 5.4), table app_user, plus the attributes approved on 4 Dec 2026 (D6, D8)."""
+"""ERD `User` (figure 5.4), table app_user, plus the attributes approved on 4 Dec 2026 (D6, D8) and
+`registeredDate` (D9, approved 8 Dec 2026)."""
+from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import JSON, Enum, Integer, Numeric, String, Text
+from sqlalchemy import JSON, DateTime, Enum, Integer, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -34,5 +36,6 @@ class User(Base):
     handover_options: Mapped[list[str] | None] = mapped_column(JSON)
     latitude: Mapped[Decimal | None] = mapped_column(Numeric(9, 6))
     longitude: Mapped[Decimal | None] = mapped_column(Numeric(9, 6))
+    registered_date: Mapped[datetime] = mapped_column(DateTime)
 
     measurements = relationship("BodyMeasurement", back_populates="user", cascade="all, delete-orphan")

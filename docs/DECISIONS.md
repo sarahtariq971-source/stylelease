@@ -6,6 +6,47 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### F20 details, 8 Dec 2026
+Chosen by Claude Code while building F20 after Khadija Rafique asked to finish Module 9 without answering the question below; the team can change them.
+- **Only an Active listing can be reported** (figure 5.6 draws "Listing reported" from Active Listing only). A Booked outfit shows no "Report this listing" link and the server refuses it (409).
+- **"Ask provider to fix"** (#335) only sends the admin's note to the provider; the listing stays Flagged (no new state).
+- **Removing a listing** cancels its bookings that are not yet handed over (Pending approval, Accepted, Payment pending, Confirmed) and refunds paid ones. Figure 5.6 draws "Cancel before handover" only from Confirmed and "Customer cancels" only from Pending approval; cancelling Accepted and Payment pending bookings here is the same "before handover" idea and needs the team's OK.
+- The "Report this listing" link sits under the provider card on the outfit page (the board has the dialog #448 but no place for the link).
+
+### No role changes by the admin, 8 Dec 2026
+Decided by Khadija Rafique on 8 Dec 2026, after F19 was first built with it.
+
+- **Reset password link removed too (same day):** the user card's "Reset password link" button (#326) is left out; it was only on the board, not in an FR or the proposal. Users reset their own password with Forgot password (#34).
+
+- The admin cannot change a user's role. The role-change control (#327, dialog #456, toast #420) is removed from the Users and roles page and the backend route is gone. Roles are still shown and can be filtered. A user's role is the one chosen at registration (FR-002); administrators come only from the setup.
+- **Note for the evaluation:** SRDS FR-060 ("administrators manage user roles") and the proposal's "Manage registered users and user roles" mention this. The team chose to leave it out; FR-060 is covered only by viewing and filtering roles.
+
+### Module 9 admin (D9, D13, D14, D18, reviews), 8 Dec 2026
+Decided by Khadija Rafique on 8 Dec 2026, before F18 to F22 are built:
+- **D13, listing reports:** a small new entity `ListingReport` (table `listing_report`): `listingReportId` (PK), `listingId` (FK to ClothingListing), `reporterId` (FK to User, the customer), `reason` (one of the four in #448: Photos are misleading, Wrong size or details, Inappropriate content, Duplicate or fake listing), `reportDate`. A report moves the listing to `FLAGGED` (figure 5.6 "Listing reported"), which hides it from browse. Reports are kept after the admin decides, as history.
+- **D9 and D14, times and activity:** one new attribute `User.registeredDate` (for "Joined" and "new customer registered"). Everything else is derived from dates that already exist: a listing's created time from its first photo's `uploadDate`, a booking's request time from its request notification's `sentDate`, plus `Payment.paymentDate`, `Review.reviewDate`, `ConditionPhoto.uploadDate` and notification dates. No activity table. Existing users get the migration date as `registeredDate`.
+- **D18, suspend:** the reason is sent to the user as a `Notification` (no new attribute). A suspended provider's listings keep their status but are left out of every customer query; active rentals continue.
+- **Manage ratings and reviews (proposal Module 9; no FR, no design):** a simple admin "Reviews" page in the style of the listings page: every review (rating, comment, photo, outfit, customer) with "Remove review"; the customer is notified. Removing deletes the review row. No new attribute.
+
+### Listing category and colour, 8 Dec 2026
+Decided by Khadija Rafique on 8 Dec 2026. Changes the D5 choice lists below.
+
+- **Category:** two more choices, "Casual dress" and "Other" (now 10 in all). Checked in `backend/app/schemas/listing.py` and `frontend/src/lib/options.ts`.
+- **Colour:** no dropdown and no swatch; the provider types the colour freely, 2 to 30 characters (the `color` column is `VARCHAR(30)`, no schema change). Extra spaces are removed before saving.
+
+### Listing handover: pickup or delivery, 8 Dec 2026
+Decided by Khadija Rafique on 8 Dec 2026. Replaces "pickup and/or delivery" in the listing form (#283).
+
+- A listing offers **either** Pickup **or** Delivery, not both. In the wizard the Handover chips work as a single choice (clicking one turns the other off). The backend refuses a listing with both (`ListingIn` in `backend/app/schemas/listing.py`, message "Choose either pickup or delivery").
+- No schema change: `handoverOptions` stays a list and simply holds one value. The customer's request page already shows only the options the listing offers. The provider profile's own handover options are unchanged.
+
+### Module 8 reviews and notifications (D15, D16), 7 Dec 2026
+Decided by Khadija Rafique on 7 Dec 2026, before F15 and F16 are built:
+- **D16, built-in timer:** a small background loop inside the FastAPI process runs every 15 minutes and creates the "pickup tomorrow" and "return due tomorrow" reminders (FR-057), once per booking and person. No new dependency.
+- **Notification link:** `Notification` gets one optional attribute `bookingId`, so the action buttons of #229 ("Pay now", "View rental", "Write review") open the right booking and a reminder is never created twice. `type` holds the event (for example `BOOKING_ACCEPTED`, `REMINDER_RETURN`); the screen turns it into the title, icon and tab (All, Unread, Bookings, Reminders).
+- **D15, one review photo:** one optional photo per review, in the ERD's `reviewImage` (no SRDS change).
+- **One rating:** one 1 to 5 star `rating` per review (the ERD's). The outfit's rating is the average of its reviews; the provider's rating is the average over all reviews of their outfits (FR-055). "Rate the provider" on #241 is left out.
+
 ### UI polish of the dashboards, 7 Dec 2026
 Asked by Khadija Rafique on 7 Dec 2026 (differs from the boards on purpose): sidebar menu text larger (provider and admin sidebars 17 px with 13 px group labels and a 14 px role line, profile menu 16 px); requirement codes removed from screens (the "FR-051 · FR-064 …", "M2 · …", "M7 · …", "FR-015 · …" lines above page titles and the FR-0xx tags inside boxes); the main cards (profile card, rental and request cards, payment and request summaries, dispute decision, availability selection, listing preview) get the filled brown frame of the login box (`.card-pr`), while plain boxes, lists and forms keep their thin line; the profile card's photo, name and email are left-aligned. Later the same day: the Profile tab box (Personal information and the other tabs) gets the same filled frame, and an administrator's Profile opens inside the admin sidebar ("Profile & password"), like the provider's. Customer Home and Browse: the page title and the search box share the top row (Home title "Find your outfit"), less empty space between sections, and the outfit card's name, provider and price are left-aligned with the photo (the boards centre them). Then: outfit cards drop their outer frame so the photo lines up with the page headings, and on the outfit page the main photo starts at the left edge with the thumbnails in a row under it (the Product board puts them beside it). Finally: page content is no longer a centred 1240 px column (`.wrap` has no max width), so on every screen it starts at the same left edge as the top navigation (32 px, 16 px on mobile); on the outfit page the photo column is at most 640 px with the details right beside it, and outfit card grids fit as many cards of at least 210 px as the width allows (photos a little smaller; two per row on mobile). Request page (#177): the title and any date message sit above both columns, so the summary card with "Send rental request" starts level with the "1 · Rental dates" box (the board puts the title in the left column). Provider request card (#307): the "Booking SL-B-…" line above "Review this request" is removed.
 
@@ -50,7 +91,7 @@ Decided by Khadija Rafique on 6 Dec 2026 ("sab recommended"). Khadija builds F6 
 - **D5, listing fields (option A, smallest set):** `ClothingListing` gets `name` (outfit name), `description`, `listingStatus` (`DRAFT`, `ACTIVE`, `BOOKED`, `FLAGGED`, `REMOVED`, figure 5.6), `handoverOptions` (`PICKUP`, `DELIVERY`) and `deliveryFee` (whole rupees, needed when delivery is offered). There is **one** `rentalPrice`, the price for 3 days (the 5- and 7-day prices of #283 are left out). Fabric and "Pieces included" are left out; providers write them in the description.
 - **Colour:** the Details step (#282) gets a Colour dropdown, since the AI step (#281) that filled it is 8th semester (FR-013).
 - **Occasions:** a listing can have several occasions, stored comma-separated in the ERD's single `occasion` column (no SRDS change).
-- **Choice lists:** category Lehenga, Gharara, Sharara, Saree, Maxi, Anarkali, Formal suit, Kurta set; size XS, S, M, L, XL; colour Red, Maroon, Pink, Peach, Mustard, Gold, Green, Blue, Purple, Black, White, Beige, Silver, Multi; occasion Mehndi, Dholki, Nikkah, Baraat, Valima, Eid, Party, Formal, Casual.
+- **Choice lists:** category Lehenga, Gharara, Sharara, Saree, Maxi, Anarkali, Formal suit, Kurta set (plus Casual dress and Other, 8 Dec 2026); size XS, S, M, L, XL; colour ~~Red, Maroon, Pink, Peach, Mustard, Gold, Green, Blue, Purple, Black, White, Beige, Silver, Multi~~ typed freely (8 Dec 2026); occasion Mehndi, Dholki, Nikkah, Baraat, Valima, Eid, Party, Formal, Casual.
 - **Rental rules panel (#299) left out** (no minimum rental, gap or "days ahead" columns). The Availability page keeps the calendar and "Bookings this month".
 - **`booking` table created now** with exactly the ERD columns (`booking_id`, `customer_id`, `listing_id`, `start_date`, `end_date`, `handover_option`, `booking_status`), so the listing rules that depend on bookings (remove refused, booked days, edit notice) are real. Rows are created from F10 on.
 - **D2 extended:** listing photos are stored like profile photos in `backend/uploads/` (random names, checked by content), served only through the API.
@@ -140,12 +181,6 @@ These details follow from the decisions above. The user has not confirmed them s
 
 | ID | Question | Options | Recommendation | SRDS impact | Needed by |
 | --- | --- | --- | --- | --- | --- |
-| D9 | Timestamps the designs rely on but the ERD lacks: when a user registered ("New customer registered", #319), when a listing was created, when a booking was requested (24-hour reply limit, #307), when it was accepted (12-hour payment window, #191, #450), when it was returned (24-hour return check, #310). | Add a created time to each table that needs it, or derive from other records, or drop the time rules | Try deriving first (for example, payment time from `Payment.paymentDate`). Ask for each one that cannot be derived. | New attributes if added | F2, F10, F11, F13 |
-| D13 | "Report this listing" (#448) and the admin's reported-listings queue (#335 to #339): who reported, why, when. The ERD has no place for a listing report. | A small new entity (listing report), or reuse `Notification` sent to admins, or only let admins flag listings themselves | Ask. FR-063 ("reported or inappropriate listings") and figure 5.6 ("Listing reported" → Flagged) need some record of the report. | New entity, or none | F20 |
-| D14 | Platform activity feed and activity log (#319, #370), FR-062. The ERD has no activity table. | Derive the feed from existing records (bookings, payments, listings, damage reports), or add an activity log entity | Derive, if D9 gives the needed timestamps; ask first. | None if derived | F18, F22 |
-| D15 | Review photos: the designs allow several photos (#241); the ERD has one `reviewImage`. Provider rating (#253, FR-055) is not stored anywhere. | One photo only (matches the ERD), or several photos (new entity or JSON list) | One photo (no SRDS change). Provider rating is calculated from the reviews of that provider's listings. | None for one photo | F16 |
-| D16 | How are rental and return reminders sent (FR-057, #231)? | A scheduled job inside the FastAPI process (APScheduler) that creates `Notification` rows, or create them when the user next opens the app | Scheduled job, running every 15 minutes. | None | F15 |
-| D18 | Admin suspend (#328, #457): the designs ask for a reason ("logged, sent to user") and hide the suspended provider's listings. | Store the reason (new attribute) or send it only as a notification; hide listings by query or by status | Send the reason as a `Notification` to the user (no new attribute); hide a suspended provider's listings in every customer query. | None | F19 |
 | D19 | Public site contact form (#81 to #83). No FR or ERD entity covers it. | Leave it out of Phase 1, or send the message by email (needs D3) | Leave it out; keep the help, FAQ, terms and privacy pages (static text). | None | F1 |
 
 ## SRDS changes (kept to the minimum)
@@ -177,6 +212,13 @@ Approved by Khadija Rafique, 7 Dec 2026, for Module 7 (D10, D17):
 - **New `Booking` attributes:** `customerNote`, `rejectReason`, `cancelReason` (optional text).
 - **Figure 5.5.8:** add the provider accept/reject step between `requestBooking` and `processPayment` (D17, option A).
 - **New `DamageReport` attributes:** `claimAmount`, `response`, `providerAmount` (D12).
+
+Approved by Khadija Rafique, 7 Dec 2026, for Module 8:
+- **New `Notification` attribute:** `bookingId` (optional foreign key to Booking).
+
+Approved by Khadija Rafique, 8 Dec 2026, for Module 9 (D9, D13):
+- **New entity `ListingReport`** (table `listing_report`): `listingReportId` (PK), `listingId` (FK; a ClothingListing has 0..* ListingReport), `reporterId` (FK to User; a customer files 0..*), `reason`, `reportDate`.
+- **New `User` attribute:** `registeredDate`.
 
 ### Known SRDS issues to fix (not caused by Phase 1)
 - **Section 3.3.1 User Interfaces** still has the template "TO DO" text.

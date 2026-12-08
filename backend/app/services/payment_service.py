@@ -11,6 +11,7 @@ from app.models import Booking, Payment, User
 from app.models.enums import BookingStatus, DepositStatus, PaymentMethod
 from app.payments import gateway
 from app.schemas.booking import ChargeIn
+from app.services import notification_service
 from app.services.booking_views import amounts
 from app.services.rental_service import sync_listing
 
@@ -60,5 +61,7 @@ def confirm(db: Session, customer: User, booking: Booking, receipt: str) -> Book
                               deposit_status=DepositStatus.HELD)
     booking.booking_status = BookingStatus.CONFIRMED
     sync_listing(db, booking.listing)
+    notification_service.booking_event(db, booking, "BOOKING_CONFIRMED")
+    notification_service.booking_event(db, booking, "BOOKING_PAID")
     db.commit()
     return booking

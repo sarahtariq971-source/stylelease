@@ -1,15 +1,16 @@
 "use client";
-// Provider sidebar (Side board). Dashboard, Reviews and Notifications are hidden until those features
-// exist (DECISIONS 4 Dec 2026); Requests shows the number of new requests (F10); log out asks first (#431). Links carry a class
+// Provider sidebar (Side board). Dashboard and Reviews are hidden until those features exist
+// (DECISIONS 4 Dec 2026); Notifications shows the unread count (F15); Requests shows the number of new requests (F10); log out asks first (#431). Links carry a class
 // so the global plain-link underline does not apply, as on the board.
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import { bookingsApi } from "@/lib/api/bookings";
+import { useUnread } from "@/features/notifications/useUnread";
 import { useAuth } from "@/lib/auth/useAuth";
 import { Dialog } from "@/components/ui/Dialog";
 
-export type ProviderPage = "list" | "add" | "avail" | "req" | "hand" | "prof";
+export type ProviderPage = "list" | "add" | "avail" | "req" | "hand" | "notif" | "prof";
 
 const GROUPS: { label: string; items: { id: ProviderPage | "prof"; label: string; href: string }[] }[] = [
   {
@@ -27,7 +28,13 @@ const GROUPS: { label: string; items: { id: ProviderPage | "prof"; label: string
       { id: "hand", label: "Handover & returns", href: "/provider/requests?tab=handover" },
     ],
   },
-  { label: "Account", items: [{ id: "prof", label: "Profile & settings", href: "/profile" }] },
+  {
+    label: "Account",
+    items: [
+      { id: "notif", label: "Notifications", href: "/notifications" },
+      { id: "prof", label: "Profile & settings", href: "/profile" },
+    ],
+  },
 ];
 
 export function ProviderSidebar({ active: page }: { active: ProviderPage }) {
@@ -37,6 +44,7 @@ export function ProviderSidebar({ active: page }: { active: ProviderPage }) {
   const active = page === "req" && tab && tab !== "new" ? "hand" : page;
   const [asking, setAsking] = useState(false);
   const [fresh, setFresh] = useState(0);
+  const { unread } = useUnread();
   useEffect(() => {
     bookingsApi.requests("new").then((d) => setFresh(d.counts.new), () => undefined);
   }, [active]);
@@ -58,6 +66,7 @@ export function ProviderSidebar({ active: page }: { active: ProviderPage }) {
             <Link key={it.id} href={it.href} className={it.id === active ? "side-a on" : "side-a"} aria-current={it.id === active ? "page" : undefined}>
               {it.label}
               {it.id === "req" && fresh > 0 && <span className="cnt">{fresh}</span>}
+              {it.id === "notif" && unread > 0 && <span className="cnt">{unread}</span>}
             </Link>
           ))}
         </Fragment>

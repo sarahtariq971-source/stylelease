@@ -9,6 +9,7 @@ from app.models import Booking, ClothingListing, User
 from app.models.enums import BookingStatus as S
 from app.models.enums import DepositStatus, ListingStatus, PhotoType
 from app.payments import gateway
+from app.services import notification_service
 
 MIN_PHOTOS = 3
 # Figure 5.6: the listing is Booked while one of these rentals exists (DECISIONS 7 Dec 2026).
@@ -51,8 +52,31 @@ def cancel_paid(db: Session, customer: User, booking: Booking, reason: str | Non
     payment.deposit_status = DepositStatus.REFUNDED
     booking.booking_status, booking.cancel_reason = S.CANCELLED, reason
     sync_listing(db, booking.listing)
+    notification_service.booking_event(db, booking, "BOOKING_CANCELLED")
+    notification_service.booking_event(db, booking, "REFUND_SENT", amount=payment.rental_amount + payment.deposit_amount)
     db.commit()
     return booking
+
+
+# Before handover (figure 5.6 "Cancel before handover"); the admin may cancel these (#460, F20, F21).
+BEFORE_HANDOVER = (S.PENDING_APPROVAL, S.ACCEPTED, S.PAYMENT_PENDING, S.CONFIRMED)
+
+
+def cancel_by_admin(db: Session, booking: Booking, reason: str) -> None:
+    """#460 and a removed listing's future bookings (#458): a paid booking gets rent and deposit back
+    through the gateway; both sides are told. The caller commits."""
+    _must_be(booking, *BEFORE_HANDOVER)
+    paid = booking.booking_status == S.CONFIRMED
+    if paid:
+        payment = booking.payment
+        gateway.refund(booking.booking_id, payment.rental_amount + payment.deposit_amount)
+        payment.deposit_status = DepositStatus.REFUNDED
+    booking.booking_status, booking.cancel_reason = S.CANCELLED, reason
+    sync_listing(db, booking.listing)
+    notification_service.booking_event(db, booking, "ADMIN_CANCELLED")
+    if paid:
+        notification_service.booking_event(db, booking, "REFUND_SENT",
+                                           amount=booking.payment.rental_amount + booking.payment.deposit_amount)
 
 
 def hand_over(db: Session, user: User, booking: Booking) -> Booking:
@@ -62,6 +86,7 @@ def hand_over(db: Session, user: User, booking: Booking) -> Booking:
     if _count(booking, PhotoType.BEFORE) < MIN_PHOTOS:
         raise ApiError(409, "PHOTOS_NEEDED", f"Upload at least {MIN_PHOTOS} handover photos first.")
     booking.booking_status = S.RENTAL_ACTIVE
+    notification_service.booking_event(db, booking, "RENTAL_STARTED")
     db.commit()
     return booking
 
@@ -73,6 +98,7 @@ def mark_returned(db: Session, provider: User, booking: Booking) -> Booking:
     if _count(booking, PhotoType.AFTER) < MIN_PHOTOS:
         raise ApiError(409, "PHOTOS_NEEDED", f"Upload at least {MIN_PHOTOS} return photos first.")
     booking.booking_status = S.RETURNED
+    notification_service.booking_event(db, booking, "RETURN_RECEIVED")
     db.commit()
     return booking
 
@@ -85,5 +111,7 @@ def release_deposit(db: Session, provider: User, booking: Booking) -> Booking:
     booking.payment.deposit_status = DepositStatus.REFUNDED
     booking.booking_status = S.COMPLETED
     sync_listing(db, booking.listing)
+    notification_service.booking_event(db, booking, "DEPOSIT_REFUNDED", amount=booking.payment.deposit_amount)
+    notification_service.booking_event(db, booking, "REVIEW_ASK")
     db.commit()
     return booking

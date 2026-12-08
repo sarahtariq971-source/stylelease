@@ -46,14 +46,13 @@ export function PersonalTab({ onDirty, onSaved, onFailed, onCancel }: TabProps) 
       <h2 className="h3">Personal information</h2>
       <div className="g2">
         <Field label="Full name" autoComplete="name" value={f.name} error={errors.name} onChange={(e) => set("name")(e.target.value)} />
-        <Field label="Email" value={user.email} disabled help="Contact support to change your email" />
+        <Field label="Email" value={user.email} disabled />
         <Field
           label="Mobile number"
           type="tel"
           autoComplete="tel"
           value={f.phone}
           error={errors.phone}
-          help="Used for booking updates"
           onChange={(e) => set("phone")(e.target.value)}
         />
         <Field

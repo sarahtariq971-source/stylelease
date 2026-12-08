@@ -10,6 +10,7 @@ from app.schemas.booking import (Amounts, BookingCustomer, BookingListing, Booki
                                  PaymentOut, PhotoOut)
 from app.services.availability_service import short_name
 from app.services.booking_service import rent_for
+from app.services import review_service
 from app.services.listing_service import image_url
 
 # Figure 5.6: from Confirmed on, the booking is paid and both addresses may be shared.
@@ -68,6 +69,7 @@ def to_out(db: Session, booking: Booking) -> BookingOut:
         pickup_address=provider.pickup_address if paid and booking.handover_option == HandoverOption.PICKUP else None,
         contact_phone=None, payment=_payment(booking), damage=_damage(booking),
         photos=[PhotoOut(photo_no=p.photo_no, type=p.photo_type, upload_date=p.upload_date) for p in booking.photos],
+        review=review_service.to_out(booking.review) if booking.review else None,
     )
 
 

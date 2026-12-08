@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.errors import ApiError
 from app.core.passwords import hash_password, verify_password
-from app.core.security import decode_token, password_fingerprint
+from app.core.security import decode_token, password_fingerprint, utcnow
 from app.models import User
 from app.models.enums import AccountStatus, ProviderType, Role
 from app.schemas.auth import RegisterIn
@@ -64,7 +64,7 @@ def register(db: Session, data: RegisterIn) -> User:
     user = User(
         name=data.name, email=data.email, phone=data.phone, city=data.city,
         password_hash=hash_password(data.password),  # FR-010
-        role=Role(data.role), account_status=AccountStatus.PENDING_VERIFICATION,
+        role=Role(data.role), account_status=AccountStatus.PENDING_VERIFICATION, registered_date=utcnow(),
         provider_type=data.provider_type if is_provider else None,
         boutique_name=data.boutique_name if is_provider and data.provider_type == ProviderType.BOUTIQUE else None,
     )

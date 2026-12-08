@@ -14,6 +14,7 @@ import { Gallery } from "./Gallery";
 import { OutfitAbout } from "./OutfitAbout";
 import { OutfitSummary } from "./OutfitSummary";
 import { ProviderCard } from "./ProviderCard";
+import { ReportListing } from "./ReportListing";
 import { SimilarOutfits } from "./SimilarOutfits";
 
 type State = { kind: "loading" } | { kind: "ok"; outfit: OutfitDetail } | { kind: "gone" } | { kind: "failed"; text: string };
@@ -78,7 +79,10 @@ export function OutfitPage({ id }: { id: number }) {
           <div className="ajrak" style={{ marginTop: 20 }} />
           <section className="wrap sec g3">
             <OutfitAbout outfit={outfit} />
-            <ProviderCard provider={outfit.provider} />
+            <div className="col" style={{ gap: 12, alignSelf: "start" }}>
+              <ProviderCard provider={outfit.provider} />
+              {user?.role === "CUSTOMER" && outfit.reportable && <ReportListing listingId={outfit.listingId} />}
+            </div>
           </section>
           <SimilarOutfits listingId={outfit.listingId} />
         </>

@@ -1,5 +1,5 @@
 // One row of My rentals (#199 to #202): outfit, provider and handover, booking code, status with a
-// short line, the next action and Details. Write review waits for F16.
+// short line, the next action (Write review once completed, F16) and Details.
 import Link from "next/link";
 import type { Booking } from "@/lib/api/bookings";
 import { bookingCode, longDay, pkr } from "@/lib/format";
@@ -19,6 +19,7 @@ function line(b: Booking): string {
     case "DISPUTE_UNDER_REVIEW": return "Deposit held during review";
     case "REJECTED": return b.rejectReason ? `Provider: ${b.rejectReason}` : "Not accepted";
     case "CANCELLED": return b.payment ? `You cancelled · ${pkr(b.payment.rentalAmount + b.payment.depositAmount)} refunded` : "You cancelled";
+    case "REVIEW_SUBMITTED": return `Reviewed · ★ ${b.review?.rating ?? ""}`;
     default: return b.damage?.status === "RESOLVED" ? `${pkr(b.damage.providerAmount ?? 0)} kept · ${pkr(refund)} refunded` : "Deposit refunded";
   }
 }
@@ -31,8 +32,9 @@ function action(b: Booking): { label: string; href: string; primary?: boolean } 
     case "CONFIRMED": return { label: "Upload handover photos", href: detail, primary: true };
     case "RENTAL_ACTIVE": return { label: "Return details", href: detail };
     case "REJECTED": return { label: "Find similar", href: "/browse" };
-    case "CANCELLED":
-    case "COMPLETED": return { label: "Rent again", href: `/outfits/${b.listing.listingId}` };
+    case "COMPLETED": return { label: "Write review", href: `${detail}/review`, primary: true };
+    case "REVIEW_SUBMITTED":
+    case "CANCELLED": return { label: "Rent again", href: `/outfits/${b.listing.listingId}` };
     default: return null;
   }
 }

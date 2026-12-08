@@ -62,14 +62,23 @@ export async function api<T>(path: string, { method = "GET", body, form, retry =
   return data as T;
 }
 
-// Private files (condition photos, SRDS 4.2 items 8 and 15) need the access token, which an <img>
-// tag cannot send, so they are fetched here and shown from a local object URL.
+// Private files (condition photos, SRDS 4.2 items 8 and 15; admin CSV exports) need the access
+// token, which an <img> tag or a plain link cannot send, so they are fetched here and used from a
+// local object URL.
 export async function apiFile(path: string, retry = true): Promise<string> {
   const res = await fetch(`${API_URL}${path}`, {
     headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
     credentials: "include",
   }).catch(() => null);
   if (res?.status === 401 && retry && refreshHandler && (await refreshHandler())) return apiFile(path, false);
-  if (!res?.ok) throw new ApiError(res?.status ?? 0, "PHOTO", "This photo couldn't be loaded.");
+  if (!res?.ok) throw new ApiError(res?.status ?? 0, "FILE", "This file couldn't be loaded. Try again.");
   return URL.createObjectURL(await res.blob());
+}
+
+// Saves a private file (an admin CSV export) under the given name.
+export async function downloadFile(path: string, name: string) {
+  const url = await apiFile(path);
+  const link = Object.assign(document.createElement("a"), { href: url, download: name });
+  link.click();
+  URL.revokeObjectURL(url);
 }

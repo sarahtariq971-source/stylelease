@@ -6,6 +6,7 @@ from sqlalchemy import or_, select
 
 from app.core.config import get_settings
 from app.core.passwords import hash_password, password_problem
+from app.core.security import utcnow
 from app.db.session import SessionLocal
 from app.models import User
 from app.models.enums import AccountStatus, Role
@@ -32,6 +33,7 @@ def main() -> None:
             password_hash=hash_password(s.admin_password),
             role=Role.ADMINISTRATOR,
             account_status=AccountStatus.ACTIVE,
+            registered_date=utcnow(),
         ))
         db.commit()
         print("Administrator created.")

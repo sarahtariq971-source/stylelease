@@ -5,7 +5,7 @@ Each function returns the cleaned value or raises ValueError with the on-screen 
 import re
 
 from email_validator import EmailNotValidError, validate_email
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_validator
 from pydantic.alias_generators import to_camel
 
 from app.core.passwords import password_problem
@@ -67,3 +67,17 @@ def clean_text(value: str | None, limit: int) -> str | None:
     if len(value) > limit:
         raise ValueError(f"Use at most {limit} characters")
     return value or None
+
+
+class ReasonIn(CamelModel):
+    """An admin's reason that is sent to the user: suspend (#457), cancel a booking (#460), remove a
+    review. 5 to 500 characters."""
+    reason: str
+
+    @field_validator("reason")
+    @classmethod
+    def _reason(cls, value: str) -> str:
+        value = clean_text(" ".join(value.split()), 500)
+        if value is None or len(value) < 5:
+            raise ValueError("Write a reason of at least 5 characters")
+        return value

@@ -31,8 +31,8 @@ export function ListingRow({ listing, onRemove }: { listing: Listing; onRemove: 
       <td style={money}>{listing.rentalPrice != null ? pkr(listing.rentalPrice) : "—"}</td>
       <td style={money}>{listing.securityDeposit != null ? pkr(listing.securityDeposit) : "—"}</td>
       <td className="xs">{nextBookingText(listing)}</td>
-      {/* The rating is calculated from reviews (F16); a live outfit without reviews shows "New". */}
-      <td>{live ? "New" : "—"}</td>
+      {/* The average of the outfit's reviews (FR-055); a live outfit without reviews shows "New". */}
+      <td>{listing.rating.average ? `${listing.rating.average.toFixed(1)} ★ (${listing.rating.count})` : live ? "New" : "—"}</td>
       <td>
         {!removed && (
           <div className="row" style={{ flexWrap: "nowrap", gap: 4 }}>

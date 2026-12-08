@@ -1,0 +1,6 @@
+/* WriteReview, Product and ProviderPublic boards: review rows with a thin line between them, and the
+   star buttons of the review form (#241). */
+.rv{padding:16px 0;border-bottom:1px solid var(--bd)}
+.stars-in button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:22px;border:1px solid var(--bd);background:var(--sf);color:var(--bds)}
+.stars-in button.on{background:var(--gs);border-color:var(--gold);color:var(--goldi)}
+.stars-in button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}

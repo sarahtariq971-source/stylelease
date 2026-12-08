@@ -22,19 +22,19 @@ The team works one person at a time. This file is committed together with the co
 | F7 | My listings, remove and ownership | Sara (built by Khadija) | Done (re-checked 7 Dec 2026 after F9; committed and pushed) | 2026-12-07 |
 | F8 | Availability calendar | Sara (built by Khadija) | Done (re-checked 7 Dec 2026 after F9; committed and pushed) | 2026-12-07 |
 | F9 | Customer home, browse and outfit detail | Khadija | Done (verified 6 Dec 2026; request button and #97 rental cards move to F10/F12; committed and pushed) | 2026-12-06 |
-| F10 | Rental request, accept and reject | Sara (built by Khadija) | Done (verified 7 Dec 2026; notifications wait for F15; committed, not pushed) | 2026-12-07 |
-| F11 | Payment and security deposit (sandbox) | Sara (built by Khadija) | Done (verified 7 Dec 2026; notifications wait for F15; committed, not pushed) | 2026-12-07 |
-| F12 | My rentals, rental detail, cancel and history | Sara (built by Khadija) | Done (verified 7 Dec 2026; notifications wait for F15; committed, not pushed) | 2026-12-07 |
-| F13 | Handover and return with condition photos | Sara (built by Khadija) | Done (verified 7 Dec 2026; notifications wait for F15; committed, not pushed) | 2026-12-07 |
-| F14 | Damage reports and disputes | Sara (built by Khadija) | Done (verified 7 Dec 2026; notifications wait for F15; committed, not pushed) | 2026-12-07 |
-| F15 | Notifications and reminders | Khadija | Not started | |
-| F16 | Reviews, ratings and provider profile | Khadija | Not started | |
+| F10 | Rental request, accept and reject | Sara (built by Khadija) | Done (verified 7 Dec 2026; notifications wait for F15; committed and pushed) | 2026-12-07 |
+| F11 | Payment and security deposit (sandbox) | Sara (built by Khadija) | Done (verified 7 Dec 2026; notifications wait for F15; committed and pushed) | 2026-12-07 |
+| F12 | My rentals, rental detail, cancel and history | Sara (built by Khadija) | Done (verified 7 Dec 2026; notifications wait for F15; committed and pushed) | 2026-12-07 |
+| F13 | Handover and return with condition photos | Sara (built by Khadija) | Done (verified 7 Dec 2026; notifications wait for F15; committed and pushed) | 2026-12-07 |
+| F14 | Damage reports and disputes | Sara (built by Khadija) | Done (verified 7 Dec 2026; notifications wait for F15; committed and pushed) | 2026-12-07 |
+| F15 | Notifications and reminders | Khadija | Done (verified 7 Dec 2026; flagged-listing and suspension notices wait for F20/F19; not committed) | 2026-12-07 |
+| F16 | Reviews, ratings and provider profile | Khadija | Done (verified 7 Dec 2026; not committed) | 2026-12-07 |
 | F17 | Provider dashboard | Sara | Not started | |
-| F18 | Admin dashboard and platform activity | Sara | Not started | |
-| F19 | Admin users and roles | Sara | Not started | |
-| F20 | Listing reports and moderation | Sara | Not started | |
-| F21 | Admin booking monitor | Sara | Not started | |
-| F22 | Admin reports | Sara | Not started | |
+| F18 | Admin dashboard and platform activity | Sara (built by Khadija) | Done (verified 8 Dec 2026; not committed) | 2026-12-08 |
+| F19 | Admin users and roles | Sara (built by Khadija) | Done (verified 8 Dec 2026; not committed) | 2026-12-08 |
+| F20 | Listing reports and moderation | Sara (built by Khadija) | Done (verified 8 Dec 2026; not committed) | 2026-12-08 |
+| F21 | Admin booking monitor | Sara (built by Khadija) | Done (verified 8 Dec 2026; not committed) | 2026-12-08 |
+| F22 | Admin reports | Sara (built by Khadija) | Done (verified 8 Dec 2026; not committed) | 2026-12-08 |
 | F23 | Global states, hardening and demo | Both | Not started | |
 
 Status values: Not started, In progress, Blocked (say on what), Done (all acceptance criteria met and verified by Claude Code).
@@ -51,12 +51,126 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 
 ## Log
 
+### 2026-12-08 (PKT) · Khadija Rafique · Module 9 status check, test data cleanup, commit
+
+**Asked:** is Module 9 complete; why temporary bookings and a review show on the admin pages; then commit.
+**Found:** F18 to F22 done and verified (entries below). The admin Reviews page (DECISIONS 8 Dec 2026: `routes/admin_reviews.py`, `admin_review_service`, `/admin/reviews`, `RemoveReviewDialog`, sidebar "Reviews") is built, but its check was cut off: it left test records ("Tmp RV" users 236 to 238, listing 90, bookings 112 and 113, review 8, one notification) that showed on admin Bookings and Reviews.
+**Done:** deleted only those test records (checked afterwards: none left; no upload files). TypeScript passes, backend imports, database at `0007_report` (head), no file over 250 lines, no test files.
+**Not verified yet:** the admin Reviews page (API 401/403/404/422 and remove, Playwright at 1280 and 390 px).
+**Next:** verify the admin Reviews page; then F17 provider dashboard and F23.
+
+### 2026-12-08 (PKT) · Khadija Rafique · F22 admin reports (not committed)
+
+**Backend:** migration `0007_report` (ERD `Report`: report_id, admin_id, report_type, date_range, generated_date; no SRDS change); `report_builders` (users: new users by city; listings: by category with rentals; bookings by rental start date in the range, by occasion; activity from `activity_service`), `report_service` (each generated report saved as a `Report` row; CSV rebuilt from the tables, file name like `bookings-dec-2026.csv`), `routes/admin_reports.py` (`POST /admin/reports`, `GET /admin/reports/{id}/export.csv`).
+**Frontend:** `/admin/reports` (`features/admin/reports/`: page with month range, tabs Users / Listings / Bookings / Activity log, "Building your report…" (#371), "No data" (#372), tiles, horizontal bars, table, CSV with toast #425); sidebar "Overview · Reports"; the dashboard's "Full activity log" opens the activity tab. Left out: "Download PDF" (CSV only), the board's logins, searches, AI and IP figures (not recorded; 8th semester AI), and the "Rentals" column of the users table.
+**Verified:** API: generate 201 and saved row, end before start 422, range over a year 422, unknown type 422, customer 403, no token 401, empty month (empty: true), CSV content and file name, unknown report 404. Playwright at 1280 and 390 px: all four tabs, CSV download and toast, an old month shows "No data", activity link from the dashboard, no horizontal overflow. Test report rows and users deleted. TypeScript passes.
+**Next:** admin Reviews page (DECISIONS 8 Dec 2026), then Module 9 review and commit.
+
+### 2026-12-08 (PKT) · Khadija Rafique · F18 admin dashboard (not committed)
+
+**Backend:** `activity_service` (derived platform activity, D14: registrations, listing reports, payments, reviews, booking steps and admin decisions from their notifications), `dashboard_service`, `routes/admin_dashboard.py` (`GET /admin/dashboard?days=7|30|90`): users by role, active listings and new ones in the period (first photo date), bookings requested in the period (request notification, D9) with completed and disputed, flagged listings and open disputes, requests per week for 8 weeks, status counts, action queue, latest 8 activity rows.
+**Frontend:** `/admin/dashboard` (`features/admin/dashboard/`), sidebar "Overview · Dashboard", logo links there, administrators now land on the dashboard after login (`homePath`), loading (#320) and "couldn't load" with Retry (#321). `.bars` and `.lg` copied from the boards into `styles/admin.css`. Left out: the board's global search box and its "sample data" tag.
+**Note:** bookings made before notifications existed (F15) have no request time, so they are not counted in "Bookings (N days)" or the weekly bars; existing users show the migration time as registered.
+**Verified:** API numbers against the database (9 users, 2 requests in 30 days and 1 in 7, W7/W8 bars, flagged queue item, activity rows), days=45 422, customer 403, no token 401. Playwright at 1280 and 390 px: admin lands on /admin/dashboard, tiles, bars, queue link opens Listings, period change, error state and Retry, mobile tab row fixed (tabs overlapped), no horizontal overflow. Temporary data deleted. TypeScript passes.
+**Next:** F22 reports, admin Reviews page.
+
+### 2026-12-08 (PKT) · Khadija Rafique · F21 booking monitor (not committed)
+
+**Backend:** `admin_booking_service`, `routes/admin_bookings.py` (list by chip all/pending/payment/confirmed/active/overdue/disputed with counts, detail with payment record and status history derived from the booking's notifications (D9), cancel with refund before handover #460 through `rental_service.cancel_by_admin`, CSV export); `services/csv_export.py` shared by the users and bookings exports (BOM, dates as text for Excel, formula-safe cells).
+**Frontend:** `/admin/bookings` (`features/admin/bookings/`: page, booking card with cancel dialog, labels), sidebar "Bookings". On mobile the admin sidebar links now show as a scrolling tab row under the top navigation (the boards hide the sidebar on mobile with no replacement); the admin links were taken out of `TopNav`.
+**Verified:** API: chip counts, overdue (Rental active past end date, "2 days"), bad filter 422, customer 403, no token 401, unknown 404, history Requested → Accepted → Confirmed, cancel of a Rental active booking 409, short reason 422, paid booking cancelled and refunded (deposit REFUNDED), second cancel 409, unpaid Accepted booking cancelled, CSV. Playwright at 1280 and 390 px: chips, overdue row and card, cancel dialog (empty reason error, then cancelled; history shows "Cancelled by StyleLease"), CSV download, mobile tab row, no horizontal overflow. Temporary data deleted. TypeScript passes.
+**Next:** F18 dashboard, F22 reports, admin Reviews page.
+
+### 2026-12-08 (PKT) · Khadija Rafique · F20 listing reports and moderation (not committed)
+
+**Asked:** finish Module 9.
+**Choices (`docs/DECISIONS.md` "F20 details"):** only Active listings can be reported; "Ask provider to fix" sends a note only; removing cancels and refunds bookings not yet handed over (Accepted and Payment pending included, needs the team's OK).
+**Backend:** `moderation_service`, `routes/listing_reports.py` (`POST /listings/{id}/reports`, customers), `routes/admin_listings.py` (list by tab reported/all/removed with search and status, counts, detail, dismiss, ask-fix, remove); `rental_service.cancel_by_admin` (shared with F21); `OutfitDetail.reportable`; notifications `LISTING_REPORTED` (admins), `LISTING_FLAGGED`, `LISTING_FIX`, `LISTING_APPROVED`, `LISTING_REMOVED` (provider), `REPORT_REVIEWED` (reporters), `ADMIN_CANCELLED`.
+**Frontend:** `/admin/listings` (`features/admin/listings/`: queue, moderation card with remove dialog #458, table, page), sidebar "Listings" with count (refreshes after a decision), mobile nav "Listings", `ReportListing` dialog #448 on the outfit page, `styles/admin.css` (`.q` rows from the board).
+**Verified:** API: report (no token 401, provider 403, bad reason 422, Booked 409, unknown 404, success 204, flagged outfit then 404 in browse), admin list/detail/counts, non-admin 403, dismiss on an Active listing 409, ask-fix and remove without note 422, remove cancels both future bookings, refunds the paid one (deposit REFUNDED), notifications to provider, customer and reporter; dismiss brings the outfit back to browse. Playwright: customer report dialog (no reason error, then sent), no link on a Booked outfit; admin queue at 1280 and 390 px (no overflow), ask-fix, dismiss alert and toast, remove dialog and alert, All and Removed tabs. Temporary data deleted (including test notices sent to real admins). TypeScript and ESLint pass. The user's backend on port 8000 hung once while files reloaded; API checks ran on a temporary server on port 8001, stopped afterwards.
+**Next:** F21 booking monitor, F18 dashboard, F22 reports, admin Reviews page.
+
+### 2026-12-08 (PKT) · Khadija Rafique · Users CSV: Joined date readable in Excel (not committed)
+
+**Asked:** the Joined column of the admin users CSV shows ##### in Excel.
+**Cause:** Excel turns 2026-12-08 into a date and shows ##### in its narrow default column.
+**Changed:** `admin_user_service.export_csv` writes the date as ="8 Dec 2026" (Excel shows it as text), adds a UTF-8 byte-order mark for names, writes status as Active / Suspended / Not verified, and prefixes typed text that starts with = + - @ with ' (CSV injection).
+**Verified:** opened the old and new files in Excel through COM: old cell shows "########", new shows "8 Dec 2026". Download endpoint returns text/csv with the BOM; a name starting with "=" is written as '=…. Temporary admin and files deleted.
+
+### 2026-12-08 (PKT) · Khadija Rafique · Admin reset password link removed from F19 (not committed)
+
+**Asked:** remove the "Reset password link" button from the admin user card.
+**Decision:** recorded in `docs/DECISIONS.md` (8 Dec 2026, with the role-change removal).
+**Changed:** removed `POST /admin/users/{id}/reset-link`, `admin_user_service.send_reset_link`, the button and `resetLink` call; `account_service.forgot_password` is back to its earlier form.
+**Verified:** reset route 404; Forgot password still answers 200; suspend and reactivate 200; Playwright at 1280 and 390 px: no reset button, no horizontal overflow. TypeScript passes. Temporary users deleted.
+**Next:** F20 (waiting for the answer on reporting a Booked listing).
+
+### 2026-12-08 (PKT) · Khadija Rafique · Admin role change removed from F19 (not committed)
+
+**Asked:** remove the option to change a user's role.
+**Decision (`docs/DECISIONS.md`, 8 Dec 2026):** no role changes by the admin; noted that SRDS FR-060 and the proposal mention it. `docs/PHASE-1-PLAN.md` F19 updated.
+**Changed:** removed `POST /admin/users/{id}/role`, `RoleIn`, `change_role`, the open-bookings count, the `ROLE_CHANGED` notice, the role dropdown and confirmation in `UserCard`, and the browse rule for former providers. Role badges and the role filter stay.
+**Verified:** API: role route 404, detail 200 without `openBookings`, suspend and reactivate 200. Playwright at 1280 and 390 px: user card shows profile, counts, reset link and suspend only; no horizontal overflow. TypeScript passes. Temporary users deleted, screenshots removed.
+**Next:** F20 (waiting for the answer on reporting a Booked listing).
+
+### 2026-12-08 (PKT) · Khadija Rafique · Module 9 started: decisions, migration 0006, F19 users and roles (not committed)
+
+**Asked:** build proposal Module 9 (F18 to F22). Order agreed in the plan: F19 → F20 → F21 → F18 → F22.
+**Decisions (`docs/DECISIONS.md`, 8 Dec 2026):** D13 new entity `ListingReport`; D9/D14 only `User.registeredDate`, everything else derived; D18 suspend reason as a notification, listings hidden by query; admin "Reviews" page (no design, no FR) in the listings page style. PDF download on the Reports board left out (CSV only, as the plan says).
+**Backend:** migration `0006_module9_admin` (`app_user.registered_date`, existing users get the migration time; `listing_report` table, used from F20); `admin_user_service` and `routes/admin_users.py` (list with search, role and status filters, 10 a page; detail; role change Customer ↔ Clothing provider, refused while the user has unfinished bookings on either side because a customer's rental steps need the customer role; suspend with reason, reactivate; reset password link reusing the Forgot password email; CSV export of the filtered list). Admins cannot change, suspend or reset their own or another admin's account. Notifications `ROLE_CHANGED`, `ACCOUNT_SUSPENDED`, `ACCOUNT_REACTIVATED`. Browse also hides outfits of a provider made a customer. `account_service.send_reset_link` split out of `forgot_password`.
+**Frontend:** `/admin/users` (`features/admin/users/`: page, table, user card, suspend dialog #457, labels), sidebar "Users & roles", mobile nav "Users", `downloadFile` in `lib/api/client.ts`. Toasts #420 and #421 (with Undo). Alert text on role change says whether the user has rentals in progress (the board's "current rentals are unaffected" is not true for open rentals, which block the change).
+**Verified:** API: search, role and status filters, page 0 (422), no token 401, customer and provider 403, unknown user 404, role change success, same role, open bookings, own account (409), administrator role refused (422), suspend (short reason 422, twice 409), reactivate, reset link on suspended (409) and own account (409), CSV content. Playwright at 1280 and 390 px: list, detail, role change and confirm, suspend dialog with empty reason, suspended alert and toast, a signed-in provider suspended in another browser goes to /login, their outfit leaves browse and comes back after Undo, CSV download, no results and Clear search; no horizontal overflow at 390 px. One real reset email went to a temporary `example.com` address before the own-account rule was added to the reset link. Temporary users, listing and booking deleted, screenshots removed. TypeScript and ESLint pass.
+**Next:** F20 listing reports and moderation, then F21, F18, F22 and the admin Reviews page.
+
+### 2026-12-08 (PKT) · Khadija Rafique · Profile help lines removed (not committed)
+
+**Asked:** in Profile and settings, remove the line under Mobile number ("Used for booking updates") and the line under Email ("Contact support to change your email").
+**Changed:** `PersonalTab.tsx` (shared by customer and provider profiles, so both lose the two lines). Email stays read-only.
+**Verified:** Playwright at 1280 and 390 px with a temporary provider: neither line shows, fields and buttons unchanged. Temporary user deleted, test files removed. TypeScript check passes.
+**Next:** commit together with the uncommitted Module 8 work.
+
+### 2026-12-08 (PKT) · Khadija Rafique · Listing money boxes take digits only (not committed)
+
+**Asked:** a negative price must not be possible in the listing form.
+**Changed:** `PricingBox` keeps only digits and commas in "3 days", "Security deposit" and "Delivery fee", so a minus sign or decimal point cannot be typed. The backend range check (price and deposit 1 to 1,000,000, delivery fee 0 to 1,000,000) was already in place and is unchanged.
+**Verified:** Playwright at 1280 and 390 px: typing "-500" gives "500", "5,500" stays, "abc-1" gives "1" in all three boxes. API: negative price, deposit and fee 422; price 0 422; valid amounts 200. Temporary user and listing deleted, test files removed. TypeScript check passes.
+**Next:** commit together with the uncommitted Module 8 work.
+
+### 2026-12-08 (PKT) · Khadija Rafique · Listing category and colour changes (not committed)
+
+**Asked:** add a casual dress and an "other" category; replace the colour dropdown with free text.
+**Decision (`docs/DECISIONS.md`, 8 Dec 2026):** categories "Casual dress" and "Other" added; colour typed freely, 2 to 30 characters; no schema change.
+**Changed:** `CATEGORIES` and colour validator in `backend/app/schemas/listing.py`; `LISTING_CATEGORIES` in `frontend/src/lib/options.ts` (colour list and swatch removed); `DetailsBox` uses a text field for Colour.
+**Verified:** Playwright at 1280 and 390 px on the edit form: Category lists the two new choices, Colour is a text box. API: "Casual dress" and "Other" with typed colours 200; 1-character colour 422; unknown category 422; no token 401. Temporary user and listing deleted, test files removed. TypeScript check passes.
+**Next:** commit together with the uncommitted Module 8 work.
+
+### 2026-12-08 (PKT) · Khadija Rafique · Listing handover is now pickup or delivery (not committed)
+
+**Asked:** in "List an outfit", Pickup and Delivery must not both be selectable.
+**Decision (`docs/DECISIONS.md`, 8 Dec 2026):** a listing offers one handover option only; no schema change.
+**Changed:** `ChipGroup` got a `single` option, used by `PricingBox`; `ListingIn` rejects more than one handover option.
+**Verified:** Playwright at 1280 and 390 px on the edit form: only one chip on at a time, delivery fee field shows only with Delivery. API: both options 422 "Choose either pickup or delivery", one option 200, no token 401. No saved listing had both options. Temporary user and listing deleted, test files removed. TypeScript check passes.
+**Next:** commit together with the uncommitted Module 8 work.
+
+### 2026-12-07 (PKT) · Khadija Rafique · Module 8 built: F15 notifications, F16 reviews (not committed)
+
+**Asked:** build proposal Module 8 (reviews with a photo, outfit and owner ratings, booking and reminder notifications, rental history) = plan F15 and F16.
+**Decisions (`docs/DECISIONS.md`, 7 Dec 2026):** D16 built-in 15-minute timer for reminders; `Notification.bookingId` added (approved SRDS change); D15 one review photo; one rating per review (provider rating = average over their outfits' reviews).
+**Backend:** migration `0005_reviews_notifications` (`notification`, `review`); `notification_service` (events created in the same transaction as each booking, payment, rental and damage step; admins get new damage reports), `reminder_service` (pickup and return reminders the day before, once per person, timer started in `main.py` lifespan), `review_service`, `ratings`; routes `notifications.py` (list by tab, read one, read all), `reviews.py` (post a review with a photo, outfit reviews, provider profile, review photo); ratings on outfit cards, outfit page, provider card, My listings and bookings; review text 20 to 1000 characters (#242).
+**Frontend:** bell with the board's unread dot and dropdown (#234) in the top nav; "Notifications" with unread count in the provider and admin sidebars; `/notifications` for every role (#229 to #233: All, Unread, Bookings, Reminders, Today/Earlier, mark one or all read, all caught up); `/rentals/[id]/review` (#241 to #246); "Rate and review" and "Your review" in rental detail, "Write review" in My rentals; outfit page stars, real reviews with photos, provider card rating and "View storefront"; `/providers/[id]` (#253 to #256: Outfits, Reviews, Provider details). Files under `features/notifications/`, `features/reviews/`, `components/ui/Stars.tsx`, `lib/api/notifications.ts`, `styles/notifications.css`, `styles/reviews.css`.
+**Left out:** "Rate the provider" second rating and up to 4 photos (decided), notifications for flagged/removed listings and suspended accounts (F20, F19), "verified", distance, map, "replies within", "lending since", sort menu on the provider profile, "Load older notifications" (the latest 50 are shown).
+**Verified by Claude Code** (temporary `*.tmp@check.stylelease.example` accounts, listings, bookings, photos, notifications and reviews, all deleted; the only booking left is the user's own request #92 on listing 22; Playwright and scripts outside the repo, deleted): API 41/41, run twice (each event notifies the right person once, reminders created once with a stand-in clock, review only after completion and once, 403 for others, 415 fake photo, averages 3.0 from 2 reviews, provider profile 404 for unknown and non-providers, someone else's notification 404, read and read-all). Browser 25 checks plus 4 rechecked with waits (timing only), all passing: bell, dropdown, centre tabs, mark all read, all caught up, #246, #242, posted #245 with photo, review and rating on the outfit page, storefront tabs, posted review in rental detail, provider sidebar count and My listings rating, admin "New damage report", guest provider profile, guest sent to login, no sideways scroll at 390 px, no page errors. Fixed during checks: bell list title and time ran together; review and notification pages left-aligned like the other customer pages; bell uses the board's unread dot. `tsc`, `eslint`, `next build` (copy outside the repo, 28 routes), `compileall`, `alembic check`: clean.
+**Plan check:** F15 and F16 criteria met except notifications for flagged/removed listings and suspended accounts (F20, F19).
+**Git:** not committed. Sara must run `alembic upgrade head` after pulling.
+**Next:** commit; then Module 9 of the proposal (admin portal, plan F17 to F22).
+
+
 ### 2026-12-07 (PKT) · Khadija Rafique · Request card without the booking code line (not committed)
 
 **Asked:** remove the "Booking SL-…" line above "Review this request".
 **Done:** `features/bookings/provider/RequestDetail.tsx`: the kicker line removed (also above "Booking details" on the later tabs). Recorded in `docs/DECISIONS.md` (UI polish).
 **Verified by Claude Code** (temporary provider, customer, listing, photo and pending request, all deleted; Playwright outside the repo, deleted): Requests page at 1280 px shows the card without the line; no page errors. `tsc` and `eslint` clean.
-**Git:** committed locally ("Add Module 7 rentals, payments, disputes and UI polish"), not pushed.
+**Git:** committed and pushed to main (6ffbcac, "Add Module 7 rentals, payments, disputes and UI polish").
 
 
 ### 2026-12-07 (PKT) · Khadija Rafique · Provider sidebar text larger again (not committed)
@@ -65,7 +179,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 **Found:** the running server already showed 16 px links (earlier change).
 **Done:** `styles/polish.css`: sidebar links 17 px (13 px vertical padding), group labels 13 px, "Clothing provider · name" line 14 px; applies to the provider and admin sidebars. Recorded in `docs/DECISIONS.md` (UI polish).
 **Verified by Claude Code** (temporary provider, deleted; Playwright outside the repo, deleted): computed sizes 17 px and 13 px on My listings, Requests and Availability at 1280 px; screenshot checked.
-**Git:** committed locally ("Add Module 7 rentals, payments, disputes and UI polish"), not pushed.
+**Git:** committed and pushed to main (6ffbcac, "Add Module 7 rentals, payments, disputes and UI polish").
 
 
 ### 2026-12-07 (PKT) · Khadija Rafique · Request page: summary card level with the dates box (not committed)
@@ -73,7 +187,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 **Asked:** put the "Send rental request" box exactly parallel to the request box.
 **Done:** `features/bookings/request/RequestPage.tsx`: "Request this outfit" and the date message moved above the two columns. Recorded in `docs/DECISIONS.md` (UI polish, 7 Dec 2026).
 **Verified by Claude Code** (temporary customer, deleted; Playwright outside the repo, deleted): on listing 22 the dates box and the summary card both start at y = 316 at 1280 and 1536 px, and both at 382 with the "already booked" message shown; at 390 px the card stays under the form; no page errors. `tsc` and `eslint` clean.
-**Git:** committed locally ("Add Module 7 rentals, payments, disputes and UI polish"), not pushed.
+**Git:** committed and pushed to main (6ffbcac, "Add Module 7 rentals, payments, disputes and UI polish").
 
 
 ### 2026-12-07 (PKT) · Khadija Rafique · Outfit photos a little smaller (not committed)
@@ -81,7 +195,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 **Asked:** make the pictures a little smaller.
 **Done:** `styles/browse.css`: outfit page photo column at most 640 px (was 820); outfit card grids on screens wider than 760 px fit as many cards of at least 210 px as possible. Recorded in `docs/DECISIONS.md` (UI polish, 7 Dec 2026).
 **Verified by Claude Code** (temporary customer, deleted; Playwright outside the repo, deleted): card photo width 224 px at 1280 (was 286), 225 at 1536 (was 350), 211 at 1920; outfit page photo 564 px at 1280 (was 704) and 640 at 1536 and 1920; all still start at x = 32 (16 on mobile, unchanged at 390 px); no sideways scroll or page errors.
-**Git:** committed locally ("Add Module 7 rentals, payments, disputes and UI polish"), not pushed.
+**Git:** committed and pushed to main (6ffbcac, "Add Module 7 rentals, payments, disputes and UI polish").
 
 
 ### 2026-12-07 (PKT) · Khadija Rafique · Content starts at the left edge on wide screens (not committed)
@@ -90,7 +204,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 **Found:** on wide screens the content sat in a centred 1240 px column while the top navigation starts at the left edge: at 1920 px the first outfit photo started at x = 372 (nav at 32), at 1536 px at 180.
 **Done:** `styles/polish.css`: `.wrap` has no max width, so content starts at the nav's left edge (32 px; 16 px on mobile) on every page; `styles/browse.css`: on screens wider than 760 px the outfit page photo column is at most 820 px with the details right beside it. Recorded in `docs/DECISIONS.md` (UI polish, 7 Dec 2026).
 **Verified by Claude Code** (temporary customer, deleted; Playwright outside the repo, deleted): photo starts at x = 32 at 1920, 1536 and 1280 px and at 16 at 390 px on Home, Browse and the outfit page; landing, login, register and browse as a guest have no sideways scroll at 1920, 1280 and 390 px; no page errors. `tsc` and `eslint` clean.
-**Git:** committed locally ("Add Module 7 rentals, payments, disputes and UI polish"), not pushed.
+**Git:** committed and pushed to main (6ffbcac, "Add Module 7 rentals, payments, disputes and UI polish").
 
 
 ### 2026-12-07 (PKT) · Khadija Rafique · Left alignment of outfit cards and outfit page (not committed)
@@ -98,7 +212,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 **Asked:** outfits still start a little to the right on the customer dashboard; the outfit page should also start from the left.
 **Done:** `styles/browse.css`: outfit cards have no outer frame and the text has no side padding, so photo and text start at the headings' left edge; the outfit gallery shows the main photo first with the thumbnails in a row under it. `Gallery.tsx` comment updated. Recorded in `docs/DECISIONS.md` (UI polish, 7 Dec 2026).
 **Verified by Claude Code** (temporary customer, deleted; Playwright outside the repo, deleted): measured at 1280 px, heading and photo both start at x = 52 on Home and Browse (was 52 and 69); outfit page main photo at x = 52 (was 136); 390 px screenshots of Home, Browse and the outfit page; no page errors. `tsc` and `eslint` clean.
-**Git:** committed locally ("Add Module 7 rentals, payments, disputes and UI polish"), not pushed.
+**Git:** committed and pushed to main (6ffbcac, "Add Module 7 rentals, payments, disputes and UI polish").
 
 
 ### 2026-12-07 (PKT) · Khadija Rafique · Customer Home and Browse polish (not committed)
@@ -106,7 +220,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 **Asked:** outfits now show for customers (Khadija published her listing); refine the customer dashboard: picture and text with a proper left alignment, "All outfits" and the search bar at the top.
 **Done:** `HomePage.tsx` (title "Find your outfit" and search in one top row, tighter sections), `FinishProfile.tsx` (smaller gap), `BrowsePage.tsx` (title and search closer to the top), `OutfitCard.tsx` and `styles/browse.css` (card text left-aligned with the photo, name 16 px, hover colour). Recorded in `docs/DECISIONS.md` (UI polish, 7 Dec 2026).
 **Verified by Claude Code** (temporary customer, deleted; Playwright outside the repo, deleted): before/after screenshots of Home and Browse at 1280 and 390 px, no page errors. `tsc` and `eslint` clean.
-**Git:** committed locally ("Add Module 7 rentals, payments, disputes and UI polish"), not pushed.
+**Git:** committed and pushed to main (6ffbcac, "Add Module 7 rentals, payments, disputes and UI polish").
 
 
 ### 2026-12-07 (PKT) · Khadija Rafique · Profile: admin sidebar and framed tab box (not committed)
@@ -114,7 +228,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 **Asked:** put Profile settings on the left side and give the Personal information box the login box frame.
 **Done:** `ProfilePage.tsx`: the tab box uses `card card-pr` (all roles); administrators see Profile inside `AdminShell` with "Profile & password" active (`AdminShell.tsx` takes `active`). Recorded in `docs/DECISIONS.md` (UI polish, 7 Dec 2026).
 **Verified by Claude Code** (temporary admin and customer, deleted; Playwright outside the repo, deleted): 4/4 at 1280 and 390 px (two framed cards, admin sidebar with Profile current on web, top nav on mobile, no page errors). `tsc` and `eslint` clean.
-**Git:** committed locally ("Add Module 7 rentals, payments, disputes and UI polish"), not pushed.
+**Git:** committed and pushed to main (6ffbcac, "Add Module 7 rentals, payments, disputes and UI polish").
 
 
 ### 2026-12-07 (PKT) · Khadija Rafique · Dashboard UI polish (not committed)
@@ -123,7 +237,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 **Decisions:** main cards only get the filled frame; the profile card contents are left-aligned (recorded in `docs/DECISIONS.md`, 7 Dec 2026).
 **Done:** `styles/polish.css` (sidebar 16 px, profile menu 16 px, padding inside framed cards); code lines removed from the Disputes, Requests, My listings, Availability and New listing headings and the FR tags inside boxes; `card-pr` on the main cards in `features/bookings`, `features/admin/disputes`, `features/listings` and `ProfileSidebar.tsx` (photo beside name and email).
 **Verified by Claude Code** (temporary provider, customer and admin accounts, deleted; Playwright outside the repo, deleted): before/after screenshots at 1280 and 390 px of Profile (all three roles), Requests, My listings, My rentals and Disputes; login and sign-up boxes unchanged (their own padding). `tsc` and `eslint` clean.
-**Git:** committed locally ("Add Module 7 rentals, payments, disputes and UI polish"), not pushed.
+**Git:** committed and pushed to main (6ffbcac, "Add Module 7 rentals, payments, disputes and UI polish").
 
 
 ### 2026-12-07 (PKT) · Khadija Rafique · Module 7 built: F10 to F14 (not committed)
@@ -136,7 +250,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 **Verified by Claude Code** (temporary `*.tmp@check.stylelease.example` accounts, listings, bookings and generated photos in `stylelease_fyp`, all deleted afterwards; tables `booking`, `payment`, `condition_photo`, `damage_report` back to 0 rows; Khadija's listing 22 and its photo untouched): API F10 47/47 (run three times; parallel requests and parallel accepts leave exactly one) and F11 to F14 68/68 (decline, non-test card, forged and tampered receipts, amounts from the server, Booked/Active sync, cancel with refund, photo rules and privacy, steps out of order, report/respond/resolve, split above deposit, resolve twice, admin only). Browser 33/34 end to end at 1280 px with 390 px screenshots of request, My rentals, rental detail, provider requests and admin disputes (no sideways scroll); the one failure was a timing check, the screenshot shows all 6 photos. Compared with BookingRequest, ProvRequests, Checkout, MyRentals, RentalDetail, AdminDisputes, DisputeDetail and M7States. `tsc`, `eslint`, `next build` (copy outside the repo, 25 routes), `compileall`, `alembic check`: clean. Module 1 and 2 still work (login, profile, listings created and published through the API, guards).
 **Found while checking:** Khadija's running frontend dev server (port 3000) stopped recompiling CSS at 19:34, so `bookings.css` does not reach the browser there. The browser check ran on a fresh copy (ports 3011/8011, stopped afterwards). **Restart the frontend dev server** (`npm run dev`) to see the new styles.
 **Plan check:** F10 to F14 criteria met except FR-056 "customer is notified" (F15).
-**Git:** committed locally ("Add Module 7 rentals, payments, disputes and UI polish"), not pushed.
+**Git:** committed and pushed to main (6ffbcac, "Add Module 7 rentals, payments, disputes and UI polish").
 **Next:** Khadija restarts the dev server and tries Module 7; then commit; then Module 9 (F15 notifications, F16 reviews) or Module 8 (admin).
 
 

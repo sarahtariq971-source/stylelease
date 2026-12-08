@@ -1,0 +1,15 @@
+/* Listing moderation board (#335): the reported queue rows, copied from the AdminListings board.
+   Each row is a button here, so the button's own look is reset. */
+.q{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px;border-bottom:1px solid var(--bd)}
+.q.on{background:var(--reds);box-shadow:inset 3px 0 0 var(--red)}
+button.q{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--bd);cursor:pointer}
+button.q.on{background:var(--reds)}
+
+/* Admin dashboard and reports boards (#319, #367): weekly bars and activity rows. */
+.bars{display:flex;align-items:flex-end;gap:12px;height:200px;border-bottom:1px solid var(--bd);padding-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:12px}
+.bars i{display:block;width:100%;background:var(--pr)}
+.bars .cur i{background:var(--red)}
+.lg{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.hb{display:grid;grid-template-columns:140px minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:14px;padding:6px 0}
+.hb i{display:block;height:14px;background:var(--pr)}

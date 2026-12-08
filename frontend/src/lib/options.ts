@@ -31,24 +31,7 @@ export const ROLE_LABELS = {
 } as const;
 
 // Listing choices (DECISIONS 6 Dec 2026). They match app/schemas/listing.py.
-export const LISTING_CATEGORIES = ["Lehenga", "Gharara", "Sharara", "Saree", "Maxi", "Anarkali", "Formal suit", "Kurta set"];
+export const LISTING_CATEGORIES = ["Lehenga", "Gharara", "Sharara", "Saree", "Maxi", "Anarkali", "Formal suit", "Kurta set",
+  "Casual dress", "Other"];
 export const LISTING_OCCASIONS = ["Mehndi", "Dholki", "Nikkah", "Baraat", "Valima", "Eid", "Party", "Formal", "Casual"];
-// Swatch shown beside the colour dropdown, as the attribute row on the AddListing board does.
-export const LISTING_COLOURS: Record<string, string | null> = {
-  Red: "#b3261e",
-  Maroon: "#6e1f2a",
-  Pink: "#e7a3b4",
-  Peach: "#f2c1a0",
-  Mustard: "#e0b23a",
-  Gold: "#c9a873",
-  Green: "#2f6b4a",
-  Blue: "#1f3a5f",
-  Purple: "#6b3f7a",
-  Black: "#111111",
-  White: "#ffffff",
-  Beige: "#e8dcc6",
-  Silver: "#c0c0c0",
-  // No single colour to show, and the brand avoids gradients.
-  Multi: null,
-};
 export const HANDOVER_LABELS = { PICKUP: "Pickup", DELIVERY: "Delivery" } as const;

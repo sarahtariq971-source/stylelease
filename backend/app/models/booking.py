@@ -33,3 +33,4 @@ class Booking(Base):
     payment = relationship("Payment", back_populates="booking", uselist=False)
     photos = relationship("ConditionPhoto", back_populates="booking", order_by="ConditionPhoto.photo_no")
     damage_reports = relationship("DamageReport", back_populates="booking", order_by="DamageReport.damage_id")
+    review = relationship("Review", back_populates="booking", uselist=False)

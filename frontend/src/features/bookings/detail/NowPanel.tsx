@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { Booking } from "@/lib/api/bookings";
 import { longDay, pkr } from "@/lib/format";
+import { Stars } from "@/components/ui/Stars";
 import { ConditionPhotos, PhotoSet } from "../shared/ConditionPhotos";
 import { PhotoUpload } from "../shared/PhotoUpload";
 
@@ -75,17 +76,30 @@ export function NowPanel({ booking: b, onChange, onAsk }: Props) {
       </>;
     case "COMPLETED":
     case "REVIEW_SUBMITTED":
-    case "DISPUTE_RESOLVED":
+    case "DISPUTE_RESOLVED": {
+      // F16: "Write review" once completed (#214, #216), or the posted review (#245).
+      const review = b.review ? (
+        <div className="box col" style={{ gap: 6 }}>
+          <b className="sm">Your review</b>
+          <Stars value={b.review.rating} />
+          <p className="sm" style={{ margin: 0 }}>{b.review.comment}</p>
+        </div>
+      ) : b.status === "COMPLETED" ? (
+        <Link href={`/rentals/${b.bookingId}/review`} className="btn btn-p btn-sm">Rate and review</Link>
+      ) : null;
       return d?.status === "RESOLVED" ? (
         <><Panel title="Decision made" text="Read the admin decision below.">
           <div className="alert a-ok"><span><b>Admin decision:</b> {d.resolution} {pkr(d.providerAmount ?? 0)} paid to the provider, {pkr((b.payment?.depositAmount ?? 0) - (d.providerAmount ?? 0))} refunded to you.</span></div>
-          <div className="row"><Link href={outfit} className="btn btn-s btn-sm">Rent again</Link></div>
+          <div className="row">{!b.review && review}<Link href={outfit} className="btn btn-s btn-sm">Rent again</Link></div>
+          {b.review && review}
         </Panel><ConditionPhotos booking={b} /></>
       ) : (
-        <><Panel title="Deposit refunded" text={`${pkr(b.payment?.depositAmount ?? b.amounts.deposit)} is on its way back to you.`}>
-          <div className="row"><Link href={outfit} className="btn btn-s btn-sm">Rent again</Link></div>
+        <><Panel title={b.review ? "Thank you for your review" : "Deposit refunded"} text={`${pkr(b.payment?.depositAmount ?? b.amounts.deposit)} is on its way back to you.`}>
+          <div className="row">{!b.review && review}<Link href={outfit} className="btn btn-s btn-sm">Rent again</Link></div>
+          {b.review && review}
         </Panel><ConditionPhotos booking={b} /></>
       );
+    }
     case "REJECTED":
       return <Panel title="Request not accepted" text="No money was taken.">
         {b.rejectReason && <div className="alert a-go"><span><b>Provider note:</b> “{b.rejectReason}”</span></div>}

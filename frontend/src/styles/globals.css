@@ -9,6 +9,9 @@
 @import "./listings.css";
 @import "./browse.css";
 @import "./bookings.css";
+@import "./notifications.css";
+@import "./reviews.css";
+@import "./admin.css";
 
 /* Point both variable sets at the fonts loaded by next/font in app/layout.tsx. */
 :root {

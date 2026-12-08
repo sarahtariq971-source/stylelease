@@ -13,6 +13,7 @@ from app.core.errors import ApiError
 from app.models import Booking, ClothingListing, ListingImage, User
 from app.models.enums import BookingStatus, HandoverOption, ListingStatus
 from app.schemas.listing import DateRange, ImageOut, ListingIn, ListingOut
+from app.services import ratings
 
 MIN_PHOTOS, MAX_PHOTOS = 3, 8
 LIVE = (ListingStatus.ACTIVE, ListingStatus.BOOKED, ListingStatus.FLAGGED)
@@ -81,6 +82,7 @@ def to_out(db: Session, listing: ClothingListing) -> ListingOut:
         images=images, missing=missing_fields(listing),
         next_booking=DateRange(start_date=upcoming[0].start_date, end_date=upcoming[0].end_date) if upcoming else None,
         has_active_booking=any(b.booking_status in ACTIVE_BOOKING for b in upcoming),
+        rating=ratings.listing_rating(db, listing.listing_id),
     )
 
 

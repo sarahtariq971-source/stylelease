@@ -8,9 +8,10 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
 from app.models import Booking, ClothingListing, User
-from app.models.enums import AccountStatus, BookingStatus, ListingStatus
+from app.models.enums import AccountStatus, BookingStatus, ListingStatus, Role
 from app.schemas.listing import DateRange, ImageOut
-from app.schemas.outfit import OutfitCard, OutfitDetail, OutfitPage, ProviderCard
+from app.schemas.outfit import OutfitCard, OutfitDetail, OutfitPage, ProviderCard, ProviderProfile
+from app.services import ratings, review_service
 from app.services.listing_service import UPCOMING, image_url
 
 PAGE_SIZE = 12
@@ -37,7 +38,8 @@ def _card(db: Session, listing: ClothingListing) -> OutfitCard:
     provider = db.get(User, listing.provider_id)
     cover = listing.images[0] if listing.images else None
     return OutfitCard(listing_id=listing.listing_id, name=listing.name, rental_price=listing.rental_price,
-                      provider_name=_provider_name(provider), cover_url=image_url(listing, cover) if cover else None)
+                      provider_name=_provider_name(provider), cover_url=image_url(listing, cover) if cover else None,
+                      rating=ratings.listing_rating(db, listing.listing_id))
 
 
 def search(db: Session, text: str | None, occasion: str | None, page: int) -> OutfitPage:
@@ -74,11 +76,17 @@ def get_visible(db: Session, listing_id: int) -> ClothingListing:
     return listing
 
 
-def detail(db: Session, listing: ClothingListing) -> OutfitDetail:
-    provider = db.get(User, listing.provider_id)
+def provider_card(db: Session, provider: User) -> ProviderCard:
     done = db.scalar(select(func.count()).select_from(Booking).join(ClothingListing)
                      .where(ClothingListing.provider_id == provider.user_id, Booking.booking_status.in_(DONE)))
     photo = f"/api/users/{provider.user_id}/photo?v={provider.profile_photo.split('.')[0]}" if provider.profile_photo else None
+    return ProviderCard(user_id=provider.user_id, name=_provider_name(provider), provider_type=provider.provider_type,
+                        city=provider.city, photo_url=photo, completed_rentals=done,
+                        rating=ratings.provider_rating(db, provider.user_id))
+
+
+def detail(db: Session, listing: ClothingListing) -> OutfitDetail:
+    provider = db.get(User, listing.provider_id)
     bookings = db.scalars(select(Booking).where(Booking.listing_id == listing.listing_id,
                                                 Booking.booking_status.in_(UPCOMING),
                                                 Booking.end_date >= date.today()))
@@ -92,10 +100,10 @@ def detail(db: Session, listing: ClothingListing) -> OutfitDetail:
         rental_price=listing.rental_price, security_deposit=listing.security_deposit,
         handover_options=listing.handover_options or [], delivery_fee=listing.delivery_fee,
         images=[ImageOut(image_no=i.image_no, url=image_url(listing, i)) for i in listing.images],
-        provider=ProviderCard(user_id=provider.user_id, name=_provider_name(provider),
-                              provider_type=provider.provider_type, city=provider.city, photo_url=photo,
-                              completed_rentals=done),
+        provider=provider_card(db, provider),
         unavailable=sorted(unavailable, key=lambda r: r.start_date),
+        rating=ratings.listing_rating(db, listing.listing_id),
+        reportable=listing.listing_status == ListingStatus.ACTIVE,
     )
 
 
@@ -105,3 +113,14 @@ def similar(db: Session, listing: ClothingListing, limit: int = 4) -> list[Outfi
                                        ClothingListing.listing_id != listing.listing_id)
                       .order_by(ClothingListing.listing_id.desc()).limit(limit))
     return [_card(db, r) for r in rows]
+
+
+def provider_profile(db: Session, provider_id: int) -> ProviderProfile:
+    """#253 to #256: only Active providers have a public profile (D18); their live outfits, newest first."""
+    provider = db.get(User, provider_id)
+    if provider is None or provider.role != Role.CLOTHING_PROVIDER or provider.account_status != AccountStatus.ACTIVE:
+        raise ApiError(404, "NOT_FOUND", "This provider is not on StyleLease.")
+    rows = db.scalars(_visible().where(ClothingListing.provider_id == provider_id).order_by(ClothingListing.listing_id.desc()))
+    return ProviderProfile(provider=provider_card(db, provider), about=provider.about,
+                           handover_options=provider.handover_options or [], outfits=[_card(db, r) for r in rows],
+                           reviews=review_service.for_provider(db, provider_id))

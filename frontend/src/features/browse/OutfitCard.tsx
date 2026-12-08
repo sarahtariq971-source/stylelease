@@ -1,5 +1,5 @@
 // Outfit card (.card.pc) of the Home, Browse and Product boards: cover photo, name, provider, price
-// for 3 days (D5). Match %, distance and rating chips are 8th semester or wait for F16.
+// for 3 days (D5) and the outfit's rating once it has reviews (F16). Match % and distance are 8th semester.
 import Link from "next/link";
 import type { OutfitCard as Card } from "@/lib/api/outfits";
 import { pkr } from "@/lib/format";
@@ -12,6 +12,9 @@ export function OutfitCard({ outfit, showProvider = true }: { outfit: Card; show
       <div className="inf">
         <div className="nm">{outfit.name}</div>
         {showProvider && <div className="xs mut">{outfit.providerName}</div>}
+        {outfit.rating.average !== null && (
+          <div className="xs" aria-label={`Rated ${outfit.rating.average} out of 5`}><span style={{ color: "var(--gold)" }}>★</span> {outfit.rating.average.toFixed(1)} <span className="mut">({outfit.rating.count})</span></div>
+        )}
         <div className="price">
           {pkr(outfit.rentalPrice)} <small>/ 3 days</small>
         </div>
