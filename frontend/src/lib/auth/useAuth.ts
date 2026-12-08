@@ -10,10 +10,11 @@ export function useAuth() {
   return ctx;
 }
 
-// Landing after login: customers go to Home (F9, DECISIONS 6 Dec 2026), administrators to their
-// dashboard (F18); providers keep Profile until the F17 dashboard exists (DECISIONS 4 Dec 2026).
+// Landing after login (F3 role detection): customers go to Home (F9), providers to their dashboard
+// (F17) and administrators to theirs (F18).
 export function homePath(role: Role | undefined) {
   if (role === "ADMINISTRATOR") return "/admin/dashboard";
+  if (role === "CLOTHING_PROVIDER") return "/provider/dashboard";
   return role === "CUSTOMER" ? "/home" : "/profile";
 }
 

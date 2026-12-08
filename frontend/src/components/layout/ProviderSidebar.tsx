@@ -1,6 +1,6 @@
 "use client";
-// Provider sidebar (Side board). Dashboard and Reviews are hidden until those features exist
-// (DECISIONS 4 Dec 2026); Notifications shows the unread count (F15); Requests shows the number of new requests (F10); log out asks first (#431). Links carry a class
+// Provider sidebar (Side board): Dashboard (F17) first; Reviews opens the provider's public page with
+// their reviews (F16); Notifications shows the unread count (F15); Requests shows the number of new requests (F10); log out asks first (#431). Links carry a class
 // so the global plain-link underline does not apply, as on the board.
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -10,12 +10,13 @@ import { useUnread } from "@/features/notifications/useUnread";
 import { useAuth } from "@/lib/auth/useAuth";
 import { Dialog } from "@/components/ui/Dialog";
 
-export type ProviderPage = "list" | "add" | "avail" | "req" | "hand" | "notif" | "prof";
+export type ProviderPage = "dash" | "list" | "add" | "avail" | "req" | "hand" | "notif" | "prof";
 
-const GROUPS: { label: string; items: { id: ProviderPage | "prof"; label: string; href: string }[] }[] = [
+const GROUPS: { label: string; items: { id: ProviderPage | "rev"; label: string; href: string }[] }[] = [
   {
     label: "Lend",
     items: [
+      { id: "dash", label: "Dashboard", href: "/provider/dashboard" },
       { id: "list", label: "My listings", href: "/provider/listings" },
       { id: "add", label: "Add listing", href: "/provider/listings/new" },
       { id: "avail", label: "Availability", href: "/provider/availability" },
@@ -26,6 +27,7 @@ const GROUPS: { label: string; items: { id: ProviderPage | "prof"; label: string
     items: [
       { id: "req", label: "Requests", href: "/provider/requests" },
       { id: "hand", label: "Handover & returns", href: "/provider/requests?tab=handover" },
+      { id: "rev", label: "Reviews", href: "/providers/" },
     ],
   },
   {
@@ -63,7 +65,7 @@ export function ProviderSidebar({ active: page }: { active: ProviderPage }) {
         <Fragment key={g.label}>
           <div className="gl">{g.label}</div>
           {g.items.map((it) => (
-            <Link key={it.id} href={it.href} className={it.id === active ? "side-a on" : "side-a"} aria-current={it.id === active ? "page" : undefined}>
+            <Link key={it.id} href={it.id === "rev" ? `${it.href}${user.userId}` : it.href} className={it.id === active ? "side-a on" : "side-a"} aria-current={it.id === active ? "page" : undefined}>
               {it.label}
               {it.id === "req" && fresh > 0 && <span className="cnt">{fresh}</span>}
               {it.id === "notif" && unread > 0 && <span className="cnt">{unread}</span>}

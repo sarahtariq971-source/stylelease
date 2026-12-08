@@ -6,6 +6,11 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### F17 provider dashboard, 8 Dec 2026
+Decided by Khadija Rafique on 8 Dec 2026, while F17 was built.
+- **"Needs your action" badges show what the data has:** the board's "Reply in 19 h", "Handover today, 4 pm" and "Returned · check in 24 h" need a reply deadline, a handover time and a return-check window that no document defines. The badges read "Waiting 5 h" (hours since the request notification, D9; "New request" when there is none), "Handover today" and "Returned · check now". No new rule, attribute or state.
+- Also in F17 (follows the board, no new data): providers land on the dashboard after login (F3 role detection); the sidebar gets "Dashboard" and "Reviews" (Reviews opens the provider's public page from F16); the board's "Search listings or bookings" box is left out (no requirement; My listings and Requests have their own search and tabs); "Accept" and "Reject" work in place with the dialogs of the Requests page; "Upload photos" and "Check return" open that booking on the Requests page.
+
 ### F20 details, 8 Dec 2026
 Chosen by Claude Code while building F20 after Khadija Rafique asked to finish Module 9 without answering the question below; the team can change them.
 - **Only an Active listing can be reported** (figure 5.6 draws "Listing reported" from Active Listing only). A Booked outfit shows no "Report this listing" link and the server refuses it (409).
@@ -135,7 +140,7 @@ Decided by Khadija Rafique on 4 Dec 2026. These replace any earlier decision the
 - **D6 and D8 profile fields:** `User` gets `city`, `profile_photo`, `provider_type`, `boutique_name`, `about`, `pickup_address`, `handover_options`, `latitude`, `longitude`; `phone` becomes unique.
 - **D7 preferences:** stored as JSON inside `BodyMeasurement.preferredStyle`. The shoulder measurement (#52, #62) is left out.
 - **Python version:** 3.13 for the backend (decided by Khadija, 4 Dec 2026; Sara needs Python 3.13 on her laptop as well). Only the version changes; the stack stays FastAPI, SQLAlchemy 2, Alembic, Pydantic v2.
-- **Landing after login (temporary):** customers and providers go to their Profile page until the customer home (F9) and provider dashboard (F17) exist. Features that are not built yet are hidden.
+- **Landing after login:** customers go to Home (F9), clothing providers to their dashboard (F17) and administrators to theirs (F18). Features that are not built yet are hidden.
 
 ### Team decisions, 1 Dec 2026
 Decided by the team (Sara Tariq and Khadija Rafique) on 1 Dec 2026. These replace any earlier decision they conflict with.

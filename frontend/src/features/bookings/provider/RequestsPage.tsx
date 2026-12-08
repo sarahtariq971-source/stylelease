@@ -9,11 +9,10 @@ import { ApiError } from "@/lib/api/client";
 import { bookingsApi, type Booking, type BookingList, type ProviderTab } from "@/lib/api/bookings";
 import { daysLabel } from "@/lib/format";
 import { Alert } from "@/components/ui/Alert";
-import { Dialog } from "@/components/ui/Dialog";
-import { Field } from "@/components/ui/Field";
 import { useToast } from "@/components/ui/Toast";
 import { ListingPhoto } from "@/features/listings/ListingPhoto";
 import { BOOKING_BADGE, handoverWord } from "../status";
+import { AnswerDialog, type Answer } from "./AnswerDialog";
 import type { ProviderAsk } from "./ProviderActions";
 import { ProviderDialogs } from "./ProviderDialogs";
 import { RequestDetail } from "./RequestDetail";
@@ -38,8 +37,8 @@ export function RequestsPage() {
   const tab = (TABS.find((t) => t.id === params.get("tab"))?.id ?? "new") as ProviderTab;
   const [data, setData] = useState<BookingList<ProviderTab> | null>(null);
   const [error, setError] = useState("");
-  const [chosen, setChosen] = useState<number | null>(null);
-  const [asking, setAsking] = useState<"accept" | "reject" | null>(null);
+  const [chosen, setChosen] = useState<number | null>(Number(params.get("booking")) || null);
+  const [asking, setAsking] = useState<Answer | null>(null);
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState<ProviderAsk | null>(null);
@@ -55,7 +54,7 @@ export function RequestsPage() {
   const items = data?.items ?? [];
   const current: Booking | undefined = items.find((b) => b.bookingId === chosen) ?? items[0];
 
-  async function answer(kind: "accept" | "reject") {
+  async function answer(kind: Answer) {
     if (!current) return;
     setAsking(null);
     setBusy(true);
@@ -150,20 +149,9 @@ export function RequestsPage() {
         </div>
       )}
       {step && current && <ProviderDialogs ask={step} booking={current} onCancel={() => setStep(null)} onConfirm={confirmStep} />}
-      {asking === "accept" && current && (
-        <Dialog title="Accept this request?" cancelLabel="Cancel" confirmLabel="Accept"
-          text={`${current.customer.shortName} · ${daysLabel(current.startDate, current.endDate)} · ${handoverWord(current.handoverOption)}. She can then pay; the dates are held for her.`}
-          onCancel={() => setAsking(null)} onConfirm={() => answer("accept")} />
-      )}
-      {asking === "reject" && current && (
-        <Dialog title="Reject this request?" danger cancelLabel="Cancel" confirmLabel="Reject"
-          text={`${current.customer.shortName} will be told. Nothing is charged.`}
-          onCancel={() => setAsking(null)} onConfirm={() => answer("reject")}>
-          <div style={{ marginTop: 14 }}>
-            <Field label="Reason (shared with customer)" maxLength={255} value={reason} placeholder="e.g. Outfit is being altered"
-              onChange={(e) => setReason(e.target.value)} />
-          </div>
-        </Dialog>
+      {asking && current && (
+        <AnswerDialog kind={asking} booking={current} reason={reason} onReason={setReason}
+          onCancel={() => setAsking(null)} onConfirm={() => answer(asking)} />
       )}
     </div>
   );

@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import (admin_bookings, admin_dashboard, admin_disputes, admin_listings, admin_reports,
                             admin_reviews, admin_users, auth, bookings, listing_reports, listings, notifications,
-                            outfits, rentals, reviews, users)
+                            outfits, provider_dashboard, rentals, reviews, users)
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.services.reminder_service import start_timer
@@ -45,6 +45,7 @@ api.include_router(listings.router)
 api.include_router(outfits.router)
 api.include_router(bookings.router)
 api.include_router(rentals.router)
+api.include_router(provider_dashboard.router)
 api.include_router(admin_disputes.router)
 api.include_router(admin_users.router)
 api.include_router(admin_listings.router)

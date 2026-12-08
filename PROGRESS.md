@@ -29,7 +29,7 @@ The team works one person at a time. This file is committed together with the co
 | F14 | Damage reports and disputes | Sara (built by Khadija) | Done (verified 7 Dec 2026; notifications wait for F15; committed and pushed) | 2026-12-07 |
 | F15 | Notifications and reminders | Khadija | Done (verified 7 Dec 2026; flagged-listing and suspension notices wait for F20/F19; not committed) | 2026-12-07 |
 | F16 | Reviews, ratings and provider profile | Khadija | Done (verified 7 Dec 2026; not committed) | 2026-12-07 |
-| F17 | Provider dashboard | Sara | Not started | |
+| F17 | Provider dashboard | Sara (built by Khadija) | Done (verified 8 Dec 2026; not committed) | 2026-12-08 |
 | F18 | Admin dashboard and platform activity | Sara (built by Khadija) | Done (verified 8 Dec 2026; not committed) | 2026-12-08 |
 | F19 | Admin users and roles | Sara (built by Khadija) | Done (verified 8 Dec 2026; not committed) | 2026-12-08 |
 | F20 | Listing reports and moderation | Sara (built by Khadija) | Done (verified 8 Dec 2026; not committed) | 2026-12-08 |
@@ -46,10 +46,21 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - Khadija: confirm the choices Claude made where the documents give no values (all easy to change): measurement ranges (height 120 to 200 cm; bust 26 to 56, waist 20 to 50, hips 28 to 60 in); sizes XS to XL; budgets (under 3,000 / 3,000 to 8,000 / 8,000 to 15,000 / over 15,000 PKR).
 - Khadija: confirm the copy changes that remove 8th-semester wording (AI studio, try-on, distances, "16 outfits within 5 km", undertone note) and two small changes: the reset page says "8 characters, with a number" (the board says "and a capital letter", which the agreed rule does not require), and Security shows "Changing it logs you out of other devices" instead of "Last changed 3 months ago" (the ERD has no date for that).
 - Khadija: the OpenStreetMap map tiles show some place names in Urdu script (OSM's local names). CLAUDE.md says no Urdu text in the UI. Options: keep OSM tiles (they are map data, not our text), or switch to an English-label tile style (needs another tile provider; ask before choosing one).
-- Khadija: F3 "Role detection": customers now land on Home (F9); providers and administrators still land on Profile until F17/F18. The login gate #434 waits for F10.
+- Khadija: F3 "Role detection" is done (customers → Home, providers → provider dashboard, administrators → admin dashboard). The login gate #434 waits for F10.
 - Khadija: confirm the F9 copy changes: Home "Finish your profile" heading reads "Two minutes to a better fit" (the board's "Get better matches" promises 8th-semester matches); the measurements card says "Height, bust, waist and hips" (board: "Needed for try-on"); "Most rented this month" has the kicker "Popular on StyleLease" (board: "Popular in Wah Cantt", a location feature); Browse titles are "All outfits", "<Occasion> outfits" or "Results for …" (board: "… near Wah Cantt"); the search box takes the place of the sort menu.
 
 ## Log
+
+### 2026-12-08 (PKT) · Khadija Rafique · F17 provider dashboard (not committed)
+
+**Asked:** build the provider dashboard (Module 7, FR-044, FR-048).
+**Decision (`docs/DECISIONS.md`, 8 Dec 2026):** the action badges show "Waiting N h" (request notification, D9), "Handover today" and "Returned · check now" instead of the board's deadline and time, which no document defines.
+**Figures:** 5.6 "Clothing Provider Dashboard" as named in the plan (states are only read; no state or transition added). Accept and reject reuse the F10 endpoints unchanged. No schema change.
+**Backend:** `provider_dashboard_service` (tiles: active and booked listings, requests waiting with the oldest wait, active rentals and returns due today, provider rating (FR-055); action list: requests oldest first, Confirmed bookings starting today, Returned bookings; this week Monday to Sunday with outfits out and returns due; latest review; flagged listings), `routes/provider_dashboard.py` (`GET /provider/dashboard`, providers only), `schemas/provider_dashboard.py`.
+**Frontend:** `/provider/dashboard` (`features/bookings/dashboard/`: page, stat tiles, action list, this week and latest review, get started #262, loading #263, error with Try again); accept and reject in place through `provider/AnswerDialog.tsx`, now also used by the Requests page; Requests opens a given booking from `?booking=`; sidebar "Dashboard" and "Reviews" (own public page); providers land on the dashboard after login and the top nav avatar leads there; `.act` rows copied from the ProvDash board into `styles/bookings.css`, with buttons under the text on mobile. Left out: the board's search box and the AI hint.
+**Verified:** API: numbers against the test data (3 active, 1 booked, 2 requests with the oldest 30 h, 1 active rental due today, rating 4.0 from 1 review, 4 action rows in order, week out and return-due days, flagged listing), new provider (isNew, no pickup address), no token 401, customer 403. Playwright at 1280 and 390 px: provider lands on the dashboard, tiles, action rows, reject with reason and accept from the dashboard (toasts; database shows Rejected with the reason and Accepted; customer notified), tile then "All answered", Upload photos and Check return open that booking on Requests, See listing opens My listings, Reviews link opens /providers/{id}, loading skeleton, error with Try again, new provider #262, customer on /provider/dashboard sees Access denied, Requests page accept and reject dialogs still work, no page errors, no horizontal overflow. TypeScript and ESLint pass. Temporary "Tmp PD" users, outfits, bookings, review and notices deleted; scripts and screenshots deleted.
+**Noticed (not changed):** `backend/app/models/availability.py` lost its final newline at 12:01 (not from this work); left out of the commit.
+**Next:** F23 global states, hardening and demo.
 
 ### 2026-12-08 (PKT) · Khadija Rafique · Admin Reviews page verified (not committed)
 

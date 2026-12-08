@@ -138,7 +138,7 @@ FR-001, FR-002, FR-010, UC-01 steps 1 to 5, figure 5.5.1. Screens: #17 to #32; t
 ## F3 Log in, log out, sessions and role-based access
 FR-003, FR-004, UC-01 steps 6 and 7, figure 5.5.2, figure 5.6 (System Entry / Login & Role Detection), figure 5.7 (top), SRDS 4.2 items 1, 3, 11, 13. Screens: #1 to #16, #465 and #472 (access denied); dialogs #431, #432, #434; toasts #383, #384, #386. Depends on: D4.
 - [x] One login for all roles (#1); loading state (#2); empty fields (#3); wrong email or password gives one neutral message (#4).
-- [ ] Role detection after login: Customer → customer home (F9), Clothing provider → provider dashboard (F17), Administrator → admin dashboard (F18).
+- [x] Role detection after login: Customer → customer home (F9), Clothing provider → provider dashboard (F17), Administrator → admin dashboard (F18).
 - [x] Suspended account refused with #6. Lock after failed attempts (#5) and "Keep me logged in" only as D4 decides.
 - [x] Log out asks first (#431), ends the session and shows #8.
 - [x] After 30 minutes without activity the user is logged out (#7, #432), with toast #384 two minutes before.
@@ -302,9 +302,9 @@ FR-052 to FR-055, UC-08 steps 3 to 6, figure 5.5.9 (`submitReview(rating, commen
 
 ## F17 Provider dashboard
 FR-044, FR-048 (provider view), figure 5.6 (Clothing Provider Dashboard). Screens: #261 to #266.
-- [ ] Overview (#261): active listings, requests waiting, active rentals, rating; "Needs your action" list (requests to answer, handovers today, returns to check); this week; latest review; flagged listing notice.
-- [ ] New provider (#262) with the getting-started steps (the AI hint text is left out); loading (#263).
-- [ ] Numbers come from the API and match the database.
+- [x] Overview (#261): active listings, requests waiting, active rentals, rating; "Needs your action" list (requests to answer, handovers today, returns to check); this week; latest review; flagged listing notice.
+- [x] New provider (#262) with the getting-started steps (the AI hint text is left out); loading (#263). Badge wording: DECISIONS 8 Dec 2026.
+- [x] Numbers come from the API and match the database.
 
 **Claude Code verifies:** the numbers against the database; empty and loading states; compares with the PNGs.
 
