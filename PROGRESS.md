@@ -51,6 +51,13 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 
 ## Log
 
+### 2026-12-08 (PKT) · Khadija Rafique · Admin Reviews page verified (not committed)
+
+**Asked:** finish the check of the admin Reviews page (DECISIONS 8 Dec 2026).
+**Verified:** API: admin list 200, rating filter, rating=6 and page=0 422, no token 401, customer 403 (list and remove), short reason 422, unknown review 404, remove 204 then second remove 404; outfit and provider rating went from 3.5 (2 reviews) to 5.0 (1). Playwright at 1280 and 390 px: admin reaches the page from the sidebar (mobile tab row), list, 1-star filter shows "No reviews here", empty-reason error in the remove dialog, removal with toast "Review removed" and the row gone, cancel closes the dialog, the customer gets the "removed by the admin team" notice, a customer opening /admin/reviews sees Access denied (403), no page errors, no horizontal page overflow (the table scrolls inside its box on mobile, like the other admin tables). Temporary "Tmp RV2" users, outfit, bookings, reviews and notices deleted; scripts and screenshots deleted.
+**Noticed (not changed):** filled (`--gold`) and empty (`--bds`) stars are close in colour, so 2★ and 5★ look alike at a glance (shared `Stars` from F16, design tokens).
+**Next:** F17 provider dashboard, then F23.
+
 ### 2026-12-08 (PKT) · Khadija Rafique · Module 9 status check, test data cleanup, commit
 
 **Asked:** is Module 9 complete; why temporary bookings and a review show on the admin pages; then commit.
